@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - ScholarSphere</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a1a4d;color:white;text-align:center;padding:20px}
+.box{background:white;color:#333;max-width:450px;margin:15px auto;padding:20px;border-radius:15px;text-align:left}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;background:#f5c518;color:#0a1a4d;padding:13px;border:none;border-radius:20px;font-weight:bold}
+.item{background:white;color:#333;padding:12px;border-radius:10px;margin:8px auto;max-width:450px;text-align:left}
+</style>
+</head>
+<body>
+<a href="dashboard.html" style="color:white">← Back to Dashboard</a>
+<h1>⚙️ Admin Panel</h1>
+<p>Add New Scholarship</p>
+<div class="box">
+<input id="name" placeholder="Scholarship Name e.g. Erasmus">
+<input id="country" placeholder="Country e.g. Europe">
+<input id="level" placeholder="Level e.g. Masters">
+<select id="type"><option value="Full">🟢 Full Funding</option><option value="Partial">🟡 Partial Funding</option></select>
+<input id="deadline" placeholder="Deadline e.g. Dec 2026">
+<input id="link" placeholder="Official Link https://...">
+<button id="addBtn">Add Scholarship</button>
+<p id="msg"></p>
+</div>
+<h3>Added Scholarships (This Phone)</h3>
+<div id="list"></div>
+<script>
+let extra=JSON.parse(localStorage.getItem("extraScholarships")||"[]");
+function show(){ const l=document.getElementById("list"); l.innerHTML=""; extra.forEach((s,i)=>{ l.innerHTML+=`<div class="item"><b>${s.name}</b> - ${s.country} - ${s.type} <br><small>${s.deadline}</small></div>`; }); }
+document.getElementById("addBtn").addEventListener("click",()=>{
+  const s={name:document.getElementById("name").value, country:document.getElementById("country").value, level:document.getElementById("level").value, type:document.getElementById("type").value, deadline:document.getElementById("deadline").value, link:document.getElementById("link").value};
+  if(!s.name||!s.country){ document.getElementById("msg").textContent="Fill Name and Country"; return; }
+  extra.push(s); localStorage.setItem("extraScholarships",JSON.stringify(extra));
+  document.getElementById("msg").textContent="Added! Go to Scholarships page to see it.";
+  show();
+});
+show();
+</script>
+</body>
+</html>

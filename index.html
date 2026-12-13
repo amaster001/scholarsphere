@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScholarSphere</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a1a4d;color:white;text-align:center}
+header{padding:60px 20px}
+h1{font-size:38px;color:#f5c518}
+p{font-size:18px;opacity:0.9}
+.btn{display:inline-block;margin:10px;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
+.btn-yellow{background:#f5c518;color:#0a1a4d}
+.btn-white{background:white;color:#0a1a4d}
+.box{background:white;color:#333;margin:20px;padding:20px;border-radius:15px;text-align:left}
+#userBox{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>ScholarSphere 🎓</h1>
+<p>Your World. Your School. Your Future.</p>
+<br>
+<div id="guestBox">
+<a href="signup.html" class="btn btn-yellow">Create Account</a>
+<a href="login.html" class="btn btn-white">Login</a>
+</div>
+<div id="userBox">
+<p id="welcomeText" style="color:#f5c518;font-weight:bold"></p>
+<button id="logoutBtn" class="btn btn-white">Logout</button>
+</div>
+</header>
+<div class="box">
+<h3>Welcome to ScholarSphere</h3>
+<p>A place to learn, connect with friends, and build a bright future.</p>
+</div>
+<script type="module">
+import { auth, onAuthStateChanged, signOut } from "./firebase.js";
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("guestBox").style.display = "none";
+    document.getElementById("userBox").style.display = "block";
+    document.getElementById("welcomeText").textContent = "Welcome, " + user.email;
+  } else {
+    document.getElementById("guestBox").style.display = "block";
+    document.getElementById("userBox").style.display = "none";
+  }
+});
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  alert("Logged out");
+  window.location.reload();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ScholarSphere</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a1a4d;color:white;text-align:center;padding:20px}
+h1{color:#f5c518}
+.box{background:white;color:#333;max-width:400px;margin:20px auto;padding:25px;border-radius:15px;text-align:left}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;background:#f5c518;color:#0a1a4d;padding:13px;border:none;border-radius:20px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+a{color:#4f46e5;text-decoration:none}
+.msg{text-align:center;font-size:14px;margin-top:10px;word-break:break-word}
+</style>
+</head>
+<body>
+<a href="index.html" style="color:white">← Back to Home</a>
+<h1>🎓 ScholarSphere</h1>
+<p>Login to your Dashboard</p>
+
+<div class="box">
+<h2 style="text-align:center;margin:0">Login</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="msg" class="msg"></p>
+<p style="text-align:center">Don't have account? <a href="signup.html">Sign Up</a></p>
+</div>
+
+<script type="module">
+import { auth, signInWithEmailAndPassword } from "./firebase.js";
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+  if (!email || !password) { msg.textContent = "Please fill email and password"; msg.style.color="red"; return; }
+  msg.textContent = "Logging in... Please wait";
+  msg.style.color = "#333";
+  try {
+    const user = await signInWithEmailAndPassword(auth, email, password);
+    console.log("Login success", user);
+    msg.textContent = "Success! Going to Dashboard...";
+    msg.style.color = "green";
+    setTimeout(()=>{ window.location.href = "dashboard.html"; }, 500);
+  } catch (e) {
+    console.log("Login error", e);
+    msg.textContent = "ERROR: " + e.message;
+    msg.style.color = "red";
+  }
+});
+</script>
+</body>
+</html>
