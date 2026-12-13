@@ -1,0 +1,23 @@
+">💰 Fully Funded</span><span class="tag">🎓 Bachelors / Masters</span><p><b>You Get:</b> 900,000 KRW/month + Tuition + Flight<br><b>Deadline:</b> Sept 2026</p><a class="btn" href="https://www.studyinkorea.go.kr" target="_blank">🌐 Apply on Official Website →</a></div>
+
+<div class="card" data-level="Bachelors Masters"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"><h3>🇦🇺 Australia Awards</h3><span class="tag">💰 Fully Funded</span><span class="tag">🎓 Bachelors / Masters</span><p><b>You Get:</b> Full Tuition + AUD 30,000/year + Flight<br><b>Deadline:</b> April 2026</p><a class="btn" href="https://www.dfat.gov.au/people-to-people/australia-awards" target="_blank">🌐 Apply on Official Website →</a></div>
+
+<div class="card" data-level="Masters PhD"><img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800"><h3>🇺🇸 Fulbright - USA</h3><span class="tag">💰 Fully Funded</span><span class="tag">🎓 Masters / PhD</span><p><b>You Get:</b> Full Tuition + $1,500/month + Flight<br><b>Deadline:</b> May 2026</p><a class="btn" href="https://www.fulbright.org" target="_blank">🌐 Apply on Official Website →</a></div>
+
+</div>
+<script>
+let cur="all";
+window.setF=(f,btn)=>{cur=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");filter();};
+window.filter=()=>{
+  const q=document.getElementById("q").value.toLowerCase();
+  let shown=0;
+  document.querySelectorAll(".card").forEach(c=>{
+    const okQ=c.innerText.toLowerCase().includes(q);
+    const okF=cur=="all"||c.dataset.level.includes(cur);
+    c.style.display=(okQ&&okF)?"block":"none";
+    if(okQ&&okF) shown++;
+  });
+  document.getElementById("count").innerText=shown+" scholarships found";
+};
+filter();
+</script></body></html>
