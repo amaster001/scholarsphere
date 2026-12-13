@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile - ScholarSphere</title>
+<style>body{font-family:Arial;margin:0;background:#f4f6ff;color:#333}.top{background:#0a1a4d;color:#fff;padding:20px}.top a{color:#ffc107;text-decoration:none;font-weight:bold}.box{background:#fff;margin:15px;border-radius:15px;padding:25px;text-align:center}.avatar{width:90px;height:90px;background:#0a1a4d;color:#ffc107;font-size:40px;font-weight:bold;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}.box h2{margin:10px 0 5px;color:#0a1a4d}.box p{color:#666;font-size:14px}.row{background:#f4f6ff;border-radius:10px;padding:12px;margin:8px 0;text-align:left}.row b{font-size:12px;color:#888}.row div{font-size:15px;margin-top:3px}input{width:100%;padding:11px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{width:100%;background:#ffc107;border:none;padding:12px;border-radius:25px;font-weight:bold;margin-top:10px}.red{background:#ff4444;color:#fff}</style>
+</head><body>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+let currentUser = null;
+onAuthStateChanged(auth, (u) => {
+  if(!u) location.href="login.html";
+  else {
+    currentUser = u;
+    const name = u.displayName || "No Name Yet";
+    document.getElementById("name").innerText = name;
+    document.getElementById("name2").innerText = name;
+    document.getElementById("email").innerText = u.email;
+    document.getElementById("email2").innerText = u.email;
+    document.getElementById("avatar").innerText = name.charAt(0).toUpperCase();
+    document.getElementById("uid").innerText = u.uid;
+    if(!u.displayName) document.getElementById("editBox").style.display="block";
+  }
+});
+window.saveName = async () => {
+  const n = document.getElementById("newName").value.trim();
+  if(!n) return alert("Enter your name");
+  await updateProfile(currentUser, { displayName: n });
+  location.reload();
+};
+window.logout = async () => { await signOut(auth); location.href="login.html"; };
+</script>
+<div class="top"><a href="dashboard.html">← Back to Dashboard</a><h2>👤 My Profile</h2></div>
+<div class="box">
+<div class="avatar" id="avatar">?</div>
+<h2 id="name">Loading...</h2>
+<p id="email">Loading...</p>
+<div id="editBox" style="display:none;background:#fff3cd;padding:15px;border-radius:10px"><b>⚠️ You have no name yet</b><input id="newName" placeholder="Enter your full name"><button onclick="saveName()">Save My Name →</button></div>
+<div class="row"><b>FULL NAME</b><div id="name2">Loading...</div></div>
+<div class="row"><b>EMAIL</b><div id="email2">Loading...</div></div>
+<div class="row"><b>USER ID</b><div id="uid">Loading...</div></div>
+<div class="row"><b>ACCOUNT TYPE</b><div>Student - Free</div></div>
+<button class="red" onclick="logout()">Logout</button>
+</div></body></html>
