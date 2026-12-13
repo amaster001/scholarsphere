@@ -1,41 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scholarships - ScholarSphere</title>
-<style>
-body{margin:0;font-family:Arial;background:#0a1a4d;color:white;text-align:center}
-.navbar{background:#08133a;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
-.navbar b{color:#f5c518}
-.navbar a{color:white;text-decoration:none;font-size:14px;margin:0 6px}
-.wrap{padding:15px}
-h1{color:#f5c518}
-.notice{background:#fff3cd;color:#333;padding:12px;border-radius:10px;max-width:500px;margin:10px auto;font-size:13px;text-align:left}
-input,select{width:90%;max-width:400px;padding:12px;margin:5px;border:none;border-radius:10px}
-.card{background:white;color:#333;margin:12px auto;padding:18px;border-radius:15px;max-width:500px;text-align:left}
-.card h3{margin:0;color:#0a1a4d}
-.full{color:white;background:#16a34a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.partial{color:#333;background:#facc15;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.tag{display:inline-block;background:#eef2ff;color:#4f46e5;padding:4px 10px;border-radius:20px;font-size:12px;margin:3px 2px}
-.btn{display:block;background:#f5c518;color:#0a1a4d;padding:12px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px;text-align:center}
-.saveBtn{background:white;border:1px solid #ddd;padding:10px;border-radius:20px;width:100%;margin-top:8px;font-size:15px}
-#detail{display:none;background:white;color:#333;max-width:500px;margin:10px auto;padding:20px;border-radius:15px;text-align:left}
-table{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}
-td{padding:6px 0;border-bottom:1px solid #eee}
-.back{background:#eee;color:#0a1a4d;padding:8px 15px;border-radius:20px;border:none;font-weight:bold}
-</style>
-</head>
-<body>
-<div class="navbar"><b>🎓 ScholarSphere</b><div><a href="dashboard.html">Dashboard</a><a href="index.html">Home</a></div></div>
-<div id="main" class="wrap">
-<h1>Verified Scholarships (12)</h1>
-<div class="notice">⚠️ <b>Important:</b> Deadlines and amounts may change every year. Always check the official website before you apply. We only guide you to the official link.</div>
-<input id="search" type="text" placeholder="🔍 Search... USA, Masters">
-<br>
-<select id="filter"><option value="All">All Types</option><option value="Full">🟢 Full Funding</option><option value="Partial">🟡 Partial Funding</option></select>
-<select id="country"><option value="All">All Countries</option><option value="USA">USA</option><option value="UK">UK</option><option value="Canada">Canada</option><option value="Germany">Germany</option><option value="Turkey">Turkey</option><option value="Japan">Japan</option><option value="Australia">Australia</option><option value="Europe">Europe</option><option value="Nigeria">Nigeria</option><option value="Hungary">Hungary</option></select>
-<div id="list"><p>Loading...</p></div>
+div id="list"><p>Loading...</p></div>
 </div>
 <div id="detail"></div>
 <script>
