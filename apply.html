@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply - ScholarSphere</title>
+<style>body{font-family:Arial;margin:0;background:#f4f6ff;color:#333}.top{background:#0a1a4d;color:#fff;padding:20px}.top a{color:#ffc107;text-decoration:none;font-weight:bold}.box{background:#fff;margin:15px;border-radius:15px;padding:20px}input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:15px}button{width:100%;background:#ffc107;border:none;padding:13px;border-radius:25px;font-weight:bold;font-size:16px}#msg{text-align:center;font-weight:bold}</style>
+</head><body>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+onAuthStateChanged(auth, (u) => { if(!u) location.href="login.html"; });
+</script>
+<div class="top"><a href="scholarships.html">← Back to Scholarships</a><h2 id="title">Apply Now</h2></div>
+<div class="box">
+<p id="scholar">Loading...</p>
+<input id="fullname" placeholder="Full Name">
+<input id="phone" placeholder="Phone / WhatsApp">
+<input id="country" placeholder="Country - e.g. Nigeria">
+<select id="level"><option>Level</option><option>Bachelors</option><option>Masters</option><option>PhD</option></select>
+<textarea id="why" rows="4" placeholder="Why do you deserve this scholarship?"></textarea>
+<button onclick="submitApp()">Submit Application →</button>
+<p id="msg"></p>
+</div>
+<script>
+const s = new URLSearchParams(location.search).get("s") || "Scholarship";
+document.getElementById("scholar").innerHTML = "You are applying for: <b>" + s + "</b>";
+document.getElementById("title").innerText = "Apply - " + s;
+function submitApp(){
+  const n = document.getElementById("fullname").value.trim();
+  if(!n){ document.getElementById("msg").innerText="Please enter your name"; return; }
+  document.getElementById("msg").style.color="green";
+  document.getElementById("msg").innerText="✅ Application Submitted! We will contact you on WhatsApp.";
+}
+</script>
+</body></html>
