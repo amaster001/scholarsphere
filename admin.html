@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Add Scholarship</title>
+<style>body{font-family:Arial;margin:0;background:#f4f6ff}.top{background:#0a1a4d;color:#fff;padding:20px}.top a{color:#ffc107;text-decoration:none;font-weight:bold}.box{background:#fff;margin:15px;padding:20px;border-radius:15px}input,textarea{width:100%;padding:11px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{width:100%;background:#ffc107;border:none;padding:13px;border-radius:25px;font-weight:bold}.item{background:#f4f6ff;padding:12px;border-radius:10px;margin:8px 0}.item b{color:#0a1a4d}.del{color:red;font-size:13px}</style>
+</head><body>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+onAuthStateChanged(auth, (u) => { if(!u) location.href="login.html"; });
+</script>
+<div class="top"><a href="dashboard.html">← Dashboard</a><h2>🔐 Admin - Add Scholarship</h2></div>
+<div class="box">
+<h3>➕ Kara Sabon Scholarship</h3>
+<input id="title" placeholder="Suna - e.g. Erasmus - Europe">
+<input id="country" placeholder="Country - e.g. 🇪🇺 Europe">
+<input id="money" placeholder="Me zai samu? - e.g. Full Tuition + €1,000/month">
+<input id="deadline" placeholder="Deadline - e.g. March 2027">
+<input id="link" placeholder="Official Link - e.g. https://...">
+<input id="img" placeholder="Image Link (optional) - bar shi idan babu">
+<button onclick="add()">Save Scholarship →</button>
+</div>
+<div class="box"><h3>📋 Wadanda ka kara</h3><div id="list">Loading...</div></div>
+<script>
+function getAll(){ return JSON.parse(localStorage.getItem("myScholarships")||"[]"); }
+function show(){
+  const all = getAll();
+  if(!all.length) document.getElementById("list").innerHTML="Babu wanda ka kara tukuna";
+  else document.getElementById("list").innerHTML = all.map((s,i)=>`<div class="item"><b>${s.title}</b><br>${s.country} - ${s.deadline}<br><a href="#" class="del" onclick="del(${i})">Delete</a></div>`).join("");
+}
+window.add = () => {
+  const s = { title: title.value, country: country.value, money: money.value, deadline: deadline.value, link: link.value, img: img.value || "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800" };
+  if(!s.title || !s.link) return alert("Ka saka Suna da Link");
+  const all = getAll(); all.unshift(s);
+  localStorage.setItem("myScholarships", JSON.stringify(all));
+  alert("An kara! ✅"); location.reload();
+};
+window.del = (i) => { const all=getAll(); all.splice(i,1); localStorage.setItem("myScholarships", JSON.stringify(all)); location.reload(); };
+show();
+</script></body></html>
