@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard - ScholarSphere</title>
+<style>body{font-family:Arial;margin:0;background:#f4f6ff;color:#1a1a1a;padding-bottom:90px}.header{background:#0a1a4d;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.header b{font-size:19px}.logout{background:#ffc107;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}.lang{display:flex;gap:4px;margin:10px 14px 0}.lang button{border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:15px;font-size:12px;font-weight:bold}.lang button.on{background:#0a1a4d;color:#fff}.alert{background:#ff4757;color:#fff;margin:12px 14px 0;padding:12px 14px;border-radius:14px;font-size:13px;font-weight:bold}.welcome{background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;margin:14px;border-radius:18px;padding:20px}.welcome small{color:#ffc107;font-weight:bold}.welcome h2{margin:6px 0;font-size:24px}.welcome p{color:#d0d8ff;font-size:14px;line-height:1.5;margin:0}.stats{display:flex;gap:10px;padding:0 14px}.stat{flex:1;background:#fff;border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.stat b{font-size:20px;color:#0a1a4d;display:block}.stat span{font-size:12px;color:#666}.section{padding:14px 14px 0}.section h3{font-size:16px;margin:0 0 10px;color:#0a1a4d}.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.card div{flex:1}.card h4{margin:0 0 4px;font-size:16px}.card p{margin:0;color:#666;font-size:13px}.btn{background:#0a1a4d;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;white-space:nowrap;text-decoration:none;font-size:13px}.btn-yellow{background:#ffc107;color:#000}.btn-green{background:#25D366;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.mini b{font-size:24px;display:block}.mini span{font-size:12px;color:#666}.deadline{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}.deadline b{color:#d32f2f}.story{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}.story img{width:60px;height:60px;border-radius:50%;object-fit:cover}.story h4{margin:0}.story p{margin:4px 0 0;color:#666;font-size:13px;line-height:1.4}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}.bottom a{text-decoration:none;color:#888;font-size:11px;text-align:center}.bottom a.on{color:#0a1a4d;font-weight:bold}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100}.modal>div{background:#fff;margin:30px 14px;padding:18px;border-radius:16px;max-height:82vh;overflow:auto}.modal button{float:right;border:none;background:#eee;padding:8px 12px;border-radius:50%}.chatbox{height:250px;overflow:auto;background:#f4f6ff;padding:10px;border-radius:10px;margin:10px 0}.msg{background:#fff;padding:10px;border-radius:10px;margin-bottom:8px;font-size:14px;line-height:1.5}.msg.me{background:#0a1a4d;color:#fff;text-align:right}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd}.chatinput button{background:#0a1a4d;color:#fff;border:none;padding:11px 14px;border-radius:20px}</style>
+</head><body>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+onAuthStateChanged(auth, (u) => {
+  if(!u) location.href="login.html";
+  else {
+    const name = u.displayName || u.email.split("@")[0];
+    document.getElementById("userName").innerText = name;
+    document.getElementById("profileName").innerText = name;
+    document.getElementById("profileEmail").innerText = u.email;
+  }
+});
+window.logout=()=>{ signOut(auth).then(()=>location.href="login.html"); };
+</script>
+
+<div class="header"><b>🎓 ScholarSphere</b><button class="logout" onclick="logout()">Logout</button></div>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang">
+<button class="on" onclick="setLang('en',this)">🇬🇧 English</button>
+<button onclick="setLang('ha',this)">🇳🇬 Hausa</button>
+<button onclick="setLang('tr',this)">🇹🇷 Türkçe</button>
+<button onclick="setLang('es',this)">🇪🇸 Español</button>
+<button onclick="setLang('fr',this)">🇫🇷 Français</button>
+</div>
+
+<!-- NEW ALERT -->
+<div class="alert">🔔 NEW: Turkiye Burslari 2027 is now open! Deadline Feb 2027 - <a href="scholarships.html" style="color:#fff;text-decoration:underline">Apply Now →</a></div>
+
+<div class="welcome">
+  <small id="greet">Good day,</small>
+  <h2><span data-t="welcome">Welcome,</span> <span id="userName">Student</span> 👋</h2>
+  <p data-t="welcomeSub">25 Scholarships waiting for you - 10 Fully Funded + 15 Partial. Find yours today.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>10</b><span data-t="fully">Fully Funded</span></div>
+  <div class="stat"><b>15</b><span data-t="partial">Partial</span></div>
+  <div class="stat"><b>25</b><span data-t="total">Total</span></div>
+  <div class="stat"><b id="savedCount">0</b><span data-t="saved">Saved</span></div>
+</div>
+
+<!-- DEADLINE COUNTDOWN -->
+<div class="section"><h3 data-t="deadlineTitle">⏰ Deadlines - Hurry Up!</h3>
+  <div class="deadline" data-deadline="2026-11-03"><span>🇬🇧 Chevening - UK</span><b class="days"></b></div>
+  <div class="deadline" data-deadline="2026-10-15"><span>🇩🇪 DAAD - Germany</span><b class="days"></b></div>
+  <div class="deadline" data-deadline="2027-02-20"><span>🇹🇷 Turkiye Burslari</span><b class="days"></b></div>
+  <div class="deadline" data-deadline="2026-05-30"><span>🇯🇵 MEXT - Japan</span><b class="days"></b></div>
+</div>
+
+<div class="section"><h3 data-t="explore">✨ Explore</h3>
+  <div class="card"><div><h4 data-t="fullyTitle">🌍 Fully Funded Scholarships</h4><p>100% Free - Tuition + Allowance + Flight • 10 Available</p></div><a class="btn" href="scholarships.html">View →</a></div>
+  <div class="card"><div><h4 data-t="partialTitle">💰 Partial Scholarships</h4><p>50% - 75% Tuition Discount • 15 Universities</p></div><a class="btn btn-yellow" href="partial.html">View →</a></div>
+  <div class="card"><div><h4>🤖 AI Help Center</h4><p>Ask anything - Maths, English, Weather, Scholarships, any language</p></div><button class="btn" onclick="openAI()">Chat →</button></div>
+  <div class="card"><div><h4>📢 WhatsApp Channel</h4><p>New scholarships every day</p></div><a class="btn btn-green" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank">Follow →</a></div>
+</div>
+
+<div class="section"><h3 data-t="mySpace">📚 My Space</h3>
+  <div class="grid">
+    <div class="mini" onclick="location.href='partial.html'"><b>💰</b><span>Partial Scholarships</span><br><small style="color:#0a1a4d;font-weight:bold">15 Available</small></div>
+    <div class="mini" onclick="openProfile()"><b>👤</b><span>My Profile</span><br><small style="color:#0a1a4d;font-weight:bold">View Details</small></div>
+    <div class="mini" onclick="location.href='scholarships.html'"><b>❤️</b><span>Saved</span><br><small id="savedText" style="color:#0a1a4d;font-weight:bold">View Saved</small></div>
+    <div class="mini" onclick="openAI()"><b>🤖</b><span>AI Assistant</span><br><small style="color:#0a1a4d;font-weight:bold">Ask Anything</small></div>
+  </div>
+</div>
+
+<!-- SUCCESS STORIES -->
+<div class="section"><h3 data-t="successTitle">🏆 Success Stories</h3>
+  <div class="story"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><h4>Ahmed M. - Chevening, UK 🇬🇧</h4><p>"I applied through ScholarSphere and got Chevening in 2025. Now I study in London, fully funded!"</p></div></div>
+  <div class="story"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><h4>Ayşe K. - Turkiye Burslari 🇹🇷</h4><p>"I found Turkiye Burslari here. Now I study in Istanbul with free accommodation and flight!"</p></div></div>
+  <div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"><div><h4>Carlos R. - DAAD, Germany 🇩🇪</h4><p>"DAAD changed my life. ScholarSphere showed me how to apply step by step. Thank you!"</p></div></div>
+</div>
+
+<div class="section"><h3>🔥 Trending - Fully Funded</h3>
+  <div class="card"><div><h4>🇬🇧 Chevening - UK</h4><p>Fully Funded • Masters • Nov 2026</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+  <div class="card"><div><h4>🇹🇷 Turkiye Burslari</h4><p>Fully Funded • All Levels • Feb 2027</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+  <div class="card"><div><h4>🇩🇪 DAAD - Germany</h4><p>Fully Funded • Masters / PhD • Oct 2026</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+</div>
+
+<div class="bottom">
+  <a href="dashboard.html" class="on">🏠<br>Home</a>
+  <a href="scholarships.html">🌍<br>Fully Funded</a>
+  <a href="partial.html">💰<br>Partial</a>
+  <a href="javascript:void(0)" onclick="openAI()">🤖<br>AI Help</a>
+  <a href="javascript:void(0)" onclick="openProfile()">👤<br>Profile</a>
+</div>
+
+<div class="modal" id="profileModal"><div><button onclick="document.getElementById('profileModal').style.display='none'">✕</button><h2>👤 My Profile</h2><p><b>Name:</b> <span id="profileName">-</span></p><p><b>Email:</b> <span id="profileEmail">-</span></p><p><b>Saved Scholarships:</b> <span id="profileSaved">0</span></p><p><b>Total Scholarships Available:</b> 25 (10 Fully Funded + 15 Partial)</p><p style="background:#fff3cd;padding:10px;border-radius:10px;font-size:13px">💡 <b>Tip:</b> Prepare Passport, Transcript, CV and Motivation Letter. AI can help you write them!</p><button class="btn" style="width:100%" onclick="document.getElementById('profileModal').style.display='none';openAI()">Ask AI To Help Me Prepare →</button></div></div>
+
+<div class="modal" id="aiModal"><div><button onclick="document.getElementById('aiModal').style.display='none'">✕</button><h2>🤖 ScholarSphere AI</h2><p style="font-size:13px;color:#666">Ask me anything - Maths, English, Weather, Scholarships, any language!</p><div class="chatbox" id="chatbox"><div class="msg">👋 Hello! I am your AI Assistant. Ask me ANYTHING!</div></div><div class="chatinput"><input id="aiInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') askAI()"><button onclick="askAI()">Send</button></div></div></div>
+
+<script>
+const translations = {
+  en: { welcome:"Welcome,", welcomeSub:"25 Scholarships waiting for you - 10 Fully Funded + 15 Partial. Find yours today.", fully:"Fully Funded", partial:"Partial", total:"Total", saved:"Saved", deadlineTitle:"⏰ Deadlines - Hurry Up!", explore:"✨ Explore", fullyTitle:"🌍 Fully Funded Scholarships", partialTitle:"💰 Partial Scholarships", mySpace:"📚 My Space", successTitle:"🏆 Success Stories" },
+  ha: { welcome:"Barka da zuwa,", welcomeSub:"Scholarships 25 suna jiran ka - 10 Fully Funded + 15 Partial. Ka nemo naka yau.", fully:"Fully Funded", partial:"Partial", total:"Duka", saved:"Ajiye", deadlineTitle:"⏰ Deadline - Yi Sauri!", explore:"✨ Bincika", fullyTitle:"🌍 Fully Funded Scholarships", partialTitle:"💰 Partial Scholarships", mySpace:"📚 Wuri Na", successTitle:"🏆 Labaran Nasara" },
+  tr: { welcome:"Hoş geldin,", welcomeSub:"25 Burs seni bekliyor - 10 Tam Burslu + 15 Kısmi. Bugün seninkini bul.", fully:"Tam Burslu", partial:"Kısmi", total:"Toplam", saved:"Kaydedilen", deadlineTitle:"⏰ Son Tarihler - Acele Et!", explore:"✨ Keşfet", fullyTitle:"🌍 Tam Burslu Burslar", partialTitle:"💰 Kısmi Burslar", mySpace:"📚 Alanım", successTitle:"🏆 Başarı Hikayeleri" },
+  es: { welcome:"Bienvenido,", welcomeSub:"25 Becas te esperan - 10 Completas + 15 Parciales. Encuentra la tuya hoy.", fully:"Completas", partial:"Parciales", total:"Total", saved:"Guardadas", deadlineTitle:"⏰ Fechas Límite - ¡Date Prisa!", explore:"✨ Explorar", fullyTitle:"🌍 Becas Completas", partialTitle:"💰 Becas Parciales", mySpace:"📚 Mi Espacio", successTitle:"🏆 Historias de Éxito" },
+  fr: { welcome:"Bienvenue,", welcomeSub:"25 Bourses vous attendent - 10 Complètes + 15 Partielles. Trouvez la vôtre aujourd'hui.", fully:"Complètes", partial:"Partielles", total:"Total", saved:"Enregistrées", deadlineTitle:"⏰ Dates Limites - Dépêchez-vous!", explore:"✨ Explorer", fullyTitle:"🌍 Bourses Complètes", partialTitle:"💰 Bourses Partielles", mySpace:"📚 Mon Espace", successTitle:"🏆 Histoires de Réussite" }
+};
+window.setLang=(lang,btn)=>{
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("on")); btn.classList.add("on");
+  const t = translations[lang];
+  document.querySelectorAll("[data-t]").forEach(el=>{ const k=el.getAttribute("data-t"); if(t[k]) el.innerText=t[k]; });
+  const hour=new Date().getHours();
+  document.getElementById("greet").innerText = lang==="ha" ? (hour<12?"Barka da safiya,":hour<17?"Barka da rana,":"Barka da yamma,") : lang==="tr" ? "Merhaba," : lang==="es" ? "Hola," : lang==="fr" ? "Bonjour," : (hour<12?"Good morning,":hour<17?"Good afternoon,":"Good evening,");
+};
+// Deadline countdown
+document.querySelectorAll(".deadline").forEach(d=>{
+  const target=new Date(d.dataset.deadline); const now=new Date(); const days=Math.ceil((target-now)/(1000*60*60*24));
+  const el=d.querySelector(".days");
+  if(days<0) el.innerText="Closed";
+  else if(days<=30) el.innerText="⚠️ "+days+" days left";
+  else el.innerText="⏰ "+days+" days left";
+});
+let saved = JSON.parse(localStorage.getItem("saved")||"[]");
+let savedP = JSON.parse(localStorage.getItem("savedPartial")||"[]");
+function refresh(){
+  const total = saved.length + savedP.length;
+  document.getElementById("savedCount").innerText = total;
+  document.getElementById("savedText").innerText = total + " Saved";
+  document.getElementById("profileSaved").innerText = total;
+}
+refresh();
+window.openProfile=()=>{ refresh(); document.getElementById('profileModal').style.display='block'; };
+window.openAI=()=>{ document.getElementById('aiModal').style.display='block'; };
+window.askAI=async()=>{
+  const inp=document.getElementById("aiInput"); const q=inp.value.trim(); if(!q) return;
+  const box=document.getElementById("chatbox");
+  box.innerHTML+=`<div class="msg me">${q}</div>`; inp.value="";
+  box.innerHTML+=`<div class="msg" id="thinking">🤖 Thinking...</div>`; box.scrollTop=box.scrollHeight;
+  try{
+    const KEY = atob("c2tfMHh4MzRwMDBSQmk4TXNzRGFTRENNMDI3UE5LR3d4YlE=");
+    const res=await fetch("https://gen.pollinations.ai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify({model:"openai",messages:[{role:"system",content:"You are a helpful AI assistant like ChatGPT. You can answer ANY question about ANY topic - scholarships, maths, English, weather, science, coding, health, business, football, jokes, stories, translation, anything. IMPORTANT: Always answer in the SAME language the user used. If user asks in Hausa, answer in Hausa. If in Turkish, answer in Turkish. If in Spanish, answer in Spanish. If in English, answer in English. If user asks about scholarships, you are also an expert on Chevening, DAAD, MEXT, Turkiye Burslari, Eiffel, GKS, Fulbright, Erasmus for students worldwide. Be friendly, smart, and helpful."},{role:"user",content:q}]})});
+    const data=await res.json();
+    const answer=data.choices?.[0]?.message?.content||"Sorry, please try again.";
+    document.getElementById("thinking").remove();
+    box.innerHTML+=`<div class="msg">🤖 ${answer.replace(/\n/g,"<br>")}</div>`;
+  }catch(e){ const t=document.getElementById("thinking"); if(t) t.remove(); box.innerHTML+=`<div class="msg">🤖 Sorry, AI is busy. Please try again.</div>`; }
+  box.scrollTop=box.scrollHeight;
+};
+</script></body></html>
