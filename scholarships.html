@@ -270,6 +270,7 @@ c.style.display=(okQ&&okF)?"block":"none";
 if(okQ&&okF) shown++;
 });
 document.getElementById("count").innerText=shown+" scholarships found • ❤️ "+saved.length+" saved";
+document.getElementById('totalCount').textContent=document.querySelectorAll('.card').length;
 };
 window.guide=(name,country)=>{
 document.getElementById("mBody").innerHTML=`<h2>📝 How To Apply - ${name}</h2><p><b>Step 1:</b> Click 'Apply on Official Website' above.<br><br><b>Step 2:</b> Create an account on the official ${country} website.<br><br><b>Step 3:</b> Prepare: Passport, Transcript, CV, Motivation Letter, and 2 Recommendation Letters.<br><br><b>Step 4:</b> Submit before deadline - check deadline on official website.</p>`;
