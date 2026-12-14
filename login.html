@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - ScholarSphere</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a1a4d;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px;box-sizing:border-box}
+.box{background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.box h1{color:#0a1a4d;margin:0;font-size:26px}
+.box p{color:#777;font-size:14px;margin:8px 0 20px}
+input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd;font-size:15px;box-sizing:border-box;margin-bottom:12px;outline:none}
+input:focus{border-color:#0a1a4d}
+.btn{width:100%;background:#ffc107;color:#000;border:none;padding:14px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.err{display:none;background:#ffe0e0;color:#c00;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;margin-bottom:12px}
+.ok{display:none;background:#d4edda;color:#155724;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;margin-bottom:12px}
+a{color:#0a1a4d;text-decoration:none;font-weight:bold}
+.small{font-size:14px;color:#777;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎓 Welcome Back!</h1>
+<p>Login to continue to your scholarships</p>
+<div class="err" id="err"></div>
+<div class="ok" id="ok"></div>
+<input id="email" type="email" placeholder="Email address">
+<input id="pass" type="password" placeholder="Password">
+<button class="btn" id="btn" onclick="login()">Login →</button>
+<p style="margin-top:16px"><a href="forgot.html">Forgot Password?</a></p>
+<p class="small">Don't have account? <a href="signup.html">Create Account</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAkOZR0gA95hLMDHS8sRU2WjXMRuXwKPvE",
+authDomain: "scholarsphere-d6e26.firebaseapp.com",
+projectId: "scholarsphere-d6e26",
+storageBucket: "scholarsphere-d6e26.firebasestorage.app",
+messagingSenderId: "387773985272",
+appId: "1:387773985272:web:6d4c30661c14f695a3260d",
+measurementId: "G-CDMCLW03K8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+function showErr(msg){
+const e=document.getElementById("err");
+e.style.display="block";
+e.innerText=msg;
+document.getElementById("ok").style.display="none";
+}
+function showOk(msg){
+const o=document.getElementById("ok");
+o.style.display="block";
+o.innerText=msg;
+document.getElementById("err").style.display="none";
+}
+
+window.login = async ()=>{
+const email=document.getElementById("email").value.trim();
+const pass=document.getElementById("pass").value;
+const btn=document.getElementById("btn");
+
+if(!email){ showErr("⚠️ Please enter your Gmail"); return; }
+if(!email.includes("@") || !email.includes(".")){ showErr("❌ Incorrect Gmail - Please check your email"); return; }
+if(!pass){ showErr("⚠️ Please enter your password"); return; }
+if(pass.length<6){ showErr("❌ Incorrect password - Password must be at least 6 characters"); return; }
+
+btn.disabled=true;
+btn.innerText="Logging in...";
+try{
+await signInWithEmailAndPassword(auth,email,pass);
+showOk("✅ Login successful! Redirecting...");
+setTimeout(()=>{ window.location.href="dashboard.html"; },800);
+}catch(error){
+btn.disabled=false;
+btn.innerText="Login →";
+let code=error.code || "";
+let msg="";
+if(code=="auth/invalid-credential" || code=="auth/wrong-password" || code=="auth/user-not-found" || code=="auth/invalid-login-credentials"){
+msg="❌ Incorrect Gmail or Password - Please try again";
+}
+else if(code=="auth/invalid-email"){
+msg="❌ Incorrect Gmail - Please check your email address";
+}
+else if(code=="auth/user-disabled"){
+msg="❌ This account has been disabled";
+}
+else if(code=="auth/too-many-requests"){
+msg="❌ Too many attempts - Please try again later";
+}
+else if(code=="auth/network-request-failed"){
+msg="❌ No Internet Connection - Please check your network and try again";
+}
+else{
+msg="❌ Incorrect Gmail or Password - Please try again";
+}
+showErr(msg);
+}
+};
+</script>
+</body>
+</html>
