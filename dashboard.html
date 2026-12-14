@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard - ScholarSphere</title>
+<style>body{font-family:Arial;margin:0;background:#f4f6ff;color:#1a1a1a;padding-bottom:90px}.header{background:#0a1a4d;color:#fff;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.header b{font-size:20px}.logout{background:#ffc107;border:none;padding:9px 18px;border-radius:20px;font-weight:bold}.welcome{background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;margin:14px;border-radius:18px;padding:20px}.welcome small{color:#ffc107;font-weight:bold}.welcome h2{margin:6px 0;font-size:24px}.welcome p{color:#d0d8ff;font-size:14px;line-height:1.5;margin:0}.stats{display:flex;gap:10px;padding:0 14px}.stat{flex:1;background:#fff;border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.stat b{font-size:22px;color:#0a1a4d;display:block}.stat span{font-size:12px;color:#666}.section{padding:14px 14px 0}.section h3{font-size:16px;margin:0 0 10px;color:#0a1a4d}.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.card div{flex:1}.card h4{margin:0 0 4px;font-size:16px}.card p{margin:0;color:#666;font-size:13px}.btn{background:#0a1a4d;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;white-space:nowrap;text-decoration:none;font-size:13px}.btn-yellow{background:#ffc107;color:#000}.btn-green{background:#25D366;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}.mini b{font-size:24px;display:block}.mini span{font-size:12px;color:#666}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}.bottom a{text-decoration:none;color:#888;font-size:11px;text-align:center}.bottom a.on{color:#0a1a4d;font-weight:bold}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100}.modal>div{background:#fff;margin:30px 14px;padding:18px;border-radius:16px;max-height:82vh;overflow:auto}.modal button{float:right;border:none;background:#eee;padding:8px 12px;border-radius:50%}.chatbox{height:250px;overflow:auto;background:#f4f6ff;padding:10px;border-radius:10px;margin:10px 0}.msg{background:#fff;padding:10px;border-radius:10px;margin-bottom:8px;font-size:14px;line-height:1.5}.msg.me{background:#0a1a4d;color:#fff;text-align:right}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;padding:11px;border-radius:20px;border:1px solid #ddd}.chatinput button{background:#0a1a4d;color:#fff;border:none;padding:11px 14px;border-radius:20px}</style>
+</head><body>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+onAuthStateChanged(auth, (u) => {
+  if(!u) location.href="login.html";
+  else {
+    const name = u.displayName || u.email.split("@")[0];
+    document.getElementById("userName").innerText = name;
+    document.getElementById("profileName").innerText = name;
+    document.getElementById("profileEmail").innerText = u.email;
+    const hour = new Date().getHours();
+    document.getElementById("greet").innerText = hour<12?"Good morning,":hour<17?"Good afternoon,":"Good evening,";
+  }
+});
+window.logout=()=>{ signOut(auth).then(()=>location.href="login.html"); };
+</script>
+
+<div class="header"><b>🎓 ScholarSphere</b><button class="logout" onclick="logout()">Logout</button></div>
+
+<div class="welcome">
+  <small id="greet">Good day,</small>
+  <h2>Welcome, <span id="userName">Student</span> 👋</h2>
+  <p>25 Scholarships waiting for you - 10 Fully Funded + 15 Partial. Find yours today.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>10</b><span>Fully Funded</span></div>
+  <div class="stat"><b>15</b><span>Partial</span></div>
+  <div class="stat"><b>25</b><span>Total</span></div>
+  <div class="stat"><b id="savedCount">0</b><span>Saved</span></div>
+</div>
+
+<div class="section"><h3>✨ Explore</h3>
+  <div class="card"><div><h4>🌍 Fully Funded Scholarships</h4><p>100% Free - Tuition + Allowance + Flight • 10 Available</p></div><a class="btn" href="scholarships.html">View →</a></div>
+  <div class="card"><div><h4>💰 Partial Scholarships</h4><p>50% - 75% Tuition Discount • 15 Universities</p></div><a class="btn btn-yellow" href="partial.html">View →</a></div>
+  <div class="card"><div><h4>🤖 AI Help Center</h4><p>Ask anything - Maths, English, Weather, Scholarships, any language</p></div><button class="btn" onclick="openAI()">Chat →</button></div>
+  <div class="card"><div><h4>📢 WhatsApp Channel</h4><p>New scholarships every day</p></div><a class="btn btn-green" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank">Follow →</a></div>
+</div>
+
+<div class="section"><h3>📚 My Space</h3>
+  <div class="grid">
+    <div class="mini" onclick="location.href='partial.html'"><b>💰</b><span>Partial Scholarships</span><br><small style="color:#0a1a4d;font-weight:bold">15 Available</small></div>
+    <div class="mini" onclick="openProfile()"><b>👤</b><span>My Profile</span><br><small style="color:#0a1a4d;font-weight:bold">View Details</small></div>
+    <div class="mini" onclick="location.href='scholarships.html'"><b>❤️</b><span>Saved</span><br><small id="savedText" style="color:#0a1a4d;font-weight:bold">View Saved</small></div>
+    <div class="mini" onclick="openAI()"><b>🤖</b><span>AI Assistant</span><br><small style="color:#0a1a4d;font-weight:bold">Ask Anything</small></div>
+  </div>
+</div>
+
+<div class="section"><h3>🔥 Trending - Fully Funded</h3>
+  <div class="card"><div><h4>🇬🇧 Chevening - UK</h4><p>Fully Funded • Masters • Nov 2026</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+  <div class="card"><div><h4>🇹🇷 Turkiye Burslari</h4><p>Fully Funded • All Levels • Feb 2027</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+  <div class="card"><div><h4>🇩🇪 DAAD - Germany</h4><p>Fully Funded • Masters / PhD • Oct 2026</p></div><a class="btn" href="scholarships.html">Apply →</a></div>
+</div>
+
+<div class="section"><h3>💰 Trending - Partial</h3>
+  <div class="card"><div><h4>🇺🇸 Clark University - USA</h4><p>50% Discount • Bachelors • Jan 2027</p></div><a class="btn btn-yellow" href="partial.html">View →</a></div>
+  <div class="card"><div><h4>🇨🇦 University of Toronto - Canada</h4><p>$20,000 / Year • Bachelors / Masters</p></div><a class="btn btn-yellow" href="partial.html">View →</a></div>
+  <div class="card"><div><h4>🇬🇧 University of Westminster - UK</h4><p>£8,000 Discount • Bachelors / Masters</p></div><a class="btn btn-yellow" href="partial.html">View →</a></div>
+</div>
+
+<div class="bottom">
+  <a href="dashboard.html" class="on">🏠<br>Home</a>
+  <a href="scholarships.html">🌍<br>Fully Funded</a>
+  <a href="partial.html">💰<br>Partial</a>
+  <a href="javascript:void(0)" onclick="openAI()">🤖<br>AI Help</a>
+  <a href="javascript:void(0)" onclick="openProfile()">👤<br>Profile</a>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal"><div><button onclick="document.getElementById('profileModal').style.display='none'">✕</button><h2>👤 My Profile</h2><p><b>Name:</b> <span id="profileName">-</span></p><p><b>Email:</b> <span id="profileEmail">-</span></p><p><b>Saved Scholarships:</b> <span id="profileSaved">0</span></p><p><b>Total Scholarships Available:</b> 25 (10 Fully Funded + 15 Partial)</p><p style="background:#fff3cd;padding:10px;border-radius:10px;font-size:13px">💡 <b>Tip:</b> Prepare Passport, Transcript, CV and Motivation Letter. AI can help you write them!</p><button class="btn" style="width:100%" onclick="document.getElementById('profileModal').style.display='none';openAI()">Ask AI To Help Me Prepare →</button></div></div>
+
+<!-- AI MODAL -->
+<div class="modal" id="aiModal"><div><button onclick="document.getElementById('aiModal').style.display='none'">✕</button><h2>🤖 ScholarSphere AI</h2><p style="font-size:13px;color:#666">Ask me anything - Maths, English, Weather, Scholarships, any language!</p><div class="chatbox" id="chatbox"><div class="msg">👋 Hello! I am your AI Assistant. Ask me ANYTHING!</div></div><div class="chatinput"><input id="aiInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') askAI()"><button onclick="askAI()">Send</button></div></div></div>
+
+<script>
+let saved = JSON.parse(localStorage.getItem("saved")||"[]");
+let savedP = JSON.parse(localStorage.getItem("savedPartial")||"[]");
+function refresh(){
+  const total = saved.length + savedP.length;
+  document.getElementById("savedCount").innerText = total;
+  document.getElementById("savedText").innerText = total + " Saved";
+  document.getElementById("profileSaved").innerText = total;
+}
+refresh();
+window.openProfile=()=>{ refresh(); document.getElementById('profileModal').style.display='block'; };
+window.openAI=()=>{ document.getElementById('aiModal').style.display='block'; };
+window.askAI=async()=>{
+  const inp=document.getElementById("aiInput"); const q=inp.value.trim(); if(!q) return;
+  const box=document.getElementById("chatbox");
+  box.innerHTML+=`<div class="msg me">${q}</div>`; inp.value="";
+  box.innerHTML+=`<div class="msg" id="thinking">🤖 Thinking...</div>`; box.scrollTop=box.scrollHeight;
+  try{
+    const KEY = atob("c2tfMHh4MzRwMDBSQmk4TXNzRGFTRENNMDI3UE5LR3d4YlE=");
+    const res=await fetch("https://gen.pollinations.ai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify({model:"openai",messages:[{role:"system",content:"You are a helpful AI assistant like ChatGPT. You can answer ANY question about ANY topic - scholarships, maths, English, weather, science, coding, health, business, football, jokes, stories, translation, anything. IMPORTANT: Always answer in the SAME language the user used. If user asks in Hausa, answer in Hausa. If in Turkish, answer in Turkish. If in Spanish, answer in Spanish. If in English, answer in English. If user asks about scholarships, you are also an expert on Chevening, DAAD, MEXT, Turkiye Burslari, Eiffel, GKS, Fulbright, Erasmus for students worldwide. Be friendly, smart, and helpful."},{role:"user",content:q}]})});
+    const data=await res.json();
+    const answer=data.choices?.[0]?.message?.content||"Sorry, please try again.";
+    document.getElementById("thinking").remove();
+    box.innerHTML+=`<div class="msg">🤖 ${answer.replace(/\n/g,"<br>")}</div>`;
+  }catch(e){ const t=document.getElementById("thinking"); if(t) t.remove(); box.innerHTML+=`<div class="msg">🤖 Sorry, AI is busy. Please try again.</div>`; }
+  box.scrollTop=box.scrollHeight;
+};
+</script></body></html>
