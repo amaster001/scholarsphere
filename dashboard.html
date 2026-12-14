@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard - ScholarSphere</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f6ff;padding-bottom:90px}
+.top{background:#0a1a4d;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:21px}.logout{background:#ffc107;border:none;padding:10px 20px;border-radius:25px;font-weight:900;cursor:pointer}
+.wrap{padding:14px 16px;max-width:640px;margin:auto}
+.green{background:#1da851;color:#fff;border-radius:16px;padding:16px;font-weight:700}.green a{color:#fff}
+.welcome{background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:20px;padding:20px;margin-top:14px}
+.welcome small{color:#ffc107;font-weight:900}.welcome h1{font-size:28px;margin:6px 0}.welcome p{color:#dbe2ff;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}.stat{background:#fff;border-radius:14px;padding:16px 6px;text-align:center}.stat b{display:block;font-size:24px;color:#0a1a4d}.stat span{font-size:13px;color:#666}
+h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
+.open-item{background:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;margin-bottom:10px}.days{color:#1da851;font-weight:900}
+.ai-box,.wa-box{background:#fff;border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ai-box p,.wa-box p{font-size:14px;color:#666;margin:6px 0 0}
+.chat-btn{background:#0a1a4d;color:#fff;border:none;padding:11px 18px;border-radius:25px;font-weight:900;cursor:pointer}.wa-btn{background:#25D366;color:#fff;padding:11px 18px;border-radius:25px;font-weight:900;text-decoration:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card2{background:#fff;border-radius:18px;padding:20px;text-align:center;cursor:pointer}.card2 div{font-size:34px}.card2 span{font-size:14px;color:#666}.card2 b{color:#0a1a4d}
+.story{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px}.story p{font-size:13px;color:#666}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;z-index:20}.bottom a{text-decoration:none;color:#777;text-align:center;font-size:12px}.bottom a.active{color:#0a1a4d;font-weight:bold}.bottom div{font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;justify-content:flex-end;flex-direction:column}.modal-box{background:#fff;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column}.modal-head{background:#0a1a4d;color:#fff;padding:14px 16px;border-radius:20px 20px 0 0;display:flex;justify-content:space-between}.modal-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+#chat{padding:14px;overflow-y:auto;flex:1;max-height:55vh}.msg{padding:11px 13px;border-radius:14px;margin-bottom:9px;font-size:14px;line-height:1.6;max-width:88%}.ai{background:#f0f2ff}.me{background:#0a1a4d;color:#fff;margin-left:auto}
+.typing{font-size:12px;color:#777;padding:0 14px 8px}.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.chat-input input{flex:1;padding:11px;border-radius:25px;border:1.5px solid #ddd;outline:none}.chat-input button{background:#ffc107;border:none;padding:11px 16px;border-radius:25px;font-weight:900;cursor:pointer}
+.profile-box{padding:18px}.profile-box input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}.profile-box button{width:100%;background:#0a1a4d;color:#fff;border:none;padding:13px;border-radius:25px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">🎓 ScholarSphere</div><button class="logout" onclick="logout()">Logout</button></div>
+<div class="wrap">
+<div id="google_translate_element" style="margin-bottom:12px;background:#fff;padding:8px;border-radius:25px"></div>
+<div class="green">🟢 OPEN NOW: MEXT Scholarship - Japan is open now! Fully Funded - <a href="scholarships.html">Apply Now →</a></div>
+<div class="welcome"><small>Good day,</small><h1>Welcome, <span id="userName">Abdulmajid yau muazu</span> 👋</h1><p>Only scholarships that are open now are shown - no Closed.</p></div>
+<div class="stats"><div class="stat"><b>10</b><span>Fully<br>Funded</span></div><div class="stat"><b>15</b><span>Partial</span></div><div class="stat"><b>25</b><span>Total</span></div><div class="stat"><b>2</b><span>Saved</span></div></div>
+<h2>🟢 Open Now - Hurry Up!</h2>
+<div class="open-item"><b>MEXT - Japan</b><span class="days">🟢 167 days left</span></div>
+<div class="open-item"><b>GKS - Korea</b><span class="days">🟢 91 days left</span></div>
+<div class="open-item"><b>Chevening - UK</b><span class="days">🟢 120 days left</span></div>
+<div class="open-item"><b>DAAD - Germany</b><span class="days">🟢 95 days left</span></div>
+<h2>🤖 AI Help Center</h2>
+<div class="ai-box"><div><h3>🤖 AI Help Center - Super Smart</h3><p>Talk to me directly - in any language</p></div><button class="chat-btn" onclick="openAI()">Chat →</button></div>
+<div class="wa-box"><div><h3>📣 WhatsApp Channel</h3><p>New scholarships every day</p></div><a class="wa-btn" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank">Follow →</a></div>
+<h2>📚 My Space</h2>
+<div class="grid2">
+<div class="card2" onclick="location.href='scholarships.html'"><div>💰</div><span>Partial Scholarships</span><b>15 Available</b></div>
+<div class="card2" onclick="openProfile()"><div>👤</div><span>My Profile</span><b>View Details</b></div>
+<div class="card2" onclick="location.href='scholarships.html'"><div>❤️</div><span>Saved</span><b>2 Saved</b></div>
+<div class="card2" onclick="openAI()"><div>🤖</div><span>AI Assistant</span><b>Ask Anything</b></div>
+</div>
+<h2>🏆 Success Stories</h2>
+<div class="story"><b>🎓 Aisha - MEXT Japan 2025</b><p>"I applied from Kano with ScholarSphere. Now I'm studying in Tokyo - fully funded!"</p></div>
+<div class="story"><b>🎓 Musa - Chevening UK 2025</b><p>"I followed the step-by-step guide. Chevening paid everything - tuition, flight, allowance."</p></div>
+</div>
+<div class="bottom">
+<a href="dashboard.html" class="active"><div>🏠</div>Home</a>
+<a href="scholarships.html"><div>🌍</div>Fully Funded</a>
+<a href="scholarships.html"><div>💰</div>Partial</a>
+<a href="javascript:void(0)" onclick="openAI()"><div>🤖</div>AI Help</a>
+<a href="javascript:void(0)" onclick="openProfile()"><div>👤</div>Profile</a>
+</div>
+<div class="modal" id="aiModal"><div class="modal-box"><div class="modal-head"><b>🤖 AI Help Center - I know every language 🌍</b><button onclick="closeAI()">✕</button></div><div id="chat"></div><div class="typing" id="typing" style="display:none">AI is typing...</div><div class="chat-input"><input id="inp" placeholder="Yi magana kai tsaye... Talk directly..." onkeydown="if(event.key==='Enter')sendAI()"><button onclick="sendAI()">Send →</button></div></div></div><div class="modal" id="profileModal"><div class="modal-box"><div class="modal-head"><b>👤 My Profile</b><button onclick="closeProfile()">✕</button></div><div class="profile-box" style="text-align:center">
+<div style="width:90px;height:90px;background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:5px auto 10px" id="profileAvatar">A</div>
+<h3 style="margin:0;font-size:20px;color:#0a1a4d" id="profileName">Abdulmajid yau muazu</h3>
+<p style="color:#666;font-size:13px;margin:4px 0">🎓 ScholarSphere Member • Kano, Nigeria</p>
+<span style="background:#e8f5e9;color:#1da851;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900">✅ VERIFIED MEMBER</span>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0">
+<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">2</b><br><span style="font-size:12px;color:#666">Saved</span></div>
+<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">5</b><br><span style="font-size:12px;color:#666">Applied</span></div>
+<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">Level 2</b><br><span style="font-size:12px;color:#666">Explorer</span></div>
+</div>
+<div style="text-align:left;background:#f9f9f9;padding:12px;border-radius:12px;margin-bottom:10px">
+<p style="margin:0 0 6px;font-size:13px"><b>📧 Email:</b> <span id="profileEmail">Loading...</span></p>
+<p style="margin:0 0 6px;font-size:13px"><b>🌍 Dream Country:</b> <span id="dreamCountry">Japan - MEXT</span></p>
+<p style="margin:0;font-size:13px"><b>📚 Interest:</b> <span id="interestText">Fully Funded Scholarships</span></p>
+</div>
+<p style="text-align:left;font-size:13px;font-weight:bold;margin:6px 0">✏️ Edit Profile</p>
+<input id="profileNameInput" placeholder="Your Full Name">
+<input id="dreamInput" placeholder="Dream Country - e.g. Japan, UK, Korea">
+<input id="interestInput" placeholder="Interest - e.g. Medicine, Engineering">
+<button onclick="saveProfile()">Save Profile</button>
+<button onclick="logout()" style="background:#ffc107;color:#000;margin-top:10px">Logout</button>
+</div></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+const firebaseConfig = {apiKey: "AIzaSyAkOZR0gA95hLMDHS8sRU2WjXMRuXwKPvE",authDomain: "scholarsphere-d6e26.firebaseapp.com",projectId: "scholarsphere-d6e26",storageBucket: "scholarsphere-d6e26.firebasestorage.app",messagingSenderId: "387773985272",appId: "1:387773985272:web:6d4c30661c14f695a3260d",measurementId: "G-CDMCLW03K8"};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+onAuthStateChanged(auth,(user)=>{
+if(!user){ window.location.href="login.html"; return; }
+if(user.email){let n=user.email.split("@")[0];let nice=n.charAt(0).toUpperCase()+n.slice(1);document.getElementById("userName").innerText=nice;document.getElementById("profileName").innerText=nice;document.getElementById("profileAvatar").innerText=nice.charAt(0).toUpperCase();document.getElementById("profileEmail").innerText=user.email;}
+});
+window.logout=async()=>{ await signOut(auth); window.location.href="login.html"; };
+</script>
+<script>
+let aiLang="en";let chatBox=document.getElementById("chat");
+let memory={topic:"",country:"",name:""};let chatHistory=[];
+const R={
+en:{hello:"Hello! 👋 I am here, I am listening to you.<br><br>Tell me anything you want - talk directly, I will answer you.",scholar:"Good! Scholarship ✅<br><br><b>Step 1:</b> Which country?<br>🇯🇵 Japan - MEXT<br>🇰🇷 Korea - GKS<br>🇬🇧 UK - Chevening<br>🇩🇪 Germany - DAAD<br><br>Tell me which one - I give Step 2.",maths:"Maths! 📐<br><br>Write your question - e.g. <b>2+2</b> - I solve step-by-step.",coding:"Coding! 💻<br><br><b>Step 1:</b> Which one?<br>🌐 Website - HTML/CSS/JS<br>🐍 Python<br>📱 App - Flutter",business:"Business! 💼<br><br><b>Step 1:</b> Which Business?<br>🛍️ Online Shop<br>📱 Data/Airtime<br>🍔 Food<br>👗 Fashion",default:"I understand - you said: <b>{v}</b><br><br>Tell me more - Is it Scholarship? Maths? Coding? Business? I am listening.",who:"I am your AI - ScholarSphere AI 👋<br><br>I know every language, I help with Scholarship, Maths, Coding, Business - anything."},
+ha:{hello:"Hello! 👋 Ina nan, ina sauraron ka.<br><br>Ka fada min komai da kake so - ka yi magana kai tsaye, zan amsa ka.",scholar:"Good! Scholarship ✅<br><br><b>Step 1:</b> Wace kasa?<br>🇯🇵 Japan - MEXT<br>🇰🇷 Korea - GKS<br>🇬🇧 UK - Chevening<br>🇩🇪 Germany - DAAD<br><br>Ka gaya min wace - zan baka Step 2.",maths:"Maths! 📐<br><br>Ka rubuta lissafin - misali <b>2+2</b> - zan warware step-by-step.",coding:"Coding! 💻<br><br><b>Step 1:</b> Wane Coding?<br>🌐 Website - HTML/CSS/JS<br>🐍 Python<br>📱 App - Flutter",business:"Business! 💼<br><br><b>Step 1:</b> Wane Business?<br>🛍️ Online Shop<br>📱 Data/Airtime<br>🍔 Food<br>👗 Fashion",default:"Na gane - ka ce: <b>{v}</b><br><br>Ka fada min kara - Scholarship ne? Maths? Coding? Business? Ina sauraron ka.",who:"Ni ne AI dinka - ScholarSphere AI 👋<br><br>Na san kowane yare, zan taimaka da Scholarship, Maths, Coding, Business - komai."},
+fr:{hello:"Bonjour! 👋 Je suis là, je vous écoute.<br><br>Dites-moi tout ce que vous voulez - parlez directement, je vous répondrai.",scholar:"Bien! Bourse ✅<br><br><b>Étape 1:</b> Quel pays?<br>🇯🇵 Japon - MEXT<br>🇰🇷 Corée - GKS<br>🇬🇧 UK - Chevening<br>🇩🇪 Allemagne - DAAD",maths:"Maths! 📐<br><br>Écrivez votre question - ex. <b>2+2</b> - je résous étape par étape.",coding:"Codage! 💻<br><br><b>Étape 1:</b> Lequel?<br>🌐 Site Web<br>🐍 Python",business:"Business! 💼<br><br><b>Étape 1:</b> Quel Business?<br>🛍️ Boutique en ligne<br>📱 Data<br>🍔 Nourriture",default:"Je comprends - vous avez dit: <b>{v}</b><br><br>Dites-moi plus - Bourse? Maths? Codage? Business? Je vous écoute.",who:"Je suis votre IA - ScholarSphere AI 👋<br><br>Je connais toutes les langues, j'aide avec Bourse, Maths, Codage, Business - tout."}
+};
+function detectLang(t){let x=t.toLowerCase();if(/sannu|yaya|kake|ina|barka|lahiya|gaskiya|ka ce/.test(x))return"ha";if(/bonjour|comment|merci|vous|parle|francais|français|bourse/.test(x))return"fr";if(/[\u0600-\u06FF]/.test(t))return"ar";if(/bawo|e n le/.test(x))return"yo";if(/ndewo|kedu|daalu/.test(x))return"ig";if(/hola|como estas|gracias|beca/.test(x))return"es";if(/jambo|habari|asante/.test(x))return"sw";return aiLang;}
+function openAI(){document.getElementById("aiModal").style.display="flex";if(chatBox.innerHTML==""){aiAdd("Hello! 👋 Yaya kake? Ina nan, ina sauraron ka.<br><br>Ka fada min komai da kake so - ka yi magana kai tsaye, zan amsa ka. Ba Topic, ba Option - magana kawai.");}}
+function closeAI(){document.getElementById("aiModal").style.display="none";}
+function openProfile(){document.getElementById("profileModal").style.display="flex";}
+function closeProfile(){document.getElementById("profileModal").style.display="none";}
+function saveProfile(){let n=document.getElementById("profileNameInput").value.trim();let d=document.getElementById("dreamInput").value.trim();let ii=document.getElementById("interestInput").value.trim();if(n){document.getElementById("profileName").innerText=n;document.getElementById("userName").innerText=n;document.getElementById("profileAvatar").innerText=n.charAt(0).toUpperCase();localStorage.setItem("myName",n);}if(d){document.getElementById("dreamCountry").innerText=d;}if(ii){document.getElementById("interestText").innerText=ii;}alert("✅ Profile Saved! Professional!");closeProfile();}
+function aiAdd(t,m){let d=document.createElement("div");d.className="msg "+(m?"me":"ai");d.innerHTML=t;chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;}
+function sendAI(){let inp=document.getElementById("inp");let v=inp.value.trim();if(!v)return;aiAdd(v,true);inp.value="";document.getElementById("typing").style.display="block";setTimeout(()=>{document.getElementById("typing").style.display="none";aiAdd(getAIReply(v),false);},500);}
+function getAIReply(v){let low=v.toLowerCase().trim();chatHistory.push(v);if(chatHistory.length>10)chatHistory.shift();
+if(low.includes("japan")||low.includes("japon"))memory.country="Japan";
+if(low.includes("korea")||low.includes("gks"))memory.country="Korea";
+if(low.includes("uk")||low.includes("chevening")||low.includes("england"))memory.country="UK";
+if(low.includes("germany")||low.includes("daad"))memory.country="Germany";
+if(low.includes("scholarship")||low.includes("bourse")||low.includes("beca"))memory.topic="scholarship";
+if(low.includes("math"))memory.topic="maths";
+if(low.includes("cod")||low.includes("program")||low.includes("python"))memory.topic="coding";
+if(low.includes("business")||low.includes("money")||low.includes("kudi"))memory.topic="business";
+if(low.includes("my name is")||low.includes("sunana")){memory.name=v.split("is")[1]||v;return aiLang=="ha"?"Na ji dadi, "+memory.name+"! 👋 Me kake so muyi yanzu?":"Nice to meet you, "+memory.name+"! 👋 What do you want now?";}
+if(low=="next"||low=="ci gaba"||low=="continue"||low=="na gaba"){
+if(memory.country=="Japan")return "<b>MEXT - Japan 🇯🇵 - Step 2</b><br><br>Ka je Embassy na Japan a Abuja da Passport, Certificate, Transcript.<br><br>Ka ce <b>Next</b> don Step 3.";
+if(memory.country=="UK")return "<b>Chevening - UK 🇬🇧 - Step 2</b><br><br>Ka je chevening.org, ka cike Application da Degree, Passport, 2 Reference.<br><br>Ka ce <b>Next</b> don Step 3.";
+if(memory.country=="Korea")return "<b>GKS - Korea 🇰🇷 - Step 2</b><br><br>Ka je Embassy na Korea da Certificate, Transcript, Passport.<br><br>Ka ce <b>Next</b> don Step 3.";
+if(memory.country=="Germany")return "<b>DAAD - Germany 🇩🇪 - Step 2</b><br><br>Ka je daad.de, ka cike da Degree, Transcript, Motivation Letter.<br><br>Ka ce <b>Next</b> don Step 3.";
+if(memory.topic=="scholarship")return aiLang=="ha"?"Muna magana ne akan Scholarship. Wace kasa kake so? Japan? Korea? UK? Germany?":"We were talking about Scholarship. Which country? Japan? Korea? UK? Germany?";
+if(memory.topic=="maths")return "Muna magana ne akan Maths. Ka rubuta lissafin - misali <b>2+2</b> - zan warware maka.";
+if(memory.topic=="coding")return "Muna magana ne akan Coding. Wane Coding? Website? Python? App?";
+if(memory.topic=="business")return "Muna magana ne akan Business. Wane Business? Online Shop? Data? Food?";
+}
+if(low.includes("what did i say")||low.includes("me na fada")||low.includes("na fada")||low.includes("remember")){
+if(memory.country)return (aiLang=="ha"?"Ka fada min kana son <b>"+memory.country+"</b>. ":"You told me you want <b>"+memory.country+"</b>. ")+"Ka ce <b>Next</b> mu ci gaba.";
+if(memory.topic)return (aiLang=="ha"?"Muna magana ne akan <b>"+memory.topic+"</b>. ":"We were talking about <b>"+memory.topic+"</b>. ")+"Ka ci gaba.";
+return "Har yanzu ba ka fada min komai mai muhimmanci ba - ka fada min me kake so.";
+}
+if(low.includes("speak english")||low=="english"){aiLang="en";return R.en.hello;}
+if(low.includes("hahws")||low.includes("haus")||low.includes("yi hausa")||low=="hausa"){aiLang="ha";return R.ha.hello;}
+if(low.includes("speak french")||low.includes("parle")||low=="french"){aiLang="fr";return R.fr.hello;}
+let det=detectLang(v);if(R[det])aiLang=det;let X=R[aiLang]||R.en;
+if(/hlo|hello|sannu|bonjour|hola|jambo|ciao|ndewo|bawo/.test(low)||low=="hi"||low=="hey")return X.hello;
+if(low.includes("yaushe")||low.includes("yau")||low.includes("today")||low.includes("what day")){let d=new Date();let days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];let hd=["Lahadi","Litinin","Talata","Laraba","Alhamis","Jumma'a","Asabar"];if(aiLang=="ha")return "Yau - <b>"+hd[d.getDay()]+"</b>, "+d.toLocaleDateString()+" ne.<br><br>Me kake so muyi yau? Ina sauraron ka.";return "Today is <b>"+days[d.getDay()]+"</b>, "+d.toLocaleDateString()+".<br><br>What do you want? I am listening.";}
+if(low=="you"||low.includes("who are you")||low.includes("wa kake"))return X.who;
+if(low.includes("scholarship")||low.includes("bourse")||low.includes("beca")||low.includes("mext")||low.includes("chevening")||low.includes("daad")||low.includes("gks"))return X.scholar;
+if(low.includes("japan")||low.includes("japon"))return "<b>MEXT - Japan 🇯🇵</b><br><br>✅ Fully Funded<br><br><b>Step 1:</b> Passport, Certificate, Transcript<br><b>Step 2:</b> Embassy na Japan<br><br>Say <b>Next</b>";
+if(low.includes("uk")||low.includes("chevening"))return "<b>Chevening - UK 🇬🇧</b><br><br>✅ Fully Funded<br><br><b>Step 1:</b> Degree, Passport, 2 Reference<br><b>Step 2:</b> chevening.org<br><br>Say <b>Next</b>";
+if(low.includes("math")||low.includes("mathemat")||low.includes("calcul"))return X.maths;
+if(low.includes("cod")||low.includes("program")||low.includes("html")||low.includes("python")||low.includes("website"))return X.coding;
+if(low.includes("business")||low.includes("negocio")||low.includes("money")||low.includes("kudi")||low.includes("idea"))return X.business;
+return X.default.replace("{v}",v);}
+</script>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,ha,fr,ar,yo,ig,sw,es,pt,hi,zh,de,it,nl,ru,tr,fa,ur,bn,id,ms,th,vi,ko,ja,am,so,ff,tw,zu,af,pl,uk,pa,ta,te,mr,ne,km,lo,my',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
