@@ -29,7 +29,8 @@ document.getElementById("createBtn").onclick = async () => {
     msg.style.color = "green"; msg.innerText = "Creating account...";
     const cred = await createUserWithEmailAndPassword(auth, email, pass);
     await updateProfile(cred.user, { displayName: name });
-    location.href = "dashboard.html";
+    const requested = new URLSearchParams(window.location.search).get("returnUrl");
+    location.href = requested === "scholarships.html" ? "scholarships.html" : "dashboard.html";
   } catch(e) { msg.style.color = "red"; msg.innerText = e.message; }
 };
 </script>
