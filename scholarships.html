@@ -291,15 +291,19 @@ body{background:#f4f7fb;font-family:'DM Sans',Arial,sans-serif}.hero{padding:25p
 <div class="links"><a class="link" href="https://education-in-russia.com/" target="_blank" rel="noopener">Official government application portal ↗</a><a class="link alt" href="https://studyinrussia.ru/en" target="_blank" rel="noopener">Official Study in Russia guide ↗</a></div>
 <p>Official programme information checked 22 December 2026. Nigeria-specific 2027 deadline and any additional benefits must be confirmed locally.</p>
 </div></details></article>
-\n<div cla<script type="module">
-import { auth } from "./firebase.js";
+<div class="empty" id="empty" hidden>No scholarships match your filters. Try changing your search or filters.</div>
+</section>
+<p id="saveStatus" role="status" aria-live="polite" style="max-width:1120px;margin:0 auto 16px;padding:0 18px;color:#53617a;font-size:13px"></p>
+<script type="module">
+import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const search=document.getElementById('search'),country=document.getElementById('country'),level=document.getElementById('level'),funding=document.getElementById('funding');
 const params=new URLSearchParams(location.search),mode=(params.get('type')||'').toLowerCase(),savedMode=(params.get('filter')||'').toLowerCase();
-let saved=new Set(),storageKey='';
+let saved=new Set(),currentUser=null;
 const cards=[...document.querySelectorAll('.card')];
+const status=document.getElementById('saveStatus');
 function keyFor(card){return (card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify([...saved]));}catch(e){alert('Your browser could not save this list. Check available device storage.');}}
 function updateSaveButton(card){
  const key=keyFor(card),isSaved=saved.has(key),btn=card.querySelector('.save-btn');
  if(!btn)return;
@@ -318,9 +322,20 @@ function runFilter(){
  document.getElementById('heading').textContent=savedMode==='saved'?'Your Saved Scholarships':mode==='full'?'Tuition + Living Support Scholarships':mode==='partial'?'Partial Scholarships':'Explore Scholarships';
 }
 cards.forEach(card=>{
- const btn=document.createElement('button');btn.type='button';btn.className='save-btn';btn.addEventListener('click',()=>{
-  const key=keyFor(card);if(saved.has(key))saved.delete(key);else saved.add(key);
-  persist();updateSaveButton(card);runFilter();
+ const btn=document.createElement('button');btn.type='button';btn.className='save-btn';btn.textContent='♡ Save scholarship';
+ btn.addEventListener('click',async()=>{
+  if(!currentUser)return;
+  const key=keyFor(card),wasSaved=saved.has(key);
+  btn.disabled=true;status.textContent=wasSaved?'Removing saved scholarship…':'Saving scholarship to your account…';
+  try{
+   const ref=doc(db,'users',currentUser.uid,'savedScholarships',key);
+   if(wasSaved){await deleteDoc(ref);saved.delete(key);status.textContent='Scholarship removed from your saved list.';}
+   else{await setDoc(ref,{scholarshipId:key,name:card.querySelector('h2')?.textContent||card.dataset.name||key,savedAt:serverTimestamp()});saved.add(key);status.textContent='Scholarship saved to your account.';}
+   updateSaveButton(card);runFilter();
+  }catch(error){
+   console.error('Could not update saved scholarship:',error);
+   status.textContent='Could not save this scholarship. Check your connection and Firestore Rules, then try again.';
+  }finally{btn.disabled=false;}
  });
  const details=card.querySelector('details');
  if(details)details.insertAdjacentElement('beforebegin',btn);else card.appendChild(btn);
@@ -328,11 +343,18 @@ cards.forEach(card=>{
 if(mode==='full')funding.value='support';
 if(mode==='partial')funding.value='partial';
 [search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,async user=>{
  if(!user){window.location.replace('login.html?returnUrl='+encodeURIComponent('scholarships.html'+location.search));return;}
- storageKey='scholarSphere:saved:'+user.uid;
- try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'));}catch(e){saved=new Set();}
- cards.forEach(updateSaveButton);runFilter();
+ currentUser=user;status.textContent='Loading your saved scholarships…';
+ try{
+  const snapshot=await getDocs(collection(db,'users',user.uid,'savedScholarships'));
+  saved=new Set(snapshot.docs.map(item=>item.id));
+  cards.forEach(updateSaveButton);runFilter();status.textContent='';
+ }catch(error){
+  console.error('Could not load saved scholarships:',error);
+  status.textContent='Could not load your saved list. Check your connection and Firestore Rules.';
+  runFilter();
+ }
 });
 </script>
 </body>
