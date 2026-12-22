@@ -32,8 +32,8 @@
 <body>
 <div class="top">
 <a href="index.html">← ScholarSphere Home</a>
-<h1>Explore Scholarship Opportunities</h1>
-<p>Search opportunities, compare the available details and continue to each provider's official website.</p>
+<h1 id="pageTitle">Explore Scholarship Opportunities</h1>
+<p id="pageDescription">Search and compare opportunities by country, study level and funding type.</p>
 </div>
 <div class="toolbar">
 <div class="search"><input id="q" type="search" placeholder="Search scholarship, country, subject or keyword..." oninput="filter()" aria-label="Search scholarships"></div>
@@ -242,6 +242,28 @@
 <script>
 let cur="all";
 let saved = JSON.parse(localStorage.getItem("saved")||"[]");
+const pageParams = new URLSearchParams(window.location.search);
+const requestedType = (pageParams.get("type")||"").toLowerCase();
+const requestedFilter = (pageParams.get("filter")||"").toLowerCase();
+function applyPageMode(){
+ const title=document.getElementById("pageTitle");
+ const description=document.getElementById("pageDescription");
+ const funding=document.getElementById("fundingFilter");
+ if(requestedFilter==="saved"){
+  cur="saved";
+  title.textContent="Your Saved Scholarships";
+  description.textContent="All the opportunities you have saved on this device, gathered in one place.";
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("on",b.textContent.toLowerCase().includes("saved")));
+ }else if(requestedType==="full"){
+  funding.value="full";
+  title.textContent="Fully Funded Scholarships";
+  description.textContent="Explore opportunities marked as fully funded. Confirm exact benefits with the official provider.";
+ }else if(requestedType==="partial"){
+  funding.value="partial";
+  title.textContent="Partial Funding Scholarships";
+  description.textContent="Explore opportunities offering partial financial support and review the costs not covered.";
+ }
+}
 function paint(){
  document.querySelectorAll(".card").forEach(c=>{
   let n=c.dataset.name||c.querySelector("h3")?.innerText||"";
@@ -289,6 +311,7 @@ document.getElementById("modal").style.display="block";
 window.closeM=()=>{
 document.getElementById("modal").style.display="none";
 };
+applyPageMode();
 filter();
 </script>
 <script type="module">
