@@ -301,7 +301,7 @@ import { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "ht
 const search=document.getElementById('search'),country=document.getElementById('country'),level=document.getElementById('level'),funding=document.getElementById('funding');
 const params=new URLSearchParams(location.search),mode=(params.get('type')||'').toLowerCase(),savedMode=(params.get('filter')||'').toLowerCase();
 let saved=new Set(),currentUser=null,scholarshipControls=new Map();
-const cards=[...document.querySelectorAll('.card')];
+let cards=[...document.querySelectorAll('.card')];
 const status=document.getElementById('saveStatus');
 function keyFor(card){return (card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function updateSaveButton(card){
@@ -322,8 +322,8 @@ function runFilter(){
  document.getElementById('count').textContent=n+' '+(savedMode==='saved'?'saved opportunities':'scholarship opportunities');
  document.getElementById('empty').hidden=n!==0;
  document.getElementById('heading').textContent=savedMode==='saved'?'Your Saved Scholarships':mode==='full'?'Tuition + Living Support Scholarships':mode==='partial'?'Partial Scholarships':'Explore Scholarships';
-}
-cards.forEach(card=>{
+} 
+function attachCard(card){
  const btn=document.createElement('button');btn.type='button';btn.className='save-btn';btn.textContent='♡ Save scholarship';
  btn.addEventListener('click',async()=>{
   if(!currentUser)return;
@@ -334,14 +334,13 @@ cards.forEach(card=>{
    if(wasSaved){await deleteDoc(ref);saved.delete(key);status.textContent='Scholarship removed from your saved list.';}
    else{await setDoc(ref,{scholarshipId:key,name:card.querySelector('h2')?.textContent||card.dataset.name||key,savedAt:serverTimestamp()});saved.add(key);status.textContent='Scholarship saved to your account.';}
    updateSaveButton(card);runFilter();
-  }catch(error){
-   console.error('Could not update saved scholarship:',error);
-   status.textContent='Could not save this scholarship. Check your connection and Firestore Rules, then try again.';
-  }finally{btn.disabled=false;}
+  }catch(error){console.error('Could not update saved scholarship:',error);status.textContent='Could not save this scholarship. Check your connection and Firestore Rules, then try again.';}
+  finally{btn.disabled=false;}
  });
  const details=card.querySelector('details');
  if(details)details.insertAdjacentElement('beforebegin',btn);else card.appendChild(btn);
-});
+}
+cards.forEach(attachCard);
 if(mode==='full')funding.value='support';
 if(mode==='partial')funding.value='partial';
 [search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));
@@ -353,6 +352,27 @@ onAuthStateChanged(auth,async user=>{
   saved=new Set(snapshot.docs.map(item=>item.id));
   const controlsSnapshot=await getDocs(collection(db,'scholarshipControls'));
   scholarshipControls=new Map(controlsSnapshot.docs.map(item=>[item.id,item.data()]));
+  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  controlsSnapshot.docs.forEach(item=>{
+   const data=item.data();if(data.custom!==true)return;
+   const card=document.createElement('article');card.className='card';
+   card.dataset.name=data.title||item.id;card.dataset.country=data.country||'';
+   card.dataset.level=data.level||"Bachelor's";card.dataset.funding=data.funding==='partial'?'partial':'support';
+   const levels=String(data.level||"Bachelor's").split(' ');
+   if(data.country&&!Array.from(country.options).some(option=>option.value===data.country)){const option=document.createElement('option');option.value=data.country;option.textContent=data.country;country.appendChild(option);}
+   card.innerHTML='<div class="card-head"><span class="country">'+escapeHTML(data.country||'International')+'</span><span class="funding">'+escapeHTML(data.fundingText||'Funding details on official page')+'</span></div>'+
+    '<h2>'+escapeHTML(data.title||'Scholarship')+'</h2><p class="provider">'+escapeHTML(data.provider||'Official provider')+'</p>'+
+    '<div class="levels">'+levels.map(level=>'<span>'+escapeHTML(level)+'</span>').join('')+'</div>'+
+    '<div class="quick"><div><b>Deadline</b><span>'+escapeHTML(data.deadline||'Check official page')+'</span></div><div><b>Study level</b><span>'+escapeHTML(data.level||'Check official page')+'</span></div></div>'+
+    '<details><summary>View full scholarship details</summary><div class="full">'+
+    '<h3>Benefits and coverage</h3><p>'+escapeHTML(data.benefits||'Check the official provider page.')+'</p>'+
+    '<h3>Eligibility</h3><p>'+escapeHTML(data.eligibility||'Check the official provider page.')+'</p>'+
+    (data.documents?'<h3>Required documents</h3><p>'+escapeHTML(data.documents)+'</p>':'')+
+    '<div class="links"><a class="link" href="'+escapeHTML(data.url||'#')+'" target="_blank" rel="noopener noreferrer">Official scholarship page ↗</a></div>'+
+    '<p>Information entered by the ScholarSphere administrator. Verify all details on the official provider website.</p></div></details>';
+   document.getElementById('cards').insertBefore(card,document.getElementById('empty'));
+   cards.push(card);attachCard(card);
+  });
   cards.forEach(updateSaveButton);runFilter();status.textContent='';
  }catch(error){
   console.error('Could not load saved scholarships:',error);
