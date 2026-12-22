@@ -150,7 +150,7 @@ async function saveProfile(){
    document.getElementById("interestText").textContent=interest||"Not added yet";
    alert("Profile updated successfully.");
    closeProfile();
- }catch(error){alert("Could not update profile. Please try again.");}
+ }catch(error){console.error("ScholarSphere profile save failed:",error);alert("Could not update profile: "+(error && (error.code || error.message) ? (error.code ? error.code+" — " : "")+error.message : String(error)));}
 }
 function doLogout(){ if(window.myAuth && window.mySignOut){ window.mySignOut(window.myAuth).then(()=>{ window.location.href="login.html"; }); } else { window.location.href="login.html"; } }
 </script><script>
