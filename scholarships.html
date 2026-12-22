@@ -47,6 +47,8 @@ button,a{ -webkit-tap-highlight-color:transparent }
 body{background:#f4f7fb;font-family:'DM Sans',Arial,sans-serif}.hero{padding:25px max(18px,calc((100% - 1180px)/2)) 42px;background:linear-gradient(120deg,#102342,#234b7d)}.back{display:inline-flex;padding:9px 13px;border:1px solid #ffffff38;border-radius:10px;color:#f6dfaa}.hero h1{font:800 clamp(30px,5vw,44px)/1.15 Manrope,'DM Sans',sans-serif;letter-spacing:-1.4px;margin:27px 0 10px}.hero p{font-size:15px;max-width:790px}.container{max-width:1180px;padding-top:28px}.intro{border-radius:15px;padding:18px 20px;box-shadow:0 7px 24px #14294a07}.controls{gap:12px;margin:22px 0 14px}.controls input,.controls select{border:1px solid #dfe6ef;border-radius:12px;background:#fff;padding:13px 14px;font:500 14px 'DM Sans',sans-serif;min-height:48px;outline:none}.controls input:focus,.controls select:focus{border-color:#8ba3c4;box-shadow:0 0 0 3px #1d416f12}.card{border:1px solid #e3e9f1!important;border-radius:18px!important;padding:23px!important;box-shadow:0 9px 28px #14294a08!important;margin:16px 0!important;background:#fff}.card h2{font:800 20px/1.35 Manrope,'DM Sans',sans-serif!important;color:#142b4d!important;letter-spacing:-.35px}.card-head{gap:10px;flex-wrap:wrap}.funding,.country{border-radius:8px!important}.levels span{border-radius:7px!important}.quick{gap:10px!important}.quick>div{background:#f7f9fc!important;border:1px solid #edf1f6!important;border-radius:11px!important;padding:12px!important}.card details{margin-top:16px}.card summary{border-radius:11px!important;padding:13px 15px!important;background:#f2f5fa!important;color:#17345c!important;font-weight:800!important;cursor:pointer}.full{line-height:1.75}.links .link{border-radius:10px!important;background:#17345c!important}.links .link.alt{background:#edf2f8!important;color:#17345c!important}.footer{max-width:1180px;margin:20px auto!important;border-radius:14px;padding:18px!important;line-height:1.7}
 @media(max-width:760px){.hero{padding:20px 16px 31px}.hero h1{margin-top:22px}.container{padding:20px 14px 32px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.card{padding:17px!important;margin:13px 0!important}.card h2{font-size:18px!important}.quick{grid-template-columns:1fr 1fr!important}.footer{margin:12px!important}}
 
+
+.save-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #dfe6ef;background:#fff;color:#53617a;border-radius:9px;padding:9px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;margin-top:12px}.save-btn:hover{border-color:#c7a45e;color:#8b641e}.save-btn.is-saved{background:#fff8e9;border-color:#e8d5a8;color:#8b641e}.save-btn:focus-visible{outline:3px solid #d9ad5555;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -289,14 +291,51 @@ body{background:#f4f7fb;font-family:'DM Sans',Arial,sans-serif}.hero{padding:25p
 <div class="links"><a class="link" href="https://education-in-russia.com/" target="_blank" rel="noopener">Official government application portal ↗</a><a class="link alt" href="https://studyinrussia.ru/en" target="_blank" rel="noopener">Official Study in Russia guide ↗</a></div>
 <p>Official programme information checked 22 December 2026. Nigeria-specific 2027 deadline and any additional benefits must be confirmed locally.</p>
 </div></details></article>
-\n<div class="empty" id="empty" hidden>Ba a sami scholarship da ta dace da wannan binciken ba.</div>
-</section>
-</main>
-<footer class="footer">ScholarSphere is an independent information directory. Scholarship providers make all admission and funding decisions. Deadlines and eligibility can change; confirm details on the official provider page before applying. No application fee is charged by ScholarSphere.</footer>
-<script>
+\n<div cla<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 const search=document.getElementById('search'),country=document.getElementById('country'),level=document.getElementById('level'),funding=document.getElementById('funding');
 const params=new URLSearchParams(location.search),mode=(params.get('type')||'').toLowerCase(),savedMode=(params.get('filter')||'').toLowerCase();
-function runFilter(){const q=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('.card').forEach(card=>{const ok=(!q||card.innerText.toLowerCase().includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='support')&&(mode!=='partial'||card.dataset.funding==='partial');card.hidden=!ok;if(ok)n++;});document.getElementById('count').textContent=n+' scholarship opportunities';document.getElementById('empty').hidden=n!==0;}
+let saved=new Set(),storageKey='';
+const cards=[...document.querySelectorAll('.card')];
+function keyFor(card){return (card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify([...saved]));}catch(e){alert('Your browser could not save this list. Check available device storage.');}}
+function updateSaveButton(card){
+ const key=keyFor(card),isSaved=saved.has(key),btn=card.querySelector('.save-btn');
+ if(!btn)return;
+ btn.classList.toggle('is-saved',isSaved);btn.setAttribute('aria-pressed',String(isSaved));
+ btn.innerHTML=isSaved?'♥ Saved':'♡ Save scholarship';
+}
+function runFilter(){
+ const q=search.value.trim().toLowerCase();let n=0;
+ cards.forEach(card=>{
+  const key=keyFor(card);
+  const ok=(!q||card.innerText.toLowerCase().includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='support')&&(mode!=='partial'||card.dataset.funding==='partial')&&(savedMode!=='saved'||saved.has(key));
+  card.hidden=!ok;if(ok)n++;
+ });
+ document.getElementById('count').textContent=n+' '+(savedMode==='saved'?'saved opportunities':'scholarship opportunities');
+ document.getElementById('empty').hidden=n!==0;
+ document.getElementById('heading').textContent=savedMode==='saved'?'Your Saved Scholarships':mode==='full'?'Tuition + Living Support Scholarships':mode==='partial'?'Partial Scholarships':'Explore Scholarships';
+}
+cards.forEach(card=>{
+ const btn=document.createElement('button');btn.type='button';btn.className='save-btn';btn.addEventListener('click',()=>{
+  const key=keyFor(card);if(saved.has(key))saved.delete(key);else saved.add(key);
+  persist();updateSaveButton(card);runFilter();
+ });
+ const details=card.querySelector('details');
+ if(details)details.insertAdjacentElement('beforebegin',btn);else card.appendChild(btn);
+});
+if(mode==='full')funding.value='support';
+if(mode==='partial')funding.value='partial';
+[search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));
+onAuthStateChanged(auth,user=>{
+ if(!user){window.location.replace('login.html?returnUrl='+encodeURIComponent('scholarships.html'+location.search));return;}
+ storageKey='scholarSphere:saved:'+user.uid;
+ try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'));}catch(e){saved=new Set();}
+ cards.forEach(updateSaveButton);runFilter();
+});
+</script>
+lementById('empty').hidden=n!==0;}
 if(mode==='full'){document.getElementById('heading').textContent='Tuition + Living Support Scholarships';funding.value='support';}
 if(mode==='partial'){document.getElementById('heading').textContent='Partial Scholarships';funding.value='partial';}
 [search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));runFilter();
