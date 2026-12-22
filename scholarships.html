@@ -1,329 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<style>body{visibility:hidden}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explore Scholarships | ScholarSphere</title>
+<title>Verified Scholarships | ScholarSphere</title>
 <style>
-:root{--navy:#101d3a;--navy2:#182b52;--gold:#f4bd4f;--ink:#172033;--muted:#657086;--paper:#f5f7fb;--line:#e5eaf2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:35px}
-.top{background:linear-gradient(120deg,#101d3a,#263e70);color:#fff;padding:24px max(18px,calc((100% - 1120px)/2)) 28px}
-.top a{color:#f4ca76;text-decoration:none;font-weight:bold}.top h1{font-size:clamp(27px,5vw,38px);margin:25px 0 8px}.top p{color:#d8e1f1;line-height:1.6;margin:0}
-.toolbar{max-width:1120px;margin:-1px auto 0;padding:18px 20px 8px}
-.search input{width:100%;padding:16px 18px;border-radius:12px;border:1px solid var(--line);font-size:15px;background:#fff;outline:none;box-shadow:0 6px 20px #172b5010}
-.filters{padding:14px 0;display:flex;gap:9px;overflow-x:auto}.filters button{border:1px solid var(--line);padding:10px 15px;border-radius:22px;background:#fff;font-weight:bold;white-space:nowrap;color:#43506a;cursor:pointer}.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.advanced{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 12px}
-.advanced select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#354158;font-size:14px}
-.count{color:var(--muted);font-size:13px;margin:8px 0 15px}.wrap{max-width:1120px;margin:auto;padding:0 20px 25px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;align-items:start}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:0;position:relative;box-shadow:0 5px 18px #172b5009;min-width:0}
-.card img{width:100%;height:155px;object-fit:cover;border-radius:11px;background:#e7ebf2}
-.card h3{font-size:17px;line-height:1.35;margin:12px 0 8px;color:var(--navy)}
-.card p{font-size:13px;color:#667187;line-height:1.65}.tag{display:inline-block;background:#edf1f8;color:#40506d;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin:2px}.tag-full{background:#e5f5eb;color:#246b43}
-.btn,.btn2{display:block;text-align:center;padding:11px 10px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:13px;margin-top:9px}
-.btn{background:var(--navy);color:#fff}.btn:hover{background:#263e70}.btn2{background:#fff;border:1px solid #d8dfeb;color:var(--navy)}
-.heart{position:absolute;top:23px;right:23px;background:#fff;border:0;font-size:20px;border-radius:50%;width:38px;height:38px;cursor:pointer;box-shadow:0 2px 9px #0002}
-.modal{display:none;position:fixed;inset:0;background:#081329aa;z-index:100}.modal>div{background:#fff;margin:40px auto;padding:22px;border-radius:16px;max-width:560px;width:calc(100% - 32px);max-height:80vh;overflow:auto}.modal button{float:right;border:0;background:#edf0f5;padding:8px 12px;border-radius:50%}
-.notice{max-width:1080px;margin:0 auto 25px;padding:15px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;color:#637087;font-size:13px;line-height:1.65}
-@media(max-width:900px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.top{padding:20px 16px 25px}.toolbar{padding:15px 15px 5px}.advanced{grid-template-columns:1fr 1fr}.wrap{grid-template-columns:1fr;padding:0 15px 22px;gap:13px}.card{padding:13px}.card img{height:175px}.top h1{margin-top:22px}}
+:root{--navy:#101d3a;--navy2:#20365f;--gold:#e7b64e;--ink:#172033;--muted:#68748a;--paper:#f4f6fa;--line:#e4e9f1;--green:#18794e;--greenbg:#e8f6ee;--amber:#8a5a00;--amberbg:#fff5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.hero{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1120px)/2)) 34px}
+.back{color:#f5d58e;text-decoration:none;font-weight:700}.hero h1{font-size:clamp(27px,5vw,40px);margin:28px 0 8px}.hero p{max-width:720px;color:#dbe4f2;line-height:1.65;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 38px}.trust{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:18px;line-height:1.6;font-size:13px;color:#536078}.trust strong{color:var(--navy)}
+.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:18px 0}.toolbar input,.toolbar select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+.stats{font-size:13px;color:var(--muted);margin:10px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px #15284a08;min-width:0}
+.cardtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.verified{display:inline-flex;align-items:center;gap:6px;background:var(--greenbg);color:var(--green);font-size:12px;font-weight:700;border-radius:20px;padding:7px 10px}.status{font-size:12px;font-weight:700;background:var(--amberbg);color:var(--amber);border-radius:20px;padding:7px 10px}
+.card h2{font-size:21px;color:var(--navy);margin:14px 0 7px}.sub{font-size:13px;color:var(--muted);margin:0 0 13px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{font-size:11px;font-weight:700;background:#edf1f7;color:#42516c;padding:6px 9px;border-radius:20px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.detail{background:#f7f8fb;border-radius:10px;padding:11px}.detail b{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.detail span{font-size:13px;font-weight:700;line-height:1.4}
+.card p{font-size:13px;line-height:1.65;color:#536078}.card h3{font-size:14px;color:var(--navy);margin:15px 0 7px}
+.coverage{padding:12px;background:#f7f8fb;border-radius:10px}.coverage ul{padding-left:18px;margin:6px 0}.coverage li{font-size:13px;line-height:1.65;color:#536078}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:11px 14px;border-radius:9px;font-size:13px;font-weight:700}.btn.secondary{background:#fff;color:var(--navy);border:1px solid #d6deea}
+.note{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:11px!important;color:#7a8497!important}
+.empty{background:#fff;border:1px dashed #cbd4e2;border-radius:14px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.6}
+footer{max-width:1120px;margin:auto;padding:0 18px 30px;color:#7a8497;font-size:11px;line-height:1.6}
+@media(max-width:700px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding:20px 16px 28px}.wrap{padding:17px 14px 30px}.details{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="top">
-<a href="dashboard.html">← Back to Dashboard</a>
-<h1 id="pageTitle">Explore Scholarship Opportunities</h1>
-<p id="pageDescription">Search and compare opportunities by country, study level and funding type.</p>
-</div>
+<header class="hero">
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+<h1 id="heading">Verified Scholarship Opportunities</h1>
+<p>Find real study opportunities with official sources, clear eligibility, accurate funding details and direct application links. ScholarSphere lists opportunities; the scholarship provider makes every award decision.</p>
+</header>
+<main class="wrap">
+<div class="trust"><span aria-hidden="true">✓</span><div><strong>Our verification standard</strong><br>We only label an opportunity “Verified” after checking an official government, university or programme source. Deadlines, eligibility and funding are shown only when the source confirms them. A verified programme is not a guarantee that every visitor is eligible.</div></div>
 <div class="toolbar">
-<div class="search"><input id="q" type="search" placeholder="Search scholarship, country, subject or keyword..." oninput="filter()" aria-label="Search scholarships"></div>
-<div class="filters">
-<button class="on" onclick="setF('all',this)">All opportunities</button>
-<button onclick="setF('Masters',this)">Masters</button>
-<button onclick="setF('Bachelors',this)">Bachelor's</button>
-<button onclick="setF('PhD',this)">PhD</button>
-<button onclick="setF('saved',this)">♥ Saved</button>
+<input id="search" type="search" placeholder="Search programme, country or study level" aria-label="Search scholarships">
+<select id="level"><option value="">All study levels</option><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="PhD">PhD</option></select>
+<select id="country"><option value="">All countries</option><option value="Hungary">Hungary</option></select>
 </div>
-<div class="advanced">
-<select id="countryFilter" onchange="filter()"><option value="">All countries</option><option>UK</option><option>Germany</option><option>Turkey</option><option>Japan</option><option>Korea</option><option>France</option><option>USA</option><option>Europe</option><option>Australia</option><option>China</option><option>Canada</option><option>Saudi Arabia</option><option>Qatar</option><option>UAE</option><option>Nigeria</option><option>Africa</option><option>Switzerland</option></select>
-<select id="levelFilter" onchange="filter()"><option value="">All study levels</option><option value="Bachelors">Bachelor's</option><option value="Masters">Master's</option><option value="PhD">PhD</option><option value="Fellowship">Fellowship</option></select>
-<select id="fundingFilter" onchange="filter()"><option value="">All funding types</option><option value="full">Fully funded</option><option value="partial">Partial funding</option></select>
+<p class="stats" id="count" aria-live="polite"></p>
+<section class="grid" id="cards">
+<article class="card" data-name="Stipendium Hungaricum" data-country="Hungary" data-level="Bachelor's Master's PhD">
+<div class="cardtop"><span class="verified">✓ Official source checked</span><span class="status">Open · 2027/2028</span></div>
+<h2>Stipendium Hungaricum</h2>
+<p class="sub">Government of Hungary · Hungary</p>
+<div class="chips"><span class="chip">Bachelor's</span><span class="chip">Master's</span><span class="chip">One-tier Master's</span><span class="chip">PhD</span><span class="chip">Tuition + living support</span></div>
+<div class="details">
+<div class="detail"><b>Online deadline</b><span>15 January 2027 · 2:00 PM CET</span></div>
+<div class="detail"><b>Nigerian DSA deadline</b><span>28 December 2026</span></div>
+<div class="detail"><b>Who can apply</b><span>International applicants via eligible sending partners</span></div>
+<div class="detail"><b>Application fee</b><span>Free</span></div>
 </div>
-<p class="count" id="count" aria-live="polite"></p>
+<h3>Funding confirmed by the official sources</h3>
+<div class="coverage"><ul><li>Tuition-free education.</li><li>Monthly stipend: HUF 43,700 for bachelor's/master's students; doctoral rates differ.</li><li>Free dormitory place subject to capacity, or HUF 40,000 monthly accommodation contribution.</li><li>Medical insurance and supplementary coverage under programme rules.</li></ul></div>
+<h3>Important limits for applicants from Nigeria</h3>
+<p>The Nigerian Department of Scholarship Awards (DSA) requires undergraduate applicants to have a 2025 or 2026 WAEC certificate with 7 distinctions (A/B grades), and to be 18 by 31 August 2027 but no older than 22. Postgraduate applicants need at least a 2:1 or First Class; age limits also apply. The DSA requires its supporting documents by 28 December 2026. Check the official notices carefully before applying.</p>
+<p><strong>Not covered:</strong> International travel costs and all personal living expenses are not guaranteed. The monthly stipend and accommodation support may not cover the full cost of living.</p>
+<div class="actions">
+<a class="btn" href="https://apply.stipendiumhungaricum.hu/" target="_blank" rel="noopener">Official application portal ↗</a>
+<a class="btn secondary" href="https://abuja.mfa.gov.hu/en/articles/stipendium-hungaricum-scholarship-20272028-applications-open-until-15-january-2027" target="_blank" rel="noopener">Embassy verification ↗</a>
+<a class="btn secondary" href="https://education.gov.ng/stipendium-hungaricum-scholarship-2027-2028-academic-year/" target="_blank" rel="noopener">Nigeria DSA notice ↗</a>
 </div>
-<div class="wrap" id="list">
-
-<div class="card" data-level="Masters" data-name="Chevening">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇬🇧 Chevening - UK</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Masters</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Visa<br><b>Check Official Website for Deadline</b></p>
-<a class="btn" href="https://www.chevening.org" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Chevening','UK')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Bachelors Masters PhD" data-name="Turkiye">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇹🇷 Turkiye Burslari - Turkey</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 All Levels</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Free Accommodation + Flight + 1 Year Turkish Course<br><b>Opens: January - Check Official Website</b></p>
-<a class="btn" href="https://www.turkiyeburslari.gov.tr" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Turkiye Burslari','Turkey')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Masters PhD" data-name="DAAD">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇩🇪 DAAD - Germany</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Masters / PhD</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Insurance + Flight<br><b>Check Official Website for Deadline</b></p>
-<a class="btn" href="https://www.daad.de/en/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('DAAD','Germany')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Bachelors Masters PhD" data-name="MEXT">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇯🇵 MEXT - Japan</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 All Levels</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight<br><b>🟢 Open Now - Check Official Website</b></p>
-<a class="btn" href="https://www.studyinjapan.go.jp/en/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('MEXT','Japan')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Bachelors Masters" data-name="GKS">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇰🇷 GKS - Korea</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Bachelors / Masters</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Korean Course<br><b>🟢 Open Now - Check Official Website</b></p>
-<a class="btn" href="https://www.studyinkorea.go.kr" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('GKS','Korea')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Masters PhD" data-name="Eiffel">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇫🇷 Eiffel - France</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Masters / PhD</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Insurance<br><b>🟢 Open Now - Check Official Website</b></p>
-<a class="btn" href="https://www.campusfrance.org/en/eiffel-scholarship" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Eiffel','France')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Masters PhD" data-name="Fulbright">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇺🇸 Fulbright - USA</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Masters / PhD</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Insurance<br><b>Check Official Website for Deadline</b></p>
-<a class="btn" href="https://foreign.fulbrightonline.org" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Fulbright','USA')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Masters" data-name="Erasmus">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇪🇺 Erasmus Mundus - Europe</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Masters</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Insurance<br><b>Check Official Website for Deadline</b></p>
-<a class="btn" href="https://erasmus-plus.ec.europa.eu" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Erasmus Mundus','Europe')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Bachelors Masters" data-name="Australia">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇦🇺 Australia Awards</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 Bachelors / Masters</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Flight + Insurance<br><b>🟢 Open Now - Check Official Website</b></p>
-<a class="btn" href="https://www.dfat.gov.au/people-to-people/australia-awards" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Australia Awards','Australia')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-level="Bachelors Masters PhD" data-name="CSC">
-<button class="heart" onclick="save(this)">🤍</button>
-<img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'">
-<h3>🇨🇳 CSC - China</h3>
-<span class="tag tag-full">💰 Fully Funded</span>
-<span class="tag">🎓 All Levels</span>
-<p><b>You Get:</b> Full Tuition + Monthly Allowance + Free Accommodation<br><b>Check Official Website for Deadline</b></p>
-<a class="btn" href="https://www.campuschina.org" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('CSC','China')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Commonwealth UK" data-country="UK" data-level="Masters" data-funding="full">
-<h3>🇬🇧 Commonwealth Scholarship - UK</h3>
-<p><b>Fully Funded - Masters + PhD</b><br>UK Government for Commonwealth countries incl. Nigeria. Tuition, airfare, living allowance.</p>
-<a class="btn" href="https://cscuk.fcdo.gov.uk/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Commonwealth','UK')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Vanier Canada" data-country="Canada" data-level="PhD" data-funding="full">
-<h3>🇨🇦 Vanier Scholarship - Canada</h3>
-<p><b>Fully Funded - PhD - $50,000 / Year</b><br>Canada's most prestigious PhD scholarship. 3 years funding.</p>
-<a class="btn" href="https://vanier.gc.ca/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Vanier','Canada')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="King Abdulaziz Saudi" data-country="Saudi Arabia" data-level="All" data-funding="full">
-<h3>🇸🇦 King Abdulaziz Scholarship - Saudi Arabia</h3>
-<p><b>Fully Funded - Bachelor, Masters, PhD</b><br>Free tuition, monthly allowance, free accommodation, health care.</p>
-<a class="btn" href="https://www.kau.edu.sa/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('King Abdulaziz','Saudi')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Qatar University" data-country="Qatar" data-level="Bachelor" data-funding="full">
-<h3>🇶🇦 Qatar University Scholarship - Qatar</h3>
-<p><b>Fully Funded - Bachelor</b><br>Tuition, accommodation, airfare for international students.</p>
-<a class="btn" href="https://www.qu.edu.qa/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Qatar University','Qatar')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="MBZUAI UAE" data-country="UAE" data-level="Masters" data-funding="full">
-<h3>🇦🇪 MBZUAI Scholarship - UAE</h3>
-<p><b>Fully Funded - Masters + PhD in AI</b><br>Best for AI students. Full tuition + $2000 monthly stipend.</p>
-<a class="btn" href="https://mbzuai.ac.ae/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('MBZUAI','UAE')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="PTDF Nigeria" data-country="Nigeria" data-level="Masters" data-funding="full">
-<h3>🇳🇬 PTDF Scholarship - Nigeria</h3>
-<p><b>Fully Funded - Masters + PhD - Oil & Gas</b><br>For Nigerians to study in UK, Germany, France, Malaysia. Very popular!</p>
-<a class="btn" href="https://ptdf.gov.ng/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('PTDF','Nigeria')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="NNPC SEPLAT Nigeria" data-country="Nigeria" data-level="Bachelor" data-funding="partial">
-<h3>🇳🇬 NNPC / SEPLAT Scholarship - Nigeria</h3>
-<p><b>Undergraduate - ₦200,000 / Year</b><br>For Nigerian undergraduates. SEPLAT, NNPC, Agbami, TotalEnergies.</p>
-<a class="btn" href="https://www.seplat.com/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('SEPLAT','Nigeria')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Mastercard Foundation Africa" data-country="Africa" data-level="All" data-funding="full">
-<h3>🌍 Mastercard Foundation Scholarship - Africa</h3>
-<p><b>Fully Funded - Bachelor, Masters</b><br>For African students with leadership potential. Tuition, books, accommodation, travel.</p>
-<a class="btn" href="https://mastercardfdn.org/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Mastercard','Africa')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Humphrey USA" data-country="USA" data-level="Fellowship" data-funding="full">
-<h3>🇺🇸 Hubert Humphrey Fellowship - USA</h3>
-<p><b>Fully Funded - 1 Year Professional</b><br>US Government Fellowship for young professionals. 10 months in USA.</p>
-<a class="btn" href="https://www.humphreyfellowship.org/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Humphrey','USA')">📝 How To Apply</a>
-</div>
-
-<div class="card" data-name="Swiss Excellence Switzerland" data-country="Switzerland" data-level="Masters" data-funding="full">
-<h3>🇨🇭 Swiss Government Excellence Scholarship - Switzerland</h3>
-<p><b>Fully Funded - Masters, PhD, Postdoc</b><br>Monthly payment, tuition exemption, health insurance, airfare.</p>
-<a class="btn" href="https://www.sbfi.admin.ch/" target="_blank">Visit Official Website →</a>
-<a class="btn2" href="javascript:void(0)" onclick="guide('Swiss','Switzerland')">📝 How To Apply</a>
-</div>
-</div>
-<div class="modal" id="modal">
-<div>
-<button onclick="closeM()">✕</button>
-<div id="mBody"></div>
-</div>
-</div>
+<p class="note">Last checked: 22 December 2026. Sources: Embassy of Hungary in Abuja, Hungary's Stipendium Hungaricum programme, and Nigeria's Federal Ministry of Education / DSA. Confirm current rules on the official pages before submitting.</p>
+</article>
+<div class="empty" id="empty" hidden>No verified opportunity matches these filters right now. We will only add another listing after checking its official source.</div>
+</section>
+</main>
+<footer>ScholarSphere is an independent scholarship information directory. We do not award scholarships, collect application fees, or guarantee admission or funding. Always apply through the official provider website.</footer>
 <script>
-let cur="all";
-let saved = JSON.parse(localStorage.getItem("saved")||"[]");
-const pageParams = new URLSearchParams(window.location.search);
-const requestedType = (pageParams.get("type")||"").toLowerCase();
-const requestedFilter = (pageParams.get("filter")||"").toLowerCase();
-function applyPageMode(){
- const title=document.getElementById("pageTitle");
- const description=document.getElementById("pageDescription");
- const funding=document.getElementById("fundingFilter");
- if(requestedFilter==="saved"){
-  cur="saved";
-  title.textContent="Your Saved Scholarships";
-  description.textContent="All the opportunities you have saved on this device, gathered in one place.";
-  document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("on",b.textContent.toLowerCase().includes("saved")));
- }else if(requestedType==="full"){
-  funding.value="full";
-  title.textContent="Fully Funded Scholarships";
-  description.textContent="Explore opportunities marked as fully funded. Confirm exact benefits with the official provider.";
- }else if(requestedType==="partial"){
-  funding.value="partial";
-  title.textContent="Partial Funding Scholarships";
-  description.textContent="Explore opportunities offering partial financial support and review the costs not covered.";
- }
-}
-function paint(){
- document.querySelectorAll(".card").forEach(c=>{
-  let n=c.dataset.name||c.querySelector("h3")?.innerText||"";
-  let heart=c.querySelector(".heart");
-  if(!heart){heart=document.createElement("button");heart.className="heart";heart.type="button";heart.setAttribute("aria-label","Save scholarship");heart.onclick=function(){save(this)};c.appendChild(heart);}
-  heart.innerText=saved.includes(n)?"❤️":"🤍";
- });
-}
-paint();
-window.save=(btn)=>{
- const c=btn.closest(".card");const n=c.dataset.name||c.querySelector("h3")?.innerText||"";
- if(saved.includes(n))saved=saved.filter(x=>x!==n);else saved.push(n);
- localStorage.setItem("saved",JSON.stringify(saved));paint();filter();
-};
-window.setF=(f,btn)=>{
- cur=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("on"));
- btn.classList.add("on");filter();
-};
-window.filter=()=>{
- const q=(document.getElementById("q")?.value||"").toLowerCase();
- const country=(document.getElementById("countryFilter")?.value||"").toLowerCase();
- const level=document.getElementById("levelFilter")?.value||"";
- const funding=document.getElementById("fundingFilter")?.value||"";
- let shown=0;const cards=[...document.querySelectorAll(".card")];
- cards.forEach(c=>{
-  const text=c.innerText.toLowerCase();
-  const name=c.dataset.name||c.querySelector("h3")?.innerText||"";
-  const qOK=text.includes(q);
-  const countryOK=!country||text.includes(country)||(country==="uk"&&text.includes("united kingdom"))||(country==="turkey"&&text.includes("türkiye"));
-  const levelText=(c.dataset.level||"")+" "+text;
-  const levelOK=!level||(level==="Bachelors"&&(/bachelor/.test(levelText)))||(level!=="Bachelors"&&levelText.toLowerCase().includes(level.toLowerCase()));
-  const fundingText=(c.dataset.funding||"").toLowerCase();
-  const fundingOK=!funding||(funding==="full"?(fundingText==="full"||text.includes("fully funded")):(fundingText==="partial"||text.includes("partial")));
-  const savedOK=cur!=="saved"||saved.includes(name);
-  const quickOK=cur==="all"||cur==="saved"||(cur==="Bachelors"?/bachelor/.test(levelText):levelText.toLowerCase().includes(cur.toLowerCase()));
-  const show=qOK&&countryOK&&levelOK&&fundingOK&&savedOK&&quickOK;
-  c.style.display=show?"block":"none";if(show)shown++;
- });
- document.getElementById("count").innerText=shown+" opportunities found · "+saved.length+" saved";
-};
-window.guide=(name,country)=>{
-document.getElementById("mBody").innerHTML=`<h2>📝 How To Apply - ${name}</h2><p><b>Step 1:</b> Open the provider's official website using the link on the scholarship listing.<br><br><b>Step 2:</b> Review the provider's instructions and check whether applications are currently open.<br><br><b>Step 3:</b> Check the exact documents required for this specific opportunity on the provider's website.<br><br><b>Step 4:</b> Follow the provider's official application process and deadline.</p>`;
-document.getElementById("modal").style.display="block";
-};
-window.closeM=()=>{
-document.getElementById("modal").style.display="none";
-};
-applyPageMode();
-filter();
+const search=document.getElementById('search'),level=document.getElementById('level'),country=document.getElementById('country');
+function filterCards(){const q=search.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(card=>{const ok=(!q||card.innerText.toLowerCase().includes(q))&&(!level.value||card.dataset.level.includes(level.value))&&(!country.value||card.dataset.country===country.value);card.hidden=!ok;if(ok)shown++;});document.getElementById('count').textContent=shown+' verified opportunity'+(shown===1?'':'ies')+' listed';document.getElementById('empty').hidden=shown!==0;}
+[search,level,country].forEach(el=>el.addEventListener(el===search?'input':'change',filterCards));filterCards();
 </script>
 <script type="module">
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 onAuthStateChanged(auth, (user) => {
   if (!user) {
-    const returnTo = encodeURIComponent("scholarships.html");
-    window.location.replace("login.html?returnUrl=" + returnTo);
+    window.location.replace("login.html?returnUrl=" + encodeURIComponent("scholarships.html"));
     return;
   }
-  document.body.style.visibility = "visible";
 });
 </script>
 </body>
