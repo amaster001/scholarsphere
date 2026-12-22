@@ -9,6 +9,23 @@
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 24px #152c4b08}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font:800 25px Manrope;color:var(--navy);margin:10px 0 4px}.stat-note{font-size:10px;color:#9aa4b4}.panel{margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font:800 17px Manrope;color:var(--navy);margin:0}.tag{font-size:10px;font-weight:800;background:#f0f3f8;color:#64718a;padding:6px 9px;border-radius:20px}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:12px;vertical-align:middle}th{color:#718097;font-size:10px;text-transform:uppercase;letter-spacing:.5px}td strong{color:var(--navy)}.sub{display:block;color:#8490a2;font-size:10px;margin-top:4px}.actions{display:flex;gap:6px;flex-wrap:wrap}.action{font-size:11px;padding:8px 10px}.action.primary{background:#17345c;color:white;border-color:#17345c}.action.warn{color:#9b3434;border-color:#f0d4d4}.empty{border:1px dashed #d8e0eb;border-radius:13px;padding:22px 16px;text-align:center;color:var(--muted);font-size:12px}.notice{margin-top:13px;padding:12px 14px;background:#fff8e9;border:1px solid #f1dfb9;border-radius:12px;color:#75551c;font-size:11px;line-height:1.6}.msg{font-size:12px;color:var(--muted);margin:8px 0}.denied{display:none;max-width:520px;margin:12vh auto;background:white;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}.denied h2{color:#9b3434}.denied p{font-size:13px;color:var(--muted);line-height:1.7}.btn{display:inline-block;margin-top:10px;background:var(--navy);color:white;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800}
 @media(max-width:760px){.wrap{margin:22px auto}.grid{grid-template-columns:repeat(2,1fr)}.intro{align-items:flex-start;flex-direction:column}.top{padding:0 15px}.logo{font-size:19px}.pill{display:none}.stat{padding:15px}.stat-value{font-size:22px}}
+
+@media(max-width:760px){
+ .tablewrap{overflow:visible}
+ table{min-width:0;width:100%}
+ thead{display:none}
+ tbody tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:8px;background:#fff}
+ tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 7px;border-bottom:1px solid #edf0f5;overflow-wrap:anywhere}
+ tbody td:last-child{border-bottom:0}
+ tbody td:nth-child(1):before{content:"SCHOLARSHIP";font-size:9px;font-weight:800;color:#718097;min-width:82px}
+ tbody td:nth-child(2):before{content:"DESTINATION";font-size:9px;font-weight:800;color:#718097;min-width:82px}
+ tbody td:nth-child(3):before{content:"STATUS";font-size:9px;font-weight:800;color:#718097;min-width:82px}
+ tbody td:nth-child(4){display:block}
+ tbody td:nth-child(4):before{content:"ACTIONS";display:block;font-size:9px;font-weight:800;color:#718097;margin-bottom:9px}
+ tbody td:nth-child(4) .actions{display:flex;gap:8px}
+ tbody td:nth-child(4) .action{font-size:12px;padding:10px 12px}
+}
+
 </style></head><body>
 <header class="top"><a class="logo" href="dashboard.html">Scholar<span>Sphere</span></a><div class="topright"><span class="pill">ADMIN WORKSPACE</span><button class="logout" id="logoutBtn">Log out</button></div></header>
 <main class="wrap" id="adminApp">
