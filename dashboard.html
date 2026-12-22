@@ -127,7 +127,7 @@ function closeProfile(){
  const modal=document.getElementById("profileModal");
  if(modal) modal.style.display="none";
 }
-async async function saveProfile(){
+async function saveProfile(){
  const user=window.myAuth && window.myAuth.currentUser;
  if(!user){ alert("Please sign in again."); return; }
  const name=document.getElementById("profileNameInput").value.trim();
@@ -137,7 +137,7 @@ async async function saveProfile(){
  try{
    await window.updateMyProfile(user,{displayName:name});
    localStorage.setItem("scholarSphereProfile_"+user.uid,JSON.stringify({dreamCountry,interest}));
-   const niceName=name.replace(/[._-]/g," ").replace(/\\b\\w/g,ch=>ch.toUpperCase());
+   const niceName=name.replace(/[._-]/g," ").replace(/\b\w/g,ch=>ch.toUpperCase());
    ["userName","topName","profileName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=niceName;});
    ["topAvatar","profileAvatar"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=niceName.charAt(0).toUpperCase();});
    document.getElementById("dreamCountry").textContent=dreamCountry||"Not added yet";
