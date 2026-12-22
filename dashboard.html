@@ -85,7 +85,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <script type="module">
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 window.updateMyProfile = updateProfile;
 window.myAuth = auth;
 window.mySignOut = signOut;
@@ -99,10 +99,12 @@ onAuthStateChanged(auth, async (user) => {
  put("profileEmail", user.email || "Not available");
  const prefsKey = "scholarSphereProfile_" + user.uid;
  try {
-   const prefs = JSON.parse(localStorage.getItem(prefsKey) || "{}");
+   const localPrefs = JSON.parse(localStorage.getItem(prefsKey) || "{}");
+   const profileSnap = await getDoc(doc(db, "users", user.uid));
+   const prefs = profileSnap.exists() ? profileSnap.data() : localPrefs;
    put("dreamCountry", prefs.dreamCountry || "Not added yet");
    put("interestText", prefs.interest || "Not added yet");
-   document.getElementById("profileNameInput").value = user.displayName || "";
+   document.getElementById("profileNameInput").value = user.displayName || prefs.displayName || "";
    document.getElementById("dreamInput").value = prefs.dreamCountry || "";
    document.getElementById("interestInput").value = prefs.interest || "";
  } catch(e) {}
@@ -135,6 +137,7 @@ async function saveProfile(){
  if(!name){ alert("Please enter your name."); return; }
  try{
    await window.updateMyProfile(user,{displayName:name});
+   await setDoc(doc(db,"users",user.uid),{displayName:name,email:user.email||"",dreamCountry,interest,updatedAt:serverTimestamp()},{merge:true});
    localStorage.setItem("scholarSphereProfile_"+user.uid,JSON.stringify({dreamCountry,interest}));
    const niceName=name.replace(/[._-]/g," ").replace(/\b\w/g,ch=>ch.toUpperCase());
    ["userName","topName","profileName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=niceName;});
