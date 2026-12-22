@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<style>body{visibility:hidden}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore Scholarships | ScholarSphere</title>
@@ -289,6 +290,18 @@ window.closeM=()=>{
 document.getElementById("modal").style.display="none";
 };
 filter();
+</script>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    const returnTo = encodeURIComponent("scholarships.html");
+    window.location.replace("login.html?returnUrl=" + returnTo);
+    return;
+  }
+  document.body.style.visibility = "visible";
+});
 </script>
 </body>
 </html>
