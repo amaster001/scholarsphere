@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard - ScholarSphere</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;visibility:hidden}a{text-decoration:none;color:inherit}
+.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1200px)/2));position:sticky;top:0;z-index:5}.logo{font:800 22px Manrope;color:var(--navy)}.logo span{color:#b98731}.topright{display:flex;align-items:center;gap:12px}.pill{font-size:11px;font-weight:800;color:#8a641e;background:#fbf4e5;padding:7px 11px;border-radius:30px}.logout{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:9px;font-weight:700;color:#53617a}
+.wrap{width:min(1200px,calc(100% - 36px));margin:30px auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#a0711d;font-weight:800}.intro h1{font:800 clamp(26px,4vw,36px) Manrope;color:var(--navy);margin:8px 0}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.status{font-size:11px;color:#28754f;background:#e9f5ef;padding:8px 12px;border-radius:30px;font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 24px #152c4b08}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font:800 25px Manrope;color:var(--navy);margin:10px 0 4px}.stat-note{font-size:10px;color:#9aa4b4}.panel{margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font:800 17px Manrope;color:var(--navy);margin:0}.tag{font-size:10px;font-weight:800;background:#f0f3f8;color:#64718a;padding:6px 9px;border-radius:20px}.empty{border:1px dashed #d8e0eb;border-radius:13px;padding:28px 16px;text-align:center}.emptyicon{font-size:27px}.empty h3{font-size:14px;color:var(--navy);margin:10px 0 6px}.empty p{font-size:12px;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{background:#f8fafd;border:1px solid var(--line);border-radius:13px;padding:15px}.feature b{display:block;font-size:12px;color:var(--navy);margin:7px 0}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.notice{margin-top:16px;padding:13px 15px;background:#fff8e9;border:1px solid #f1dfb9;border-radius:12px;color:#75551c;font-size:11px;line-height:1.6}.denied{display:none;max-width:520px;margin:12vh auto;background:white;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}.denied h2{color:#9b3434}.denied p{font-size:13px;color:var(--muted);line-height:1.7}.btn{display:inline-block;margin-top:10px;background:var(--navy);color:white;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800}
+@media(max-width:760px){.wrap{margin:22px auto}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.top{padding:0 15px}.logo{font-size:19px}.pill{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="dashboard.html">Scholar<span>Sphere</span></a><div class="topright"><span class="pill">ADMIN WORKSPACE</span><button class="logout" id="logoutBtn">Log out</button></div></header>
+<main class="wrap" id="adminApp">
+<section class="intro"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage the scholarship discovery workflow and review platform activity.</p></div><span class="status">✓ Admin verified</span></section>
+<section class="grid">
+<div class="stat"><div class="stat-label">Discovered scholarships</div><div class="stat-value">—</div><div class="stat-note">Discovery service not connected</div></div>
+<div class="stat"><div class="stat-label">Awaiting review</div><div class="stat-value">—</div><div class="stat-note">Review queue not connected</div></div>
+<div class="stat"><div class="stat-label">Published listings</div><div class="stat-value">16</div><div class="stat-note">Current directory cards</div></div>
+<div class="stat"><div class="stat-label">Expired listings</div><div class="stat-value">—</div><div class="stat-note">Expiry monitoring not connected</div></div>
+</section>
+<section class="panel"><div class="panelhead"><h2>Scholarship discovery</h2><span class="tag">NEXT MODULE</span></div><div class="empty"><div class="emptyicon">🌐</div><h3>Automatic discovery is not connected yet</h3><p>When the discovery service is built, new opportunities from official university and government sources will appear here for review. Nothing will be published automatically without admin approval.</p></div></section>
+<section class="panel"><div class="panelhead"><h2>Admin tools</h2><span class="tag">PLANNED WORKFLOW</span></div><div class="features">
+<div class="feature"><div>🔎</div><b>Review discovered opportunities</b><p>Inspect source links, eligibility, funding details and deadlines before approval.</p></div>
+<div class="feature"><div>✏️</div><b>Edit scholarship records</b><p>Correct listing details and verify official application routes before publishing.</p></div>
+<div class="feature"><div>📣</div><b>Publish or reject</b><p>Choose which reviewed opportunities become visible in the public directory.</p></div>
+</div><div class="notice"><b>Important:</b> This is the first secure Admin Dashboard shell. Automatic discovery, live review queues and editing/publishing controls still need to be developed and connected.</div></section>
+</main>
+<section class="denied" id="denied"><h2>Admin access denied</h2><p>This account does not have the required ScholarSphere admin permission. You can return to the student dashboard.</p><a class="btn" href="dashboard.html">Back to dashboard</a></section>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app=document.getElementById("adminApp");
+const denied=document.getElementById("denied");
+document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html");});
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){location.replace("login.html?returnUrl=admin.html");return;}
+  try{
+    const snap=await getDoc(doc(db,"admins",user.uid));
+    if(snap.exists() && snap.data().role==="admin"){
+      document.body.style.visibility="visible";
+    }else{
+      app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";
+    }
+  }catch(error){
+    app.style.display="none";denied.style.display="block";denied.querySelector("p").textContent="Admin permission could not be verified. Check your internet connection and Firestore rules, then try again.";document.body.style.visibility="visible";
+  }
+});
+</script>
+</body>
+</html>
