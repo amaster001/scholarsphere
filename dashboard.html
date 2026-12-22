@@ -89,7 +89,7 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-
 window.updateMyProfile = updateProfile;
 window.myAuth = auth;
 window.mySignOut = signOut;
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
  if (!user) { window.location.replace("login.html"); return; }
  const name = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
  const niceName = name.replace(/[._-]/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
@@ -127,7 +127,7 @@ function closeProfile(){
  const modal=document.getElementById("profileModal");
  if(modal) modal.style.display="none";
 }
-async function saveProfile(){
+async async function saveProfile(){
  const user=window.myAuth && window.myAuth.currentUser;
  if(!user){ alert("Please sign in again."); return; }
  const name=document.getElementById("profileNameInput").value.trim();
