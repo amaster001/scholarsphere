@@ -39,6 +39,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <a class="side-link" href="scholarships.html?type=full"><span class="side-icon">✦</span>Fully funded</a>
 <a class="side-link" href="scholarships.html?type=partial"><span class="side-icon">◈</span>Partial funding</a>
 <a class="side-link" href="scholarships.html?filter=saved"><span class="side-icon">♡</span>Saved opportunities</a>
+<a class="side-link" id="adminSideLink" href="admin.html" style="display:none"><span class="side-icon">⚙</span>Admin Dashboard</a>
 <div class="side-label" style="margin-top:14px">YOUR ACCOUNT</div>
 <a class="side-link" href="javascript:void(0)" onclick="openProfile()"><span class="side-icon">◉</span>My profile</a>
 
@@ -53,6 +54,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <a class="action-card" href="scholarships.html?type=partial"><div class="action-icon">◈</div><h3>Partial funding</h3><p>Explore scholarships with partial financial support.</p><span class="action-arrow">View opportunities →</span></a>
 <a class="action-card" href="scholarships.html?filter=saved"><div class="action-icon">♡</div><h3>Saved opportunities</h3><p>Return to scholarship listings you have saved.</p><span class="action-arrow">View saved →</span></a>
 <a class="action-card" href="javascript:void(0)" onclick="openProfile()"><div class="action-icon">◉</div><h3>My profile</h3><p>Review your account details and update your preferences.</p><span class="action-arrow">Manage profile →</span></a>
+<a class="action-card" id="adminActionCard" href="admin.html" style="display:none"><div class="action-icon">⚙</div><h3>Admin Dashboard</h3><p>Manage and review ScholarSphere platform operations.</p><span class="action-arrow">Open admin workspace →</span></a>
 
 </section>
 <section class="lower-grid"><div class="panel"><h2>How ScholarSphere works</h2><p class="panel-sub">A simple way to discover opportunities and reach the right application source.</p><div class="steps">
@@ -81,8 +83,10 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <button onclick="doLogout()" style="background:#ffc107;color:#000;margin-top:10px">Logout</button>
 </div></div></div>
 <script type="module">
-import { auth } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+window.updateMyProfile = updateProfile;
 window.myAuth = auth;
 window.mySignOut = signOut;
 onAuthStateChanged(auth, (user) => {
@@ -93,10 +97,55 @@ onAuthStateChanged(auth, (user) => {
  put("userName", niceName); put("topName", niceName); put("topAvatar", niceName.charAt(0).toUpperCase()); put("profileName", niceName);
  put("profileAvatar", niceName.charAt(0).toUpperCase());
  put("profileEmail", user.email || "Not available");
+ const prefsKey = "scholarSphereProfile_" + user.uid;
+ try {
+   const prefs = JSON.parse(localStorage.getItem(prefsKey) || "{}");
+   put("dreamCountry", prefs.dreamCountry || "Not added yet");
+   put("interestText", prefs.interest || "Not added yet");
+   document.getElementById("profileNameInput").value = user.displayName || "";
+   document.getElementById("dreamInput").value = prefs.dreamCountry || "";
+   document.getElementById("interestInput").value = prefs.interest || "";
+ } catch(e) {}
+ try {
+   const adminSnap = await getDoc(doc(db, "admins", user.uid));
+   if (adminSnap.exists() && adminSnap.data().role === "admin") {
+     const side = document.getElementById("adminSideLink");
+     const card = document.getElementById("adminActionCard");
+     if (side) side.style.display = "flex";
+     if (card) card.style.display = "flex";
+   }
+ } catch(e) { console.warn("Admin link visibility check failed", e); }
  document.body.style.visibility = "visible";
 });
 </script>
 <script>
+function openProfile(){
+ const modal=document.getElementById("profileModal");
+ if(modal) modal.style.display="flex";
+}
+function closeProfile(){
+ const modal=document.getElementById("profileModal");
+ if(modal) modal.style.display="none";
+}
+async function saveProfile(){
+ const user=window.myAuth && window.myAuth.currentUser;
+ if(!user){ alert("Please sign in again."); return; }
+ const name=document.getElementById("profileNameInput").value.trim();
+ const dreamCountry=document.getElementById("dreamInput").value.trim();
+ const interest=document.getElementById("interestInput").value.trim();
+ if(!name){ alert("Please enter your name."); return; }
+ try{
+   await window.updateMyProfile(user,{displayName:name});
+   localStorage.setItem("scholarSphereProfile_"+user.uid,JSON.stringify({dreamCountry,interest}));
+   const niceName=name.replace(/[._-]/g," ").replace(/\\b\\w/g,ch=>ch.toUpperCase());
+   ["userName","topName","profileName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=niceName;});
+   ["topAvatar","profileAvatar"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=niceName.charAt(0).toUpperCase();});
+   document.getElementById("dreamCountry").textContent=dreamCountry||"Not added yet";
+   document.getElementById("interestText").textContent=interest||"Not added yet";
+   alert("Profile updated successfully.");
+   closeProfile();
+ }catch(error){alert("Could not update profile. Please try again.");}
+}
 function doLogout(){ if(window.myAuth && window.mySignOut){ window.mySignOut(window.myAuth).then(()=>{ window.location.href="login.html"; }); } else { window.location.href="login.html"; } }
 </script><script>
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,ha,fr,ar,yo,ig,sw,es,pt,hi,zh,de,it,nl,ru,tr,fa,ur,bn,id,ms,th,vi,ko,ja,am,so,ff,tw,zu,af,pl,uk,pa,ta,te,mr,ne,km,lo,my',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
