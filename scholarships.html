@@ -335,15 +335,5 @@ onAuthStateChanged(auth,user=>{
  cards.forEach(updateSaveButton);runFilter();
 });
 </script>
-lementById('empty').hidden=n!==0;}
-if(mode==='full'){document.getElementById('heading').textContent='Tuition + Living Support Scholarships';funding.value='support';}
-if(mode==='partial'){document.getElementById('heading').textContent='Partial Scholarships';funding.value='partial';}
-[search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));runFilter();
-</script>
-<script type="module">
-import { auth } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-onAuthStateChanged(auth,(user)=>{if(!user){window.location.replace("login.html?returnUrl="+encodeURIComponent("scholarships.html"));}});
-</script>
 </body>
 </html>
