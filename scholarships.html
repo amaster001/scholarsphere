@@ -324,6 +324,10 @@ function runFilter(){
  document.getElementById('empty').hidden=n!==0;
  document.getElementById('heading').textContent=savedMode==='saved'?'Your Saved Scholarships':mode==='full'?'Tuition + Living Support Scholarships':mode==='partial'?'Partial Scholarships':'Explore Scholarships';
 } 
+search.addEventListener('input',runFilter);
+country.addEventListener('change',runFilter);
+level.addEventListener('change',runFilter);
+funding.addEventListener('change',runFilter);
 function attachCard(card){
  const btn=document.createElement('button');btn.type='button';btn.className='save-btn';btn.textContent='♡ Save scholarship';
  btn.addEventListener('click',async()=>{
