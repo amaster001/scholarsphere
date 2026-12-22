@@ -95,7 +95,7 @@ footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
  <div class="container nav">
   <a class="brand" href="index.html">Scholar<span>Sphere</span></a>
   <nav class="navlinks" aria-label="Main navigation">
-   <a href="index.html">Home</a><a href="scholarships.html">Explore Scholarships</a><a href="#how-it-works">How It Works</a>
+   <a href="index.html">Home</a><a href="login.html?returnUrl=scholarships.html">Explore Scholarships</a><a href="#how-it-works">How It Works</a>
   </nav>
   <div class="nav-actions"><a class="login" href="login.html">Log in</a><a class="signup" href="signup.html">Create account</a><button class="menu" onclick="location.href='scholarships.html'" aria-label="Explore scholarships">☰</button></div>
  </div>
@@ -106,8 +106,8 @@ footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
   <div class="eyebrow">🎓 Your scholarship discovery hub</div>
   <h1>Find opportunities.<br><span>Shape your future.</span></h1>
   <p class="hero-copy">Explore scholarship opportunities from universities, governments and organisations around the world. Compare the details, check eligibility and continue to the provider's official website to apply.</p>
-  <form class="search-panel" action="scholarships.html" method="get">
-   <input type="search" name="q" placeholder="Search by scholarship, country or study level..." aria-label="Search scholarships">
+  <form class="search-panel" action="login.html" method="get">
+   <input type="hidden" name="returnUrl" value="scholarships.html">\n   <input type="search" name="q" placeholder="Search by scholarship, country or study level..." aria-label="Search scholarships">
    <button type="submit">Explore scholarships →</button>
   </form>
   <p class="search-hint">Browse opportunities by destination, study level and other details.</p>
@@ -127,10 +127,10 @@ footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
  <div class="container">
   <div class="section-head"><div class="kicker">Explore the world</div><h2>Popular study destinations</h2><p>Start exploring opportunities by destination. Availability and eligibility depend on each scholarship.</p></div>
   <div class="destinations">
-   <a class="destination" href="scholarships.html?q=United%20Kingdom"><span>🇬🇧 United Kingdom</span></a>
-   <a class="destination" href="scholarships.html?q=Germany"><span>🇩🇪 Germany</span></a>
-   <a class="destination" href="scholarships.html?q=Japan"><span>🇯🇵 Japan</span></a>
-   <a class="destination" href="scholarships.html?q=Turkey"><span>🇹🇷 Türkiye</span></a>
+   <a class="destination" href="login.html?returnUrl=scholarships.html"><span>🇬🇧 United Kingdom</span></a>
+   <a class="destination" href="login.html?returnUrl=scholarships.html"><span>🇩🇪 Germany</span></a>
+   <a class="destination" href="login.html?returnUrl=scholarships.html"><span>🇯🇵 Japan</span></a>
+   <a class="destination" href="login.html?returnUrl=scholarships.html"><span>🇹🇷 Türkiye</span></a>
   </div>
  </div>
 </section>
@@ -146,13 +146,13 @@ footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
  </div>
 </section>
 <section class="final-cta">
- <div class="container"><h2>Your next opportunity starts with a search.</h2><p>Explore scholarship listings and visit the official provider websites for application details.</p><a href="scholarships.html">Browse scholarships →</a></div>
+ <div class="container"><h2>Your next opportunity starts with a search.</h2><p>Explore scholarship listings and visit the official provider websites for application details.</p><a href="login.html?returnUrl=scholarships.html">Browse scholarships →</a></div>
 </section>
 </main>
 <footer>
  <div class="container footer-inner">
   <div><a class="brand" href="index.html">Scholar<span>Sphere</span></a><p>Discover scholarships. Explore opportunities. Apply officially.<br>ScholarSphere is an independent information directory.</p></div>
-  <div class="footer-links"><a href="scholarships.html">Explore</a><a href="login.html">Log in</a><a href="signup.html">Create account</a></div>
+  <div class="footer-links"><a href="login.html?returnUrl=scholarships.html">Explore</a><a href="login.html">Log in</a><a href="signup.html">Create account</a></div>
   <p>© 2026 ScholarSphere. All rights reserved.</p>
  </div>
 </footer>
