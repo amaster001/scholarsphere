@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fully Funded Scholarships - ScholarSphere</title>
+<title>Explore Scholarships | ScholarSphere</title>
 <style>
 :root{--navy:#101d3a;--navy2:#182b52;--gold:#f4bd4f;--ink:#172033;--muted:#657086;--paper:#f5f7fb;--line:#e5eaf2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:35px}
@@ -280,10 +280,9 @@ window.filter=()=>{
   c.style.display=show?"block":"none";if(show)shown++;
  });
  document.getElementById("count").innerText=shown+" opportunities found · "+saved.length+" saved";
- document.getElementById("totalCount").textContent=cards.length;
 };
 window.guide=(name,country)=>{
-document.getElementById("mBody").innerHTML=`<h2>📝 How To Apply - ${name}</h2><p><b>Step 1:</b> Click 'Apply on Official Website' above.<br><br><b>Step 2:</b> Create an account on the official ${country} website.<br><br><b>Step 3:</b> Prepare: Passport, Transcript, CV, Motivation Letter, and 2 Recommendation Letters.<br><br><b>Step 4:</b> Submit before deadline - check deadline on official website.</p>`;
+document.getElementById("mBody").innerHTML=`<h2>📝 How To Apply - ${name}</h2><p><b>Step 1:</b> Open the provider's official website using the link on the scholarship listing.<br><br><b>Step 2:</b> Review the provider's instructions and check whether applications are currently open.<br><br><b>Step 3:</b> Check the exact documents required for this specific opportunity on the provider's website.<br><br><b>Step 4:</b> Follow the provider's official application process and deadline.</p>`;
 document.getElementById("modal").style.display="block";
 };
 window.closeM=()=>{
