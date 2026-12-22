@@ -37,11 +37,12 @@ footer{max-width:1120px;margin:auto;padding:0 18px 30px;color:#7a8497;font-size:
 <input id="search" type="search" placeholder="Search programme, country or study level" aria-label="Search scholarships">
 <select id="level"><option value="">All study levels</option><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="PhD">PhD</option></select>
 <select id="country"><option value="">All countries</option><option value="Hungary">Hungary</option></select>
+<select id="funding"><option value="">All funding types</option><option value="full">Fully funded package</option><option value="partial">Partial funding</option></select>
 </div>
 <p class="stats" id="count" aria-live="polite"></p>
 <section class="grid" id="cards">
-<article class="card" data-name="Stipendium Hungaricum" data-country="Hungary" data-level="Bachelor's Master's PhD">
-<div class="cardtop"><span class="verified">✓ Official source checked</span><span class="status">Open · 2027/2028</span></div>
+<article class="card" data-name="Stipendium Hungaricum" data-country="Hungary" data-level="Bachelor's Master's PhD" data-funding="full">
+<div class="cardtop"><span class="verified">✓ Official source checked</span><span class="status">Open · 2027/2028</span></div><button class="save" type="button" aria-label="Save scholarship" style="float:right;border:1px solid #d6deea;background:#fff;border-radius:20px;padding:7px 10px;margin-top:8px;cursor:pointer" onclick="toggleSave()">♡ Save</button>
 <h2>Stipendium Hungaricum</h2>
 <p class="sub">Government of Hungary · Hungary</p>
 <div class="chips"><span class="chip">Bachelor's</span><span class="chip">Master's</span><span class="chip">One-tier Master's</span><span class="chip">PhD</span><span class="chip">Tuition + living support</span></div>
@@ -68,9 +69,17 @@ footer{max-width:1120px;margin:auto;padding:0 18px 30px;color:#7a8497;font-size:
 </main>
 <footer>ScholarSphere is an independent scholarship information directory. We do not award scholarships, collect application fees, or guarantee admission or funding. Always apply through the official provider website.</footer>
 <script>
-const search=document.getElementById('search'),level=document.getElementById('level'),country=document.getElementById('country');
-function filterCards(){const q=search.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(card=>{const ok=(!q||card.innerText.toLowerCase().includes(q))&&(!level.value||card.dataset.level.includes(level.value))&&(!country.value||card.dataset.country===country.value);card.hidden=!ok;if(ok)shown++;});document.getElementById('count').textContent=shown+' verified opportunity'+(shown===1?'':'ies')+' listed';document.getElementById('empty').hidden=shown!==0;}
-[search,level,country].forEach(el=>el.addEventListener(el===search?'input':'change',filterCards));filterCards();
+const search=document.getElementById('search'),level=document.getElementById('level'),country=document.getElementById('country'),funding=document.getElementById('funding');
+const params=new URLSearchParams(location.search),mode=(params.get('type')||'').toLowerCase(),savedMode=(params.get('filter')||'').toLowerCase();
+let saved=JSON.parse(localStorage.getItem('saved')||'[]');
+const card=document.querySelector('.card');
+function toggleSave(){const name=card.dataset.name;saved=saved.includes(name)?saved.filter(x=>x!==name):[...saved,name];localStorage.setItem('saved',JSON.stringify(saved));paintSave();}
+function paintSave(){const btn=document.querySelector('.save');if(!btn)return;const yes=saved.includes(card.dataset.name);btn.textContent=yes?'♥ Saved':'♡ Save';btn.setAttribute('aria-pressed',String(yes));}
+function filterCards(){const q=search.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(item=>{const ok=(!q||item.innerText.toLowerCase().includes(q))&&(!level.value||item.dataset.level.includes(level.value))&&(!country.value||item.dataset.country===country.value)&&(!funding.value||item.dataset.funding===funding.value)&&(mode!=='full'||item.dataset.funding==='full')&&(mode!=='partial'||item.dataset.funding==='partial')&&(savedMode!=='saved'||saved.includes(item.dataset.name));item.hidden=!ok;if(ok)shown++;});document.getElementById('count').textContent=shown+' verified opportunit'+(shown===1?'y':'ies')+' listed';document.getElementById('empty').hidden=shown!==0;}
+if(mode==='full'){document.getElementById('heading').textContent='Verified Fully Funded Scholarships';funding.value='full';}
+else if(mode==='partial'){document.getElementById('heading').textContent='Verified Partial Scholarships';funding.value='partial';}
+else if(savedMode==='saved'){document.getElementById('heading').textContent='Your Saved Scholarships';}
+[search,level,country,funding].forEach(el=>el.addEventListener(el===search?'input':'change',filterCards));paintSave();filterCards();
 </script>
 <script type="module">
 import { auth } from "./firebase.js";
