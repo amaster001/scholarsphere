@@ -44,21 +44,9 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyAkOZR0gA95hLMDHS8sRU2WjXMRuXwKPvE",
-authDomain: "scholarsphere-d6e26.firebaseapp.com",
-projectId: "scholarsphere-d6e26",
-storageBucket: "scholarsphere-d6e26.firebasestorage.app",
-messagingSenderId: "387773985272",
-appId: "1:387773985272:web:6d4c30661c14f695a3260d",
-measurementId: "G-CDMCLW03K8"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+import { auth, db } from "./firebase.js";
+import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 function showErr(msg){
 const e=document.getElementById("err");
@@ -86,7 +74,12 @@ if(pass.length<6){ showErr("❌ Incorrect password - Password must be at least 6
 btn.disabled=true;
 btn.innerText="Logging in...";
 try{
-await signInWithEmailAndPassword(auth,email,pass);
+const credential = await signInWithEmailAndPassword(auth,email,pass);
+await setDoc(doc(db,"users",credential.user.uid),{
+ displayName: credential.user.displayName || email.split("@")[0],
+ email: credential.user.email || email,
+ lastLoginAt: serverTimestamp()
+},{merge:true});
 showOk("✅ Login successful! Redirecting...");
 const requested = new URLSearchParams(window.location.search).get("returnUrl");
 const destination = requested === "admin.html" ? "admin.html" : (requested === "scholarships.html" ? "scholarships.html" : "dashboard.html");
