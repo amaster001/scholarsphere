@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarship Match | ScholarSphere</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:24px max(18px,calc((100% - 1120px)/2)) 40px}.back{display:inline-block;color:#f6dfaa;text-decoration:none;border:1px solid #ffffff45;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700}.hero h1{font:800 clamp(30px,5vw,43px) Manrope;margin:25px 0 8px;letter-spacing:-1px}.hero p{max-width:720px;color:#dce5f3;line-height:1.7;margin:0}.wrap{max-width:1120px;margin:26px auto;padding:0 18px 42px}.form-card,.results-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 9px 28px #14294a08}.form-head h2,.results-head h2{font:800 20px Manrope;color:var(--navy);margin:0 0 7px}.form-head p,.results-head p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 20px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{display:block;font-size:12px;font-weight:800;color:#344866;margin-bottom:7px}.field input,.field select{width:100%;height:48px;border:1px solid #dfe6ef;border-radius:11px;padding:0 13px;font:14px 'DM Sans';background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#8ba3c4;box-shadow:0 0 0 3px #1d416f12}.hint{font-size:11px;color:#8591a4;line-height:1.5;margin-top:6px}.actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}.primary{border:0;border-radius:10px;background:var(--navy);color:white;padding:14px 20px;font-weight:800;font-size:13px;cursor:pointer}.secondary{border:1px solid var(--line);background:white;color:#53617a;border-radius:10px;padding:13px 16px;font-weight:700;cursor:pointer}.disclaimer{margin-top:18px;background:#fff8e9;border-left:3px solid var(--gold);padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.65;color:#705a2d}.results-card{margin-top:20px;display:none}.result-summary{font-size:13px;color:var(--muted);margin:0 0 15px}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.match-item{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.match-item h3{font:800 16px/1.4 Manrope;color:var(--navy);margin:0 0 5px}.match-meta{font-size:11px;color:var(--muted);margin-bottom:10px}.match-note{font-size:12px;line-height:1.6;color:#52617a;background:#f5f7fb;border-radius:9px;padding:10px;margin:10px 0}.match-item a{display:inline-block;color:#fff;background:var(--navy);padding:10px 13px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:800}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd4e2;border-radius:12px;grid-column:1/-1;font-size:13px}.footer{text-align:center;font-size:11px;color:#8994a5;line-height:1.7;margin:20px auto;max-width:800px;padding:0 16px}
+@media(max-width:650px){.hero{padding:19px 16px 30px}.hero h1{margin-top:21px}.wrap{padding:0 13px 30px;margin:18px auto}.form-card,.results-card{padding:18px;border-radius:16px}.fields,.results-grid{grid-template-columns:1fr}.primary{width:100%}}
+</style></head>
+<body>
+<header class="hero"><a class="back" href="dashboard.html">← Back to Dashboard</a><h1>Find scholarships that fit you</h1><p>Tell us about your study plans. ScholarSphere will compare your answers with the opportunities currently listed on our directory.</p></header>
+<main class="wrap">
+<section class="form-card">
+<div class="form-head"><h2>Your study profile</h2><p>Use your citizenship/home country—not your current location. You can leave optional fields blank.</p></div>
+<form id="matchForm">
+<div class="fields">
+<div class="field"><label for="home">Your citizenship / home country *</label><input id="home" name="home" list="countries" placeholder="e.g. Nigeria, Ghana, India" required><datalist id="countries"><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>Uganda</option><option>Cameroon</option><option>Pakistan</option><option>India</option><option>Bangladesh</option><option>Egypt</option><option>Türkiye</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Brazil</option><option>Indonesia</option></datalist><div class="hint">Enter your country as written on your passport or official documents.</div></div>
+<div class="field"><label for="level">Study level *</label><select id="level" required><option value="">Choose study level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Diploma</option></select></div>
+<div class="field"><label for="subject">Intended subject / field</label><input id="subject" placeholder="e.g. Computer Science, Medicine"></div>
+<div class="field"><label for="destination">Preferred destination (optional)</label><input id="destination" placeholder="e.g. Türkiye, Qatar, Any country"></div>
+<div class="field"><label for="funding">Funding preference</label><select id="funding"><option value="">Any funding type</option><option value="support">Tuition + living support</option><option value="partial">Partial / tuition discount</option></select></div>
+</div>
+<div class="actions"><button class="primary" type="submit">Find my matches →</button><button class="secondary" type="reset">Clear form</button></div>
+</form>
+<div class="disclaimer"><b>Important:</b> These are potential matches, not an eligibility decision or scholarship guarantee. Some awards have additional country, age, grades, language, course or nomination rules that this quick matcher cannot verify. Always read the provider's official requirements.</div>
+</section>
+<section class="results-card" id="results" aria-live="polite"><div class="results-head"><h2>Your potential matches</h2><p id="resultSummary"></p></div><div class="results-grid" id="resultList"></div></section>
+</main>
+<footer class="footer">ScholarSphere is an independent scholarship information directory. We do not award scholarships or submit applications. Confirm every requirement and deadline with the official provider.</footer>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+onAuthStateChanged(auth,user=>{if(!user)location.replace("login.html?returnUrl="+encodeURIComponent("match.html"));});
+</script>
+<script>
+const form=document.getElementById('matchForm'),results=document.getElementById('results'),list=document.getElementById('resultList');
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function countryAppears(text,country){
+ const c=norm(country),t=norm(text);
+ if(!c)return false;
+ if(c==='nigeria')return /nigerian|nigeria/.test(t);
+ const safe=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ return new RegExp('(^|[^a-z])'+safe+'([^a-z]|$)','i').test(t);
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const home=document.getElementById('home').value.trim(),level=document.getElementById('level').value,subject=document.getElementById('subject').value.trim(),destination=document.getElementById('destination').value.trim(),funding=document.getElementById('funding').value;
+ const response=await fetch('scholarships.html');const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');
+ const cards=[...doc.querySelectorAll('.card')];let matches=[];
+ cards.forEach(card=>{
+  const text=card.innerText||'',t=norm(text),lev=card.dataset.level||'',country=card.dataset.country||'';
+  if(!lev.includes(level))return;
+  if(funding&&card.dataset.funding!==funding)return;
+  if(destination&&norm(destination)!=='any country'&&!norm(country).includes(norm(destination)))return;
+  const explicitlyNigerian=/nigerian citizens|domiciled nigeria|nigeria-specific|nigerian applicants/.test(t);
+  if(explicitlyNigerian&&!countryAppears(text,home))return;
+  const broad=/international applicants|international students|all nationalities|international fee status|international applicants from|open to international|students from outside|international student quota/.test(t);
+  const named=countryAppears(text,home);
+  if(!broad&&!named)return;
+  let score=2,notes=[];
+  if(named){score+=3;notes.push('Your home country is mentioned in the listing. Confirm the exact country-specific conditions.');}
+  else notes.push('The listing refers to international applicants; confirm that your citizenship is accepted.');
+  if(subject){const terms=norm(subject).split(/[,/&\s]+/).filter(x=>x.length>3);const hits=terms.filter(x=>t.includes(x));if(hits.length){score+=Math.min(2,hits.length);notes.push('Your subject appears in the listing text; verify that your exact programme is eligible.');}else notes.push('The subject match is not confirmed by the listing text. Check the provider’s eligible courses.');}
+  else notes.push('Check whether your intended course is included.');
+  matches.push({card,score,notes,country});
+ });
+ matches.sort((a,b)=>b.score-a.score);
+ document.getElementById('resultSummary').textContent=matches.length+' potential '+(matches.length===1?'match':'matches')+' based on your answers. These are not confirmed eligibility results.';
+ list.innerHTML='';
+ if(!matches.length){list.innerHTML='<div class="empty">No potential matches were found with these filters. Try another destination or funding preference, or browse all scholarships.</div>';}
+ matches.forEach(({card,notes,country})=>{
+  const title=card.querySelector('h2')?.textContent||card.dataset.name||'Scholarship';
+  const provider=card.querySelector('.provider')?.textContent||'';
+  const note=notes.join(' ');
+  const item=document.createElement('article');item.className='match-item';
+  const h=document.createElement('h3');h.textContent=title;item.appendChild(h);
+  const meta=document.createElement('div');meta.className='match-meta';meta.textContent=country+' · '+provider;item.appendChild(meta);
+  const p=document.createElement('div');p.className='match-note';p.textContent=note;item.appendChild(p);
+  const a=document.createElement('a');a.href='scholarships.html';a.textContent='Review scholarship details →';item.appendChild(a);
+  list.appendChild(item);
+ });
+ results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
+});
+form.addEventListener('reset',()=>{results.style.display='none';});
+</script>
+</body></html>
