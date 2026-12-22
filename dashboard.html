@@ -106,15 +106,14 @@ onAuthStateChanged(auth, async (user) => {
    document.getElementById("dreamInput").value = prefs.dreamCountry || "";
    document.getElementById("interestInput").value = prefs.interest || "";
  } catch(e) {}
- try {
-   const adminSnap = await getDoc(doc(db, "admins", user.uid));
-   if (adminSnap.exists() && adminSnap.data().role === "admin") {
-     const side = document.getElementById("adminSideLink");
-     const card = document.getElementById("adminActionCard");
-     if (side) side.style.display = "flex";
-     if (card) card.style.display = "flex";
-   }
- } catch(e) { console.warn("Admin link visibility check failed", e); }
+ // Show the admin entry only to the designated admin account.
+ // admin.html and Firestore Security Rules still enforce authorization.
+ if (user.uid === "SRdYpJrq5RaOe4N3qAEXrOoRXkm2") {
+   const side = document.getElementById("adminSideLink");
+   const card = document.getElementById("adminActionCard");
+   if (side) side.style.display = "flex";
+   if (card) card.style.display = "flex";
+ }
  document.body.style.visibility = "visible";
 });
 </script>
