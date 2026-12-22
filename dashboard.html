@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard - ScholarSphere</title>
 <style>
+body{visibility:hidden}
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f6ff;padding-bottom:90px}
 .top{background:#0a1a4d;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-size:21px}.logout{background:#ffc107;border:none;padding:10px 20px;border-radius:25px;font-weight:900;cursor:pointer}
@@ -30,14 +31,9 @@ h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
 <div class="top"><div class="logo">🎓 ScholarSphere</div><button class="logout" onclick="doLogout()">Logout</button></div>
 <div class="wrap">
 <div id="google_translate_element" style="margin-bottom:12px;background:#fff;padding:8px;border-radius:25px"></div>
-<div class="green">🟢 OPEN NOW: MEXT Scholarship - Japan is open now! Fully Funded - <a href="scholarships.html?type=full">Apply Now →</a></div>
-<div class="welcome"><small>Good day,</small><h1>Welcome, <span id="userName">Abdulmajid yau muazu</span> 👋</h1><p>Only scholarships that are open now are shown - no Closed.</p></div>
-<div class="stats"><div class="stat"><b>10</b><span>Fully<br>Funded</span></div><div class="stat"><b>15</b><span>Partial</span></div><div class="stat"><b>25</b><span>Total</span></div><div class="stat"><b>2</b><span>Saved</span></div></div>
-<h2>🟢 Open Now - Hurry Up!</h2>
-<div class="open-item"><b>MEXT - Japan</b><span class="days">🟢 167 days left</span></div>
-<div class="open-item"><b>GKS - Korea</b><span class="days">🟢 91 days left</span></div>
-<div class="open-item"><b>Chevening - UK</b><span class="days">🟢 120 days left</span></div>
-<div class="open-item"><b>DAAD - Germany</b><span class="days">🟢 95 days left</span></div>
+
+<div class="welcome"><small>YOUR PERSONAL SPACE</small><h1>Welcome, <span id="userName">Student</span> 👋</h1><p>Discover opportunities, keep track of scholarships you save and manage your profile.</p></div>
+<h2>🌍 Explore opportunities</h2><div class="open-item"><b>Browse all scholarship listings</b><a href="scholarships.html" style="color:#0a1a4d;font-weight:800">Explore →</a></div>
 <h2>🤖 AI Help Center</h2>
 <div class="ai-box"><div><h3>🤖 AI Help Center - Super Smart</h3><p>Talk to me directly - in any language - like Meta AI</p></div><button class="chat-btn" onclick="openAI()">Chat →</button></div>
 <div class="wa-box"><div><h3>📣 WhatsApp Channel</h3><p>New scholarships every day</p></div><a class="wa-btn" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank">Follow →</a></div>
@@ -48,9 +44,7 @@ h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
 <div class="card2" onclick="location.href='scholarships.html'"><div>❤️</div><span>Saved</span><b>2 Saved</b></div>
 <div class="card2" onclick="openAI()"><div>🤖</div><span>AI Assistant</span><b>Ask Anything</b></div>
 </div>
-<h2>🏆 Success Stories</h2>
-<div class="story"><b>🎓 Aisha - MEXT Japan 2025</b><p>"I applied from Kano with ScholarSphere. Now I'm studying in Tokyo - fully funded!"</p></div>
-<div class="story"><b>🎓 Musa - Chevening UK 2025</b><p>"I followed the step-by-step guide. Chevening paid everything - tuition, flight, allowance."</p></div>
+
 </div>
 <div class="bottom">
 <a href="dashboard.html" class="active"><div>🏠</div>Home</a>
@@ -62,17 +56,12 @@ h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
 <div class="modal" id="aiModal"><div class="modal-box"><div class="modal-head"><b>🤖 AI Help Center - I know everything 🌍</b><button onclick="closeAI()">✕</button></div><div id="chat"></div><div class="typing" id="typing" style="display:none">AI is typing...</div><div class="chat-input"><input id="inp" placeholder="Tambayi komai... Ask anything like Meta AI..." onkeydown="if(event.key==='Enter')sendAI()"><button onclick="sendAI()">Send →</button></div></div></div><div class="modal" id="profileModal"><div class="modal-box"><div class="modal-head"><b>👤 My Profile</b><button onclick="closeProfile()">✕</button></div><div class="profile-box" style="text-align:center">
 <div style="width:90px;height:90px;background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:5px auto 10px" id="profileAvatar">A</div>
 <h3 style="margin:0;font-size:20px;color:#0a1a4d" id="profileName">Abdulmajid yau muazu</h3>
-<p style="color:#666;font-size:13px;margin:4px 0">🎓 ScholarSphere Member • Kano, Nigeria</p>
-<span style="background:#e8f5e9;color:#1da851;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900">✅ VERIFIED MEMBER</span>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0">
-<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">2</b><br><span style="font-size:12px;color:#666">Saved</span></div>
-<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">5</b><br><span style="font-size:12px;color:#666">Applied</span></div>
-<div style="background:#f4f6ff;padding:12px;border-radius:12px"><b style="font-size:18px;color:#0a1a4d">Level 2</b><br><span style="font-size:12px;color:#666">Explorer</span></div>
-</div>
+<p style="color:#666;font-size:13px;margin:4px 0">🎓 ScholarSphere Member</p>
+<span style="background:#eef2fa;color:#30446b;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900">SCHOLARSPHERE ACCOUNT</span>
 <div style="text-align:left;background:#f9f9f9;padding:12px;border-radius:12px;margin-bottom:10px">
 <p style="margin:0 0 6px;font-size:13px"><b>📧 Email:</b> <span id="profileEmail">Loading...</span></p>
-<p style="margin:0 0 6px;font-size:13px"><b>🌍 Dream Country:</b> <span id="dreamCountry">Japan - MEXT</span></p>
-<p style="margin:0;font-size:13px"><b>📚 Interest:</b> <span id="interestText">Fully Funded Scholarships</span></p>
+<p style="margin:0 0 6px;font-size:13px"><b>🌍 Dream Country:</b> <span id="dreamCountry">Not added yet</span></p>
+<p style="margin:0;font-size:13px"><b>📚 Interest:</b> <span id="interestText">Not added yet</span></p>
 </div>
 <p style="text-align:left;font-size:13px;font-weight:bold;margin:6px 0">✏️ Edit Profile</p>
 <input id="profileNameInput" placeholder="Your Full Name">
@@ -82,19 +71,20 @@ h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
 <button onclick="doLogout()" style="background:#ffc107;color:#000;margin-top:10px">Logout</button>
 </div></div></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-try{
-const firebaseConfig = {apiKey: "AIzaSyAkOZR0gA95hLMDHS8sRU2WjXMRuXwKPvE",authDomain: "scholarsphere-d6e26.firebaseapp.com",projectId: "scholarsphere-d6e26",storageBucket: "scholarsphere-d6e26.firebasestorage.app",messagingSenderId: "387773985272",appId: "1:387773985272:web:6d4c30661c14f695a3260d",measurementId: "G-CDMCLW03K8"};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 window.myAuth = auth;
 window.mySignOut = signOut;
-onAuthStateChanged(auth,(user)=>{
-if(!user){ console.log("No user - dashboard still shows"); return; }
-if(user.email){let n=user.email.split("@")[0];let nice=n.charAt(0).toUpperCase()+n.slice(1);let un=document.getElementById("userName");if(un)un.innerText=nice;let pn=document.getElementById("profileName");if(pn)pn.innerText=nice;let av=document.getElementById("profileAvatar");if(av)av.innerText=nice.charAt(0).toUpperCase();let pe=document.getElementById("profileEmail");if(pe)pe.innerText=user.email;}
+onAuthStateChanged(auth, (user) => {
+ if (!user) { window.location.replace("login.html"); return; }
+ const name = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
+ const niceName = name.replace(/[._-]/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
+ const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+ put("userName", niceName); put("profileName", niceName);
+ put("profileAvatar", niceName.charAt(0).toUpperCase());
+ put("profileEmail", user.email || "Not available");
+ document.body.style.visibility = "visible";
 });
-}catch(e){ console.log("Firebase error - dashboard still works", e); }
 </script>
 <script>
 function doLogout(){ if(window.myAuth && window.mySignOut){ window.mySignOut(window.myAuth).then(()=>{ window.location.href="login.html"; }); } else { window.location.href="login.html"; } }
