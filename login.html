@@ -89,7 +89,7 @@ try{
 await signInWithEmailAndPassword(auth,email,pass);
 showOk("✅ Login successful! Redirecting...");
 const requested = new URLSearchParams(window.location.search).get("returnUrl");
-const destination = requested === "scholarships.html" ? "scholarships.html" : "dashboard.html";
+const destination = requested === "admin.html" ? "admin.html" : (requested === "scholarships.html" ? "scholarships.html" : "dashboard.html");
 setTimeout(()=>{ window.location.href=destination; },800);
 }catch(error){
 btn.disabled=false;
