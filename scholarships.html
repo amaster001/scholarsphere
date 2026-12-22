@@ -3,124 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verified Scholarships | ScholarSphere</title>
+<title>Scholarships | ScholarSphere</title>
 <style>
-:root{--navy:#101d3a;--navy2:#20365f;--gold:#e7b64e;--ink:#172033;--muted:#68748a;--paper:#f4f6fa;--line:#e4e9f1;--green:#18794e;--greenbg:#e8f6ee;--amber:#8a5a00;--amberbg:#fff5dc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.hero{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1120px)/2)) 34px}
-.back{color:#f5d58e;text-decoration:none;font-weight:700}.hero h1{font-size:clamp(27px,5vw,40px);margin:28px 0 8px}.hero p{max-width:720px;color:#dbe4f2;line-height:1.65;margin:0}
-.wrap{max-width:1120px;margin:auto;padding:22px 18px 38px}.trust{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:18px;line-height:1.6;font-size:13px;color:#536078}.trust strong{color:var(--navy)}
-.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:18px 0}.toolbar input,.toolbar select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
-.stats{font-size:13px;color:var(--muted);margin:10px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px #15284a08;min-width:0}
-.cardtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.verified{display:inline-flex;align-items:center;gap:6px;background:var(--greenbg);color:var(--green);font-size:12px;font-weight:700;border-radius:20px;padding:7px 10px}.status{font-size:12px;font-weight:700;background:var(--amberbg);color:var(--amber);border-radius:20px;padding:7px 10px}
-.card h2{font-size:21px;color:var(--navy);margin:14px 0 7px}.sub{font-size:13px;color:var(--muted);margin:0 0 13px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{font-size:11px;font-weight:700;background:#edf1f7;color:#42516c;padding:6px 9px;border-radius:20px}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.detail{background:#f7f8fb;border-radius:10px;padding:11px}.detail b{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.detail span{font-size:13px;font-weight:700;line-height:1.4}
-.card p{font-size:13px;line-height:1.65;color:#536078}.card h3{font-size:14px;color:var(--navy);margin:15px 0 7px}
-.coverage{padding:12px;background:#f7f8fb;border-radius:10px}.coverage ul{padding-left:18px;margin:6px 0}.coverage li{font-size:13px;line-height:1.65;color:#536078}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:11px 14px;border-radius:9px;font-size:13px;font-weight:700}.btn.secondary{background:#fff;color:var(--navy);border:1px solid #d6deea}
-.note{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:11px!important;color:#7a8497!important}
-.empty{background:#fff;border:1px dashed #cbd4e2;border-radius:14px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.6}
-footer{max-width:1120px;margin:auto;padding:0 18px 30px;color:#7a8497;font-size:11px;line-height:1.6}
-@media(max-width:700px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding:20px 16px 28px}.wrap{padding:17px 14px 30px}.details{grid-template-columns:1fr 1fr}}
+:root{--navy:#102044;--navy2:#203966;--gold:#e9b94f;--ink:#1c2638;--muted:#68758b;--bg:#f4f6fa;--line:#e3e8f0;--green:#16734a;--greenbg:#e8f5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.hero{background:linear-gradient(125deg,var(--navy),var(--navy2));color:white;padding:22px max(18px,calc((100% - 1120px)/2)) 34px}
+.back{color:#f4d58e;text-decoration:none;font-weight:700}.hero h1{font-size:clamp(28px,5vw,40px);margin:27px 0 8px}.hero p{max-width:760px;color:#d9e2f1;line-height:1.65;margin:0}
+.container{max-width:1120px;margin:auto;padding:22px 18px 40px}
+.intro{background:white;border:1px solid var(--line);padding:15px 17px;border-radius:13px;color:#59667c;font-size:13px;line-height:1.65;margin-bottom:18px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0 12px}
+.controls input,.controls select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:14px;min-width:0}
+.count{font-size:13px;color:var(--muted);margin:12px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #12244808;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.country{font-size:12px;font-weight:700;color:#53627b;background:#eef1f6;padding:6px 9px;border-radius:20px}
+.funding{font-size:12px;font-weight:700;color:var(--green);background:var(--greenbg);padding:6px 9px;border-radius:20px}
+.card h2{font-size:20px;color:var(--navy);line-height:1.35;margin:13px 0 5px}
+.provider{font-size:13px;color:var(--muted);margin:0 0 13px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.quick div{background:#f6f8fb;padding:10px;border-radius:9px;min-width:0}
+.quick b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#7b8799;margin-bottom:5px}
+.quick span{font-size:12px;font-weight:700;line-height:1.45;display:block}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.levels span{font-size:11px;background:#eef1f7;color:#485873;padding:5px 8px;border-radius:20px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;list-style:none;color:var(--navy);font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:18px;color:#8b6b24}details[open] summary:after{content:"−"}
+.full{padding-top:10px}.full h3{font-size:13px;color:var(--navy);margin:15px 0 6px}.full p,.full li{font-size:12px;line-height:1.7;color:#56637a}.full ul{padding-left:18px;margin:6px 0}.full .warning{background:#fff7e5;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#6e5726}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.link{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:700}.link.alt{background:white;color:var(--navy);border:1px solid #d5dce7}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd4e2;padding:25px;text-align:center;color:var(--muted);border-radius:12px}
+.footer{max-width:1120px;margin:auto;padding:0 18px 30px;color:#788397;font-size:11px;line-height:1.6}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding:20px 16px 28px}.container{padding:16px 14px 30px}}
+@media(max-width:420px){.controls{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header class="hero">
 <a class="back" href="dashboard.html">← Back to Dashboard</a>
-<h1 id="heading">Verified Scholarship Opportunities</h1>
-<p>Find real study opportunities with official sources, clear eligibility, accurate funding details and direct application links. ScholarSphere lists opportunities; the scholarship provider makes every award decision.</p>
+<h1 id="heading">Explore Scholarships</h1>
+<p>Compare genuine scholarship opportunities. Open any listing to read its eligibility rules, funding, deadlines, required documents and official application route.</p>
 </header>
-<main class="wrap">
-<div class="trust"><span aria-hidden="true">✓</span><div><strong>Our verification standard</strong><br>We only label an opportunity “Verified” after checking an official government, university or programme source. Deadlines, eligibility and funding are shown only when the source confirms them. A verified programme is not a guarantee that every visitor is eligible.</div></div>
-<div class="toolbar">
-<input id="search" type="search" placeholder="Search programme, country or study level" aria-label="Search scholarships">
+<main class="container">
+<div class="intro"><strong>ScholarSphere is an information directory.</strong> We do not award scholarships or collect application fees. Each opportunity below is based on information published by the named university, government or official programme. Always read the provider's latest terms before applying.</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search scholarship, subject or country" aria-label="Search scholarships">
+<select id="country"><option value="">All countries</option><option>Hungary</option><option>United Kingdom</option></select>
 <select id="level"><option value="">All study levels</option><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="PhD">PhD</option></select>
-<select id="country"><option value="">All countries</option><option value="Hungary">Hungary</option><option value="United Kingdom">United Kingdom</option></select>
-<select id="funding"><option value="">All funding types</option><option value="full">Fully funded package</option><option value="partial">Partial funding</option></select>
+<select id="funding"><option value="">All funding types</option><option value="partial">Tuition discount / partial</option><option value="support">Tuition + living support</option></select>
 </div>
-<p class="stats" id="count" aria-live="polite"></p>
+<p class="count" id="count" aria-live="polite"></p>
 <section class="grid" id="cards">
-<article class="card" data-name="Stipendium Hungaricum" data-country="Hungary" data-level="Bachelor's Master's PhD" data-funding="full">
-<div class="cardtop"><span class="verified">✓ Official source checked</span><span class="status">Open · 2027/2028</span></div><button class="save" type="button" aria-label="Save scholarship" style="float:right;border:1px solid #d6deea;background:#fff;border-radius:20px;padding:7px 10px;margin-top:8px;cursor:pointer" onclick="toggleSave()">♡ Save</button>
-<h2>Stipendium Hungaricum</h2>
-<p class="sub">Government of Hungary · Hungary</p>
-<div class="chips"><span class="chip">Bachelor's</span><span class="chip">Master's</span><span class="chip">One-tier Master's</span><span class="chip">PhD</span><span class="chip">Tuition + living support</span></div>
-<div class="details">
-<div class="detail"><b>Online deadline</b><span>15 January 2027 · 2:00 PM CET</span></div>
-<div class="detail"><b>Nigerian DSA deadline</b><span>28 December 2026</span></div>
-<div class="detail"><b>Who can apply</b><span>International applicants via eligible sending partners</span></div>
-<div class="detail"><b>Application fee</b><span>Free</span></div>
-</div>
-<h3>Funding confirmed by the official sources</h3>
-<div class="coverage"><ul><li>Tuition-free education.</li><li>Monthly stipend: HUF 43,700 for bachelor's/master's students; doctoral rates differ.</li><li>Free dormitory place subject to capacity, or HUF 40,000 monthly accommodation contribution.</li><li>Medical insurance and supplementary coverage under programme rules.</li></ul></div>
-<h3>Important limits for applicants from Nigeria</h3>
-<p>The Nigerian Department of Scholarship Awards (DSA) requires undergraduate applicants to have a 2025 or 2026 WAEC certificate with 7 distinctions (A/B grades), and to be 18 by 31 August 2027 but no older than 22. Postgraduate applicants need at least a 2:1 or First Class; age limits also apply. The DSA requires its supporting documents by 28 December 2026. Check the official notices carefully before applying.</p>
-<p><strong>Not covered:</strong> International travel costs and all personal living expenses are not guaranteed. The monthly stipend and accommodation support may not cover the full cost of living.</p>
-<div class="actions">
-<a class="btn" href="https://apply.stipendiumhungaricum.hu/" target="_blank" rel="noopener">Official application portal ↗</a>
-<a class="btn secondary" href="https://abuja.mfa.gov.hu/en/articles/stipendium-hungaricum-scholarship-20272028-applications-open-until-15-january-2027" target="_blank" rel="noopener">Embassy verification ↗</a>
-<a class="btn secondary" href="https://education.gov.ng/stipendium-hungaricum-scholarship-2027-2028-academic-year/" target="_blank" rel="noopener">Nigeria DSA notice ↗</a>
-</div>
-<p class="note">Last checked: 22 December 2026. Sources: Embassy of Hungary in Abuja, Hungary's Stipendium Hungaricum programme, and Nigeria's Federal Ministry of Education / DSA. Confirm current rules on the official pages before submitting.</p>
+
+<article class="card" data-name="Stipendium Hungaricum" data-country="Hungary" data-level="Bachelor's Master's PhD" data-funding="support">
+<div class="card-head"><span class="country">🇭🇺 Hungary</span><span class="funding">Tuition + living support</span></div>
+<h2>Stipendium Hungaricum Scholarship</h2><p class="provider">Government of Hungary · 2027/2028 intake</p>
+<div class="levels"><span>Bachelor's</span><span>Master's</span><span>One-tier Master's</span><span>PhD</span></div>
+<div class="quick"><div><b>Online deadline</b><span>15 Jan 2027 · 2:00 PM Nigeria time</span></div><div><b>Nigeria DSA deadline</b><span>28 Dec 2026</span></div><div><b>Eligible applicants</b><span>Nigerian citizens through DSA nomination</span></div><div><b>Application fee</b><span>Free</span></div></div>
+<details><summary>View full scholarship details</summary><div class="full">
+<h3>What the scholarship provides</h3><ul><li>Tuition-free education.</li><li>Bachelor's and master's stipend: HUF 43,700 per month, paid for 12 months each year.</li><li>Doctoral stipend: HUF 140,000 per month in the first four semesters and HUF 180,000 per month in the next four semesters.</li><li>Free dormitory place, subject to capacity, or HUF 40,000 per month toward accommodation.</li><li>Medical coverage under Hungarian rules plus supplementary insurance up to HUF 65,000 per year.</li></ul>
+<h3>Important funding limits</h3><p class="warning">Airfare is not covered. The monthly stipend and accommodation contribution may not meet all living costs, especially in Budapest. Applicants need additional personal funds for other expenses.</p>
+<h3>Nigeria-specific eligibility</h3><ul><li>Undergraduate: WAEC certificate obtained in 2025 or 2026 with 7 distinctions (A/B grades); age 18 by 31 August 2027 and not older than 22.</li><li>Master's: First Class or Second Class Upper (2:1); maximum age 35.</li><li>PhD: maximum age 40; the programme's doctoral academic requirements also apply.</li><li>Applicants must be nominated by Nigeria's Department of Scholarship Awards (DSA). DSA nomination is first-come, first-served among eligible applicants.</li></ul>
+<h3>Documents</h3><ul><li>Online application and recent photo.</li><li>Motivation letter.</li><li>Proof of language proficiency required by the chosen university.</li><li>WAEC/secondary school certificate for bachelor's applicants; degree certificate and transcript for postgraduate applicants.</li><li>Passport data page or national ID if passport is pending.</li><li>DSA also requests photocopies of the application form, WAEC (undergraduate), degree and NYSC certificates (postgraduate), and birth certificate.</li></ul>
+<h3>How to apply</h3><ol><li>Check the Nigeria partner page and available study programmes.</li><li>Submit the DSA nomination documents by 28 December 2026.</li><li>Complete and click Submit on the official Tempus online portal by 15 January 2027 at 2:00 PM Nigeria time. A saved-but-not-submitted form is not accepted.</li><li>Take part in the university admission/entrance process if nominated.</li></ol>
+<p>Only one application account and up to two study programme choices are allowed. The application is free; do not pay agents.</p>
+<div class="links"><a class="link" href="https://apply.stipendiumhungaricum.hu/" target="_blank" rel="noopener">Apply on official portal ↗</a><a class="link alt" href="https://abuja.mfa.gov.hu/en/articles/stipendium-hungaricum-scholarship-20272028-applications-open-until-15-january-2027" target="_blank" rel="noopener">Embassy details ↗</a></div>
+<p>Official information checked 22 December 2026.</p>
+</div></details>
 </article>
 
-<article class="card" data-name="University of Reading Undergraduate Excellence Scholarship 2027" data-country="United Kingdom" data-level="Bachelor's" data-funding="partial">
-<div class="cardtop"><span class="verified">✓ Official university source checked</span><span class="status">Open · 2027/2028</span></div>
-<h2>Undergraduate Excellence Scholarship 2027</h2><p class="sub">University of Reading · United Kingdom</p>
-<div class="chips"><span class="chip">Bachelor's</span><span class="chip">International students</span><span class="chip">Partial tuition award</span></div>
-<div class="details"><div class="detail"><b>Award</b><span>£5,000 tuition reduction per year</span></div><div class="detail"><b>Number of awards</b><span>80 awards</span></div><div class="detail"><b>Next application round deadline</b><span>31 December 2026</span></div><div class="detail"><b>Next award notification</b><span>28 January 2027</span></div></div>
-<h3>Eligibility</h3><p>Applicants must hold an offer for an eligible undergraduate course (including eligible integrated master's courses) for 2027/28 entry and be classified as international for tuition-fee purposes. Country-specific entry qualifications and eligible courses must be checked with the university.</p>
-<div class="coverage"><ul><li>£5,000 is deducted from annual tuition fees, subject to the official terms.</li><li>It does not cover accommodation, food, travel or all tuition costs.</li><li>Scholarship application form is made available through the applicant portal to eligible offer-holders.</li></ul></div>
-<div class="actions"><a class="btn" href="https://www.reading.ac.uk/ready-to-study/study/fees-and-funding/scholarships/undergraduate-excellence-scholarship-2027" target="_blank" rel="noopener">Official scholarship details ↗</a><a class="btn secondary" href="https://portal.reading.ac.uk/" target="_blank" rel="noopener">Applicant portal ↗</a></div>
-<p class="note">Last checked: 22 December 2026. Official University of Reading scholarship page.</p>
+<article class="card" data-name="University of Reading Undergraduate Excellence Scholarship" data-country="United Kingdom" data-level="Bachelor's" data-funding="partial">
+<div class="card-head"><span class="country">🇬🇧 United Kingdom</span><span class="funding">Partial · Tuition discount</span></div>
+<h2>Undergraduate Excellence Scholarship 2027</h2><p class="provider">University of Reading · 2027/2028 intake</p>
+<div class="levels"><span>Bachelor's</span><span>International students</span></div>
+<div class="quick"><div><b>Award</b><span>£5,000 per year</span></div><div><b>Number of awards</b><span>80</span></div><div><b>Next round closes</b><span>31 Dec 2026</span></div><div><b>Next result date</b><span>28 Jan 2027</span></div></div>
+<details><summary>View full scholarship details</summary><div class="full">
+<h3>What it covers</h3><p>£5,000 reduction from annual tuition fees for each year of an eligible undergraduate programme, subject to the scholarship terms. It is not a cash stipend and does not cover accommodation, food, flights or all tuition fees.</p>
+<h3>Who can apply</h3><ul><li>Must hold an offer for an eligible undergraduate or integrated master's course at Reading for 2027/28 entry.</li><li>Must be classified as an international student for tuition fee purposes.</li><li>Selection is primarily based on academic achievement and suitability.</li><li>Cannot be combined with the Global Sustainability Leaders Scholarship.</li></ul>
+<h3>Application rounds</h3><ul><li>1 Sep–31 Dec 2026 → results 28 Jan 2027.</li><li>1 Jan–31 Mar 2027 → results 23 Apr 2027.</li><li>1 Apr–30 Jun 2027 → results 26 Jul 2027.</li><li>1 Jul–20 Aug 2027 → results 27 Aug 2027.</li></ul>
+<h3>How to apply</h3><p>First apply for an eligible Reading undergraduate course and receive an offer. Eligible applicants then apply for the scholarship through the university's application process. Review the course-specific admission requirements and scholarship terms before submitting.</p>
+<div class="links"><a class="link" href="https://www.reading.ac.uk/ready-to-study/study/fees-and-funding/scholarships/undergraduate-excellence-scholarship-2027" target="_blank" rel="noopener">Official scholarship page ↗</a><a class="link alt" href="https://www.reading.ac.uk/" target="_blank" rel="noopener">University website ↗</a></div>
+<p>Official information checked 22 December 2026.</p>
+</div></details>
 </article>
+
 <article class="card" data-name="Durham Inspiring Excellence Undergraduate Scholarship" data-country="United Kingdom" data-level="Bachelor's" data-funding="partial">
-<div class="cardtop"><span class="verified">✓ Official university source checked</span><span class="status">Open · 2027 entry</span></div>
-<h2>Inspiring Excellence Undergraduate Scholarship</h2><p class="sub">Durham University · United Kingdom</p>
-<div class="chips"><span class="chip">Bachelor's</span><span class="chip">International fee status</span><span class="chip">Partial tuition award</span></div>
-<div class="details"><div class="detail"><b>Award</b><span>£5,000 or £10,000 per year</span></div><div class="detail"><b>Maximum duration</b><span>Up to 3 years</span></div><div class="detail"><b>Next scholarship deadline</b><span>31 January 2027 · 23:59 GMT</span></div><div class="detail"><b>Academic application</b><span>UCAS equal consideration: 13 January 2027</span></div></div>
-<h3>Eligibility</h3><p>Self-funded international applicants with overseas fee status, a valid UCAS ID and an application for an eligible full-time, in-person undergraduate course starting September 2027. Applicants must make Durham their UCAS Firm Choice by the reply deadline and meet the course entry requirements. Some programmes are excluded.</p>
-<div class="coverage"><ul><li>£5,000 per year (up to £15,000 over three years), or £10,000 per year (up to £30,000 over three years).</li><li>Applied as a tuition-fee discount; no cash payment.</li><li>Cannot be combined with another scholarship, funding award or sponsorship.</li><li>Further scholarship rounds: 15 March and 1 May 2027.</li></ul></div>
-<div class="actions"><a class="btn" href="https://www.durham.ac.uk/study/scholarships/international/durham-inspiring-excellence-scholarships/undergraduate/" target="_blank" rel="noopener">Official scholarship details ↗</a><a class="btn secondary" href="https://www.ucas.com/" target="_blank" rel="noopener">UCAS application ↗</a></div>
-<p class="note">Last checked: 22 December 2026. Official Durham University scholarship page.</p>
+<div class="card-head"><span class="country">🇬🇧 United Kingdom</span><span class="funding">Partial · Tuition discount</span></div>
+<h2>Inspiring Excellence Undergraduate Scholarship</h2><p class="provider">Durham University · September 2027 entry</p>
+<div class="levels"><span>Bachelor's</span><span>International fee status</span></div>
+<div class="quick"><div><b>Award</b><span>£5,000 or £10,000 per year</span></div><div><b>Next deadline</b><span>31 Jan 2027 · 23:59 GMT</span></div><div><b>Study format</b><span>Full-time, in person</span></div><div><b>Fee status</b><span>Self-funded international</span></div></div>
+<details><summary>View full scholarship details</summary><div class="full">
+<h3>What it covers</h3><ul><li>£5,000 tuition-fee discount per year, or</li><li>£10,000 tuition-fee discount per year.</li><li>For a three-year undergraduate course, the total can reach £15,000 or £30,000 respectively.</li><li>No cash alternative; the award is deducted from tuition fees.</li></ul>
+<h3>Eligibility</h3><ul><li>Must have applied for an eligible full-time, in-person undergraduate programme commencing September 2027.</li><li>Must be an international fee-paying student and self-funded.</li><li>Selection considers the scholarship application, academic achievement, potential impact and programme/nationality balance.</li><li>Durham must be confirmed as UCAS Firm choice by the required reply deadline; applicants must meet academic offer conditions and enrol in September 2027.</li><li>Insurance choice and Clearing applicants are not eligible. The award cannot be combined with other scholarships or sponsorship.</li></ul>
+<h3>Application deadline and selection</h3><p>Next application deadline: 31 January 2027 at 23:59 GMT. The university lists scholarship notification dates of 18 December 2026, 29 March 2027 and 15 May 2027, subject to the relevant round.</p>
+<h3>How to apply</h3><p>Apply for an eligible Durham undergraduate course, then complete the separate Inspiring Excellence scholarship application. You do not need to hold an academic offer at the exact time of submitting the scholarship application, but you must meet the later offer and Firm-choice conditions.</p>
+<div class="links"><a class="link" href="https://www.durham.ac.uk/study/scholarships/international/durham-inspiring-excellence-scholarships/undergraduate/" target="_blank" rel="noopener">Official undergraduate details ↗</a><a class="link alt" href="https://www.ucas.com/" target="_blank" rel="noopener">UCAS website ↗</a></div>
+<p>Official information checked 22 December 2026.</p>
+</div></details>
 </article>
-<article class="card" data-name="Dundee Global Excellence Scholarship January 2027" data-country="United Kingdom" data-level="Bachelor's" data-funding="partial">
-<div class="cardtop"><span class="verified">✓ Official university source checked</span><span class="status">Open · January 2027 intake</span></div>
-<h2>Global Excellence Scholarship (Undergraduate)</h2><p class="sub">University of Dundee · United Kingdom</p>
-<div class="chips"><span class="chip">Bachelor's</span><span class="chip">Nigeria listed as eligible</span><span class="chip">Partial tuition award</span></div>
-<div class="details"><div class="detail"><b>Award</b><span>£7,500 per year of study</span></div><div class="detail"><b>Closing date</b><span>30 January 2027 · 23:59 UK time</span></div><div class="detail"><b>Study start date</b><span>19 January 2027</span></div><div class="detail"><b>Study mode</b><span>Full-time, on-campus</span></div></div>
-<h3>Eligibility</h3><p>The university's eligible-country list includes Nigeria. Applicants must hold an offer for an eligible full-time, on-campus Bachelor's programme (Medicine and Dentistry excluded), have a programme fee of at least £21,800, meet the academic requirement of AAB at A-Level or equivalent, and be classified as an international fee-paying student.</p>
-<div class="coverage"><ul><li>£7,500 per year as a scholarship award.</li><li>This is not a full scholarship: remaining tuition and living costs must be funded by the student.</li><li>Qualification equivalency is determined by the University of Dundee.</li></ul></div>
-<div class="actions"><a class="btn" href="https://www.dundee.ac.uk/scholarships/global-excellence-scholarship-undergraduate-january-2027" target="_blank" rel="noopener">Official scholarship details ↗</a></div>
-<p class="note">Last checked: 22 December 2026. Official University of Dundee page. The listed January intake date is close; confirm course availability and admission status directly with the university before applying.</p>
+
+<article class="card" data-name="Manchester Global Futures Scholarships 2027" data-country="United Kingdom" data-level="Bachelor's Master's" data-funding="partial">
+<div class="card-head"><span class="country">🇬🇧 United Kingdom</span><span class="funding">Partial · Merit award</span></div>
+<h2>Global Futures Scholarships 2027</h2><p class="provider">The University of Manchester · September 2027 entry</p>
+<div class="levels"><span>Bachelor's</span><span>Master's</span><span>Nigeria eligible country</span></div>
+<div class="quick"><div><b>Undergraduate award</b><span>Up to £36,000 total</span></div><div><b>Annual value</b><span>£12,000 for 3 years</span></div><div><b>Number of awards</b><span>350+ across countries and levels</span></div><div><b>UCAS Firm deadline</b><span>15 May 2027 (UG)</span></div></div>
+<details><summary>View full scholarship details</summary><div class="full">
+<h3>Undergraduate award — Nigeria</h3><p>Nigerian applicants domiciled in Nigeria are included in the Africa Global Futures country group. The undergraduate award is £12,000 in each of the first three years (up to £36,000 total), deducted from published international tuition fees. Continuation after each year depends on achieving at least 60% in final examinations and assessments.</p>
+<h3>Undergraduate eligibility</h3><ul><li>International fee-paying student, predominantly resident in Nigeria during the last three years.</li><li>Applying for direct first-year entry in 2027 to a full-time, on-campus course at the Manchester UK campus.</li><li>Must hold or be working toward A-levels, IB Diploma, South African NSC/IEB, NCUK International Foundation Year or Bridge House College Foundation.</li><li>Must be self-funded and select Manchester as UCAS Firm choice by 15 May 2027.</li><li>Medicine, Dentistry, Architecture, integrated foundation-year courses, distance/blended study and applicants who previously studied in the UK are excluded.</li></ul>
+<h3>Master's opportunities</h3><p>Manchester also offers separate Global Futures awards for eligible Nigerian master's applicants. Award value, qualification requirements and deadline are different from the undergraduate award; check the Nigeria country page and the master's terms for the exact details applicable to the course.</p>
+<h3>How to apply</h3><p>Apply for an eligible academic course and receive an offer. The university emails the scholarship form to eligible offer-holders. Complete that form before the deadline that applies to your qualification group. This is a competitive merit-based partial award, not a full scholarship.</p>
+<div class="links"><a class="link" href="https://www.manchester.ac.uk/study/international/country-specific-information/nigeria/" target="_blank" rel="noopener">Nigeria scholarship details ↗</a><a class="link alt" href="https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/global-futures-scholarship/index.htm" target="_blank" rel="noopener">Global Futures overview ↗</a></div>
+<p>Official information checked 22 December 2026.</p>
+</div></details>
 </article>
-<div class="empty" id="empty" hidden>No verified opportunity matches these filters right now. We will only add another listing after checking its official source.</div>
+
+<article class="card" data-name="Dundee Vice Chancellor Africa Undergraduate Scholarship" data-country="United Kingdom" data-level="Bachelor's" data-funding="partial">
+<div class="card-head"><span class="country">🇬🇧 United Kingdom</span><span class="funding">Partial · Tuition discount</span></div>
+<h2>Vice-Chancellor's Africa Undergraduate Scholarship</h2><p class="provider">University of Dundee · September 2027 entry</p>
+<div class="levels"><span>Bachelor's</span><span>Nigeria eligible</span><span>African applicants</span></div>
+<div class="quick"><div><b>Award</b><span>£2,000 per year</span></div><div><b>Maximum total</b><span>Up to £10,000 over 5 years</span></div><div><b>Deadline</b><span>11 Oct 2027 · 23:59 UK time</span></div><div><b>Start date</b><span>11 Sep 2027</span></div></div>
+<details><summary>View full scholarship details</summary><div class="full">
+<h3>What it covers</h3><p>£2,000 tuition-fee reduction in the entry year and each subsequent eligible year, for up to five years (maximum £10,000). It is not a living-cost stipend and does not cover travel, accommodation or food.</p>
+<h3>Eligibility</h3><ul><li>Must be a citizen of an eligible African country; Nigeria is included in the university's published list.</li><li>Must hold an offer for an eligible full-time, on-campus undergraduate programme at Dundee beginning September 2027.</li><li>Medicine and Dentistry are excluded.</li><li>Programme tuition fee must be at least £19,450.</li><li>Must have International Fee Status as confirmed by the university.</li></ul>
+<h3>How to apply</h3><p>Apply for an eligible undergraduate programme and obtain an offer. Read the scholarship key facts and terms and conditions to confirm how the award is applied to your fee account and whether any course-specific exclusions apply.</p>
+<div class="links"><a class="link" href="https://www.dundee.ac.uk/scholarships/vice-chancellors-africa-undergraduate-scholarship-september-2027" target="_blank" rel="noopener">Official scholarship details ↗</a><a class="link alt" href="https://www.dundee.ac.uk/" target="_blank" rel="noopener">University website ↗</a></div>
+<p>Official information checked 22 December 2026.</p>
+</div></details>
+</article>
+
+<div class="empty" id="empty" hidden>Ba a sami scholarship da ta dace da wannan binciken ba.</div>
 </section>
 </main>
-<footer>ScholarSphere is an independent scholarship information directory. We do not award scholarships, collect application fees, or guarantee admission or funding. Always apply through the official provider website.</footer>
+<footer class="footer">ScholarSphere is an independent information directory. Scholarship providers make all admission and funding decisions. Deadlines and eligibility can change; confirm details on the official provider page before applying. No application fee is charged by ScholarSphere.</footer>
 <script>
-const search=document.getElementById('search'),level=document.getElementById('level'),country=document.getElementById('country'),funding=document.getElementById('funding');
+const search=document.getElementById('search'),country=document.getElementById('country'),level=document.getElementById('level'),funding=document.getElementById('funding');
 const params=new URLSearchParams(location.search),mode=(params.get('type')||'').toLowerCase(),savedMode=(params.get('filter')||'').toLowerCase();
-let saved=JSON.parse(localStorage.getItem('saved')||'[]');
-const card=document.querySelector('.card');
-function toggleSave(){const name=card.dataset.name;saved=saved.includes(name)?saved.filter(x=>x!==name):[...saved,name];localStorage.setItem('saved',JSON.stringify(saved));paintSave();}
-function paintSave(){const btn=document.querySelector('.save');if(!btn)return;const yes=saved.includes(card.dataset.name);btn.textContent=yes?'♥ Saved':'♡ Save';btn.setAttribute('aria-pressed',String(yes));}
-function filterCards(){const q=search.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(item=>{const ok=(!q||item.innerText.toLowerCase().includes(q))&&(!level.value||item.dataset.level.includes(level.value))&&(!country.value||item.dataset.country===country.value)&&(!funding.value||item.dataset.funding===funding.value)&&(mode!=='full'||item.dataset.funding==='full')&&(mode!=='partial'||item.dataset.funding==='partial')&&(savedMode!=='saved'||saved.includes(item.dataset.name));item.hidden=!ok;if(ok)shown++;});document.getElementById('count').textContent=shown+' verified opportunit'+(shown===1?'y':'ies')+' listed';document.getElementById('empty').hidden=shown!==0;}
-if(mode==='full'){document.getElementById('heading').textContent='Verified Fully Funded Scholarships';funding.value='full';}
-else if(mode==='partial'){document.getElementById('heading').textContent='Verified Partial Scholarships';funding.value='partial';}
-else if(savedMode==='saved'){document.getElementById('heading').textContent='Your Saved Scholarships';}
-[search,level,country,funding].forEach(el=>el.addEventListener(el===search?'input':'change',filterCards));paintSave();filterCards();
+function runFilter(){const q=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('.card').forEach(card=>{const ok=(!q||card.innerText.toLowerCase().includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='support')&&(mode!=='partial'||card.dataset.funding==='partial');card.hidden=!ok;if(ok)n++;});document.getElementById('count').textContent=n+' scholarship opportunities';document.getElementById('empty').hidden=n!==0;}
+if(mode==='full'){document.getElementById('heading').textContent='Tuition + Living Support Scholarships';funding.value='support';}
+if(mode==='partial'){document.getElementById('heading').textContent='Partial Scholarships';funding.value='partial';}
+[search,country,level,funding].forEach(el=>el.addEventListener(el===search?'input':'change',runFilter));runFilter();
 </script>
 <script type="module">
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-onAuthStateChanged(auth, (user) => {
-  if (!user) {
-    window.location.replace("login.html?returnUrl=" + encodeURIComponent("scholarships.html"));
-    return;
-  }
-});
+onAuthStateChanged(auth,(user)=>{if(!user){window.location.replace("login.html?returnUrl="+encodeURIComponent("scholarships.html"));}});
 </script>
 </body>
 </html>
