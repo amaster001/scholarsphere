@@ -60,7 +60,7 @@ body{background:#f4f7fb;font-family:'DM Sans',Arial,sans-serif}.hero{padding:25p
 <main class="container">
 <div class="intro"><strong>ScholarSphere is an information directory.</strong> We do not award scholarships or collect application fees. Each opportunity below is based on information published by the named university, government or official programme. Always read the provider's latest terms before applying.</div>
 <div class="controls">
-<input id="search" type="search" placeholder="Search scholarship, subject or country" aria-label="Search scholarships">
+<input id="search" type="search" placeholder="Search scholarship, university, school, provider, subject or country" aria-label="Search scholarships">
 <select id="country"><option value="">All countries</option><option>Hungary</option><option>Brunei</option><option>Türkiye</option><option>Brazil</option><option>South Korea</option><option>Japan</option><option>China</option><option>Qatar</option><option>Saudi Arabia</option><option>Russia</option><option>United Kingdom</option></select>
 <select id="level"><option value="">All study levels</option><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="PhD">PhD</option></select>
 <select id="funding"><option value="">All funding types</option><option value="partial">Tuition discount / partial</option><option value="support">Tuition + living support</option></select>
@@ -311,12 +311,13 @@ function updateSaveButton(card){
  btn.innerHTML=isSaved?'♥ Saved':'♡ Save scholarship';
 }
 function runFilter(){
- const q=search.value.trim().toLowerCase();let n=0;
+ const q=search.value.trim().toLocaleLowerCase();let n=0;
  cards.forEach(card=>{
+  const searchText=[card.textContent,card.dataset.name,card.dataset.country,card.dataset.level,card.dataset.funding,...Array.from(card.querySelectorAll('a[href]'),a=>a.href)].filter(Boolean).join(' ').toLocaleLowerCase();
   const key=keyFor(card);
   const control=scholarshipControls.get(key)||{};
   const published=control.published!==false&&control.deleted!==true;
-  const ok=published&&(!q||card.innerText.toLowerCase().includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='support')&&(mode!=='partial'||card.dataset.funding==='partial')&&(savedMode!=='saved'||saved.has(key));
+  const ok=published&&(!q||searchText.includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='support')&&(mode!=='partial'||card.dataset.funding==='partial')&&(savedMode!=='saved'||saved.has(key));
   card.hidden=!ok;if(ok)n++;
  });
  document.getElementById('count').textContent=n+' '+(savedMode==='saved'?'saved opportunities':'scholarship opportunities');
