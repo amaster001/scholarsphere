@@ -39,6 +39,23 @@
 <div class="stat"><div class="stat-label">Unpublished / deleted</div><div class="stat-value" id="hiddenCount">—</div><div class="stat-note">Hidden from directory</div></div>
 <div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="userCount">—</div><div class="stat-note">Profiles recorded in Firestore</div></div>
 </section>
+<section class="panel" id="addScholarshipPanel">
+<div class="panelhead"><h2>Add New Scholarship</h2><span class="tag">ADMIN ONLY</span></div>
+<p class="msg">Add a verified opportunity. Use the provider's official scholarship page as the application link.</p>
+<form id="addScholarshipForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="font-size:12px;font-weight:700">Scholarship title<input required id="newTitle" maxlength="140" placeholder="e.g. Government Scholarship 2027" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700">Country<input required id="newCountry" maxlength="60" placeholder="Country" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700">Provider / University<input required id="newProvider" maxlength="120" placeholder="Official provider" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700">Study level<select id="newLevel" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="PhD">PhD</option><option value="Bachelor's Master's">Bachelor's + Master's</option><option value="Bachelor's Master's PhD">All levels</option></select></label>
+<label style="font-size:12px;font-weight:700">Funding type<select id="newFunding" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"><option value="support">Tuition + living support</option><option value="partial">Partial funding</option></select></label>
+<label style="font-size:12px;font-weight:700">Funding summary<input required id="newFundingText" maxlength="160" placeholder="What does it cover?" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700">Deadline<input id="newDeadline" maxlength="100" placeholder="e.g. 30 March 2027 (verify timezone)" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700">Official application / information URL<input required id="newUrl" type="url" placeholder="https://..." style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></label>
+<label style="font-size:12px;font-weight:700;grid-column:1/-1">Eligibility summary<textarea required id="newEligibility" rows="3" maxlength="1200" placeholder="Who can apply? Include nationality, age and academic conditions." style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></textarea></label>
+<label style="font-size:12px;font-weight:700;grid-column:1/-1">Benefits and coverage<textarea required id="newBenefits" rows="3" maxlength="1600" placeholder="List tuition, stipend, accommodation, airfare, insurance, etc. Do not assume any benefit." style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></textarea></label>
+<label style="font-size:12px;font-weight:700;grid-column:1/-1">Required documents<textarea id="newDocuments" rows="2" maxlength="1000" placeholder="Passport, certificates, transcript..." style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit"></textarea></label>
+<div style="grid-column:1/-1"><button class="action primary" id="addScholarshipBtn" type="submit">Add Scholarship</button><span id="addScholarshipMsg" class="msg" style="margin-left:10px"></span></div>
+</form></section>
 <section class="panel"><div class="panelhead"><h2>Scholarship Management</h2><span class="tag">PUBLISH · UNPUBLISH · DELETE</span></div><p class="msg" id="scholarshipMsg">Loading scholarship listings…</p><div class="tablewrap"><table><thead><tr><th>Scholarship</th><th>Destination</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scholarshipRows"></tbody></table></div><div class="notice">Delete is a reversible soft-delete: it hides the listing from the public directory. Publish restores it. The original listing content remains in the website source until a future database migration.</div></section>
 <section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><input id="userSearch" type="search" placeholder="Search by name, email or user ID" aria-label="Search users" style="width:100%;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;outline:none;margin:4px 0 10px"><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Registered</th><th>Last login</th><th>Details</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
 </main>
@@ -67,15 +84,13 @@ async function loadScholarships(){
   const html=await response.text(),parsed=new DOMParser().parseFromString(html,"text/html");
   const cards=[...parsed.querySelectorAll(".card")],snap=await getDocs(collection(db,"scholarshipControls"));
   const controls=new Map(snap.docs.map(d=>[d.id,d.data()]));
-  let published=0,hidden=0;
+  let published=0,hidden=0,total=cards.length;
   body.innerHTML="";
-  cards.forEach(card=>{
-   const id=keyFor(card),data=controls.get(id)||{},isVisible=data.published!==false&&data.deleted!==true;
-   if(isVisible)published++;else hidden++;
-   const title=card.querySelector("h2")?.textContent||card.dataset.name||id;
-   const dest=card.dataset.country||"Not specified";
+  const addRow=(id,title,dest,data)=>{
+   const visible=data.published!==false&&data.deleted!==true;
+   if(visible)published++;else hidden++;
    const tr=document.createElement("tr");
-   tr.innerHTML='<td><strong>'+esc(title)+'</strong><span class="sub">'+esc(id)+'</span></td><td>'+esc(dest)+'</td><td>'+(data.deleted===true?'<span style="color:#9b3434">Deleted</span>':isVisible?'<span style="color:#28754f">Published</span>':'<span style="color:#9b6b20">Unpublished</span>')+'</td><td><div class="actions">'+(isVisible?'<button class="action" data-action="hide">Unpublish</button>':'<button class="action primary" data-action="publish">Publish</button>')+(data.deleted===true?'<button class="action warn" data-action="restore">Restore</button>':'<button class="action warn" data-action="delete">Delete</button>')+'</div></td>';
+   tr.innerHTML='<td><strong>'+esc(title)+'</strong><span class="sub">'+esc(id)+'</span></td><td>'+esc(dest)+'</td><td>'+(data.deleted===true?'<span style="color:#9b3434">Deleted</span>':visible?'<span style="color:#28754f">Published</span>':'<span style="color:#9b6b20">Unpublished</span>')+'</td><td><div class="actions">'+(visible?'<button class="action" data-action="hide">Unpublish</button>':'<button class="action primary" data-action="publish">Publish</button>')+(data.deleted===true?'<button class="action warn" data-action="restore">Restore</button>':'<button class="action warn" data-action="delete">Delete</button>')+'</div></td>';
    tr.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",async()=>{
     const action=btn.dataset.action;
     if(action==="delete"&&!confirm("Hide this scholarship from the public directory?"))return;
@@ -83,20 +98,45 @@ async function loadScholarships(){
     try{
      const ref=doc(db,"scholarshipControls",id);
      if(action==="hide")await setDoc(ref,{published:false,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
-     if(action==="publish")await setDoc(ref,{published:true,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
-     if(action==="restore")await setDoc(ref,{published:true,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+     if(action==="publish"||action==="restore")await setDoc(ref,{published:true,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
      if(action==="delete")await setDoc(ref,{published:false,deleted:true,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
      await loadScholarships();
     }catch(e){console.error(e);msg.textContent="Could not save. Check Firestore Rules and connection.";btn.disabled=false;}
    }));
    body.appendChild(tr);
+  };
+  cards.forEach(card=>{
+   const id=keyFor(card),data=controls.get(id)||{};
+   addRow(id,card.querySelector("h2")?.textContent||card.dataset.name||id,card.dataset.country||"Not specified",data);
   });
-  document.getElementById("totalCount").textContent=cards.length;
+  snap.docs.forEach(d=>{
+   const data=d.data();if(data.custom!==true)return;
+   total++;addRow(d.id,data.title||d.id,data.country||"Not specified",data);
+  });
+  document.getElementById("totalCount").textContent=total;
   document.getElementById("publishedCount").textContent=published;
   document.getElementById("hiddenCount").textContent=hidden;
-  msg.textContent=cards.length+" listings loaded.";
+  msg.textContent=total+" listings loaded.";
  }catch(e){console.error(e);msg.textContent="Could not load listings. Check connection and Firestore Rules.";}
 }
+document.getElementById("addScholarshipForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("addScholarshipMsg"),btn=document.getElementById("addScholarshipBtn");
+ const title=document.getElementById("newTitle").value.trim(),country=document.getElementById("newCountry").value.trim();
+ const slug=(title+"-"+country).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,110);
+ const url=document.getElementById("newUrl").value.trim();
+ if(!/^https:\/\//i.test(url)){msg.textContent="Please use a secure official https:// link.";return;}
+ const data={custom:true,title,country,provider:document.getElementById("newProvider").value.trim(),level:document.getElementById("newLevel").value,funding:document.getElementById("newFunding").value,fundingText:document.getElementById("newFundingText").value.trim(),deadline:document.getElementById("newDeadline").value.trim()||"Check official page",url,eligibility:document.getElementById("newEligibility").value.trim(),benefits:document.getElementById("newBenefits").value.trim(),documents:document.getElementById("newDocuments").value.trim(),published:true,deleted:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid};
+ btn.disabled=true;msg.textContent="Saving scholarship…";
+ try{
+  const ref=doc(db,"scholarshipControls",slug),existing=await getDoc(ref);
+  if(existing.exists()){msg.textContent="A listing with this title and country already exists.";btn.disabled=false;return;}
+  await setDoc(ref,data);
+  e.target.reset();msg.textContent="Scholarship added and published.";
+  await loadScholarships();
+ }catch(error){console.error(error);msg.textContent="Could not add. Check Firestore Rules and internet connection.";}
+ finally{btn.disabled=false;}
+});
 let allUsers=[];
 function renderUsers(){
  const msg=document.getElementById("userMsg"),body=document.getElementById("userRows");
