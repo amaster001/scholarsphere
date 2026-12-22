@@ -1,165 +1,160 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScholarSphere - Fully Funded Scholarships Worldwide</title>
-<meta name="google-site-verification" content="_02X-pjLdLQ_i5dELoRd0i_D2x5sWFTJ5wkdoiwIaiE" />
-<meta name="description" content="ScholarSphere - Fully Funded Scholarships for Nigerian Students - MEXT Japan, Chevening UK, GKS Korea, DAAD Germany - Apply Now Free">
-<meta name="keywords" content="Scholarship Nigeria, Fully Funded Scholarship, MEXT Japan, Chevening UK, GKS Korea, DAAD Germany, Scholarship for Kano Students">
-<meta name="author" content="ScholarSphere - Abdulmajid yau muazu">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d3a">
+<title>ScholarSphere | Discover Scholarship Opportunities Worldwide</title>
+<meta name="description" content="Discover scholarship opportunities around the world. Explore eligibility, funding details and deadlines, then apply through each provider's official website.">
+<meta name="keywords" content="scholarships, international scholarships, study abroad, scholarship directory, undergraduate scholarships, postgraduate scholarships">
+<meta name="author" content="ScholarSphere">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--navy:#101d3a;--navy2:#182b52;--gold:#f4bd4f;--ink:#172033;--muted:#657086;--paper:#f6f8fc;--line:#e6eaf1;--white:#fff}
 *{box-sizing:border-box}
-body{font-family:Arial;margin:0;background:#fff;color:#111}
-.top{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 10px rgba(0,0,0,.08);position:sticky;top:0;background:#fff;z-index:10}
-.logo{font-size:21px;font-weight:900;color:#0a1a4d}
-.logo span{color:#f5b800}
-.top a{background:#0a1a4d;color:#fff;padding:9px 18px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px}
-.hero{position:relative;height:380px;display:flex;align-items:flex-end;background:#0a1a4d}
-.hero img{position:absolute;width:100%;height:100%;object-fit:cover}
-.hero-overlay{position:absolute;width:100%;height:100%;background:linear-gradient(to top,rgba(10,26,77,.95),rgba(10,26,77,.25))}
-.hero-text{position:relative;padding:26px 18px 30px;color:#fff}
-.hero-text h1{font-size:34px;line-height:1.15;margin:0}
-.hero-text h1 span{color:#ffc107}
-.hero-text p{color:#e0e7ff;font-size:15px;margin:10px 0 15px;max-width:460px}
-.btn{display:inline-block;background:#ffc107;color:#000;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:900}
-.wrap{padding:20px 14px;max-width:640px;margin:auto}
-h2{color:#0a1a4d;font-size:21px;text-align:center;margin:5px 0 4px}
-.sub{text-align:center;color:#777;font-size:13.5px;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#f4f6ff;border-radius:16px;padding:18px 12px;text-align:center}
-.card div{font-size:28px}
-.card h3{color:#0a1a4d;font-size:15px;margin:8px 0 4px}
-.card p{color:#666;font-size:12.5px;margin:0;line-height:1.5}
-.dest{margin-top:24px}
-.dest-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dest-card{position:relative;border-radius:14px;overflow:hidden;height:140px;background:#ddd}
-.dest-card img{width:100%;height:100%;object-fit:cover}
-.dest-card span{position:absolute;bottom:8px;left:8px;background:#fff;padding:6px 11px;border-radius:15px;font-weight:bold;font-size:12px}
-.how{background:#0a1a4d;color:#fff;border-radius:18px;padding:22px 16px;margin-top:24px}
-.how h2{color:#fff}
-.step{display:flex;gap:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:12px;margin-top:10px;align-items:center}
-.step b{background:#ffc107;color:#000;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.step h4{margin:0;font-size:14px}
-.step p{font-size:13px;color:#d6dcff;margin:2px 0 0}
-.cta{text-align:center;padding:28px 16px 35px}
-.cta h2{font-size:24px}
-.footer{background:#0a1a4d;color:#aab3e0;text-align:center;padding:18px;font-size:12px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{text-decoration:none;font:800 23px Manrope,sans-serif;color:var(--navy);letter-spacing:-1px}
+.brand span{color:#d99b25}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks a{text-decoration:none;font-size:14px;font-weight:700;color:#46516a}
+.navlinks a:hover{color:#bd8116}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.login,.signup{padding:10px 17px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:800}
+.login{color:var(--navy);border:1px solid var(--line)}
+.signup{background:var(--navy);color:#fff}
+.menu{display:none;border:0;background:#f0f3f8;border-radius:9px;padding:9px 12px;font-size:20px}
+.hero{background:linear-gradient(115deg,rgba(12,25,53,.98),rgba(24,43,82,.94)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1800") center/cover;color:#fff;overflow:hidden}
+.hero-inner{padding:82px 0 76px;max-width:850px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:8px 13px;border-radius:30px;color:#f8d998;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.hero h1{font:800 clamp(38px,6vw,66px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px;margin:22px 0 17px;max-width:790px}
+.hero h1 span{color:var(--gold)}
+.hero-copy{max-width:660px;color:#dce4f4;font-size:17px;line-height:1.75;margin:0 0 28px}
+.search-panel{display:flex;gap:10px;max-width:720px;background:#fff;padding:8px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.search-panel input{flex:1;min-width:0;border:0;outline:0;padding:12px 14px;font:500 15px "DM Sans",sans-serif;color:var(--ink)}
+.search-panel button{border:0;background:var(--gold);color:#1d2639;border-radius:10px;padding:0 22px;font:800 14px "DM Sans",sans-serif;cursor:pointer}
+.search-hint{color:#c5cee0;font-size:12px;margin:12px 3px 0}
+.section{padding:66px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 30px}
+.kicker{color:#b27a16;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}
+.section h2{font:800 clamp(27px,4vw,36px)/1.2 Manrope,sans-serif;color:var(--navy);letter-spacing:-1px;margin:10px 0}
+.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 8px 24px rgba(16,29,58,.035)}
+.feature-icon{width:46px;height:46px;border-radius:13px;background:#fff5df;display:grid;place-items:center;font-size:22px}
+.feature h3{font:800 17px Manrope,sans-serif;color:var(--navy);margin:17px 0 8px}
+.feature p{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+.destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.destination{min-height:135px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(145deg,#233a65,#101d3a);display:flex;align-items:flex-end;padding:17px;color:#fff;text-decoration:none}
+.destination:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 75%)}
+.destination span{position:relative;font:800 16px Manrope,sans-serif}
+.destination:hover{transform:translateY(-3px);transition:.2s}
+.how-section{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.step-no{font:800 13px Manrope;color:#a66e10;background:#fff3d8;border-radius:9px;padding:8px 11px;display:inline-block}
+.step h3{font:800 17px Manrope;color:var(--navy);margin:16px 0 8px}
+.step p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+.notice{margin-top:26px;padding:17px 19px;border-radius:13px;background:#f2f5fb;border:1px solid #e2e8f2;color:#59657b;font-size:13px;line-height:1.7}
+.final-cta{background:var(--navy);color:#fff;padding:52px 20px;text-align:center}
+.final-cta h2{font:800 clamp(26px,4vw,35px) Manrope;margin:0 0 10px}
+.final-cta p{color:#cbd5e7;margin:0 0 23px;line-height:1.7}
+.final-cta a{display:inline-block;background:var(--gold);color:#1c263b;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:10px}
+footer{background:#0b1530;color:#c2cce0;padding:28px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+footer .brand{color:#fff}
+footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:#d4dced;text-decoration:none}
+@media(max-width:760px){
+ .container{width:min(100% - 30px,600px)}
+ .nav{height:66px}
+ .navlinks{display:none}
+ .nav-actions .login{display:none}
+ .menu{display:block}
+ .hero-inner{padding:64px 0 58px}
+ .hero h1{letter-spacing:-1.5px}
+ .hero-copy{font-size:15px}
+ .search-panel{flex-direction:column}
+ .search-panel button{padding:14px}
+ .section{padding:50px 0}
+ .features,.steps{grid-template-columns:1fr}
+ .destinations{grid-template-columns:repeat(2,1fr)}
+ .destination{min-height:115px}
+}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">🎓 Scholar<span>Sphere</span></div><a href="login.html">Login</a></div>
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900" onerror="this.style.display='none'">
-<div class="hero-overlay"></div>
-<div class="hero-text">
-<h1>Study Abroad.<br><span>Fully Funded.</span></h1>
-<p>Verified fully funded scholarships from top universities worldwide.</p>
-<a class="btn" href="signup.html">Get Started Free →</a>
-</div>
-</div>
-<div class="wrap">
-<h2>Why ScholarSphere?</h2>
-<p class="sub">Everything you need to win a scholarship</p>
-<div class="grid">
-<div class="card"><div>💰</div><h3>Fully Funded</h3><p>Tuition + Allowance + Flight</p></div>
-<div class="card"><div>🌐</div><h3>Worldwide</h3><p>UK, USA, Germany, Japan & more</p></div>
-<div class="card"><div>✅</div><h3>Verified</h3><p>Official links only. No scams.</p></div>
-<div class="card"><div>📝</div><h3>Easy Apply</h3><p>Step-by-step guides included</p></div>
-</div>
-<div class="dest">
-<h2>Top Destinations</h2>
-<p class="sub">Where do you want to study?</p>
-<div class="dest-row">
-<div class="dest-card"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600" onerror="this.style.display='none'"><span>🇬🇧 UK</span></div>
-<div class="dest-card"><img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=600" onerror="this.style.display='none'"><span>🇩🇪 Germany</span></div>
-<div class="dest-card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600" onerror="this.style.display='none'"><span>🇯🇵 Japan</span></div>
-<div class="dest-card"><img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600" onerror="this.style.display='none'"><span>🇺🇸 USA</span></div>
-</div>
-</div>
-<div class="how">
-<h2>How It Works</h2>
-<div class="step"><b>1</b><div><h4>Create Account</h4><p>Sign up free in 30 seconds</p></div></div>
-<div class="step"><b>2</b><div><h4>Find Scholarship</h4><p>Browse and save favourites</p></div></div>
-<div class="step"><b>3</b><div><h4>Apply & Win</h4><p>Apply on official website</p></div></div>
-</div>
-</div>
-<div class="cta">
-<h2>Your Future Starts Today</h2>
-<p style="color:#666;font-size:14px">Join thousands exploring scholarships.</p>
-<a class="btn" href="signup.html">Create Free Account →</a>
-</div>
-<!-- NEW 10 SCHOLARSHIPS -->
-
-<div class="scholarship-card">
-<h3>🇬🇧 Commonwealth Scholarship - UK</h3>
-<p><b>Fully Funded - Masters + PhD</b></p>
-<p>UK Government Scholarship for students from Commonwealth countries including Nigeria. Covers tuition, airfare, living allowance.</p>
-<a href="https://cscuk.fcdo.gov.uk/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇨🇦 Vanier Scholarship - Canada</h3>
-<p><b>Fully Funded - PhD - $50,000 / Year</b></p>
-<p>Canada's most prestigious PhD scholarship. For outstanding doctoral students. 3 years funding.</p>
-<a href="https://vanier.gc.ca/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇸🇦 King Abdulaziz Scholarship - Saudi Arabia</h3>
-<p><b>Fully Funded - Bachelor, Masters, PhD</b></p>
-<p>King Abdulaziz University Scholarship. Free tuition, monthly allowance, free accommodation, health care.</p>
-<a href="https://www.kau.edu.sa/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇶🇦 Qatar University Scholarship - Qatar</h3>
-<p><b>Fully Funded - Bachelor</b></p>
-<p>Qatar University offers fully funded scholarships for international students. Tuition, accommodation, airfare.</p>
-<a href="https://www.qu.edu.qa/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇦🇪 MBZUAI Scholarship - UAE</h3>
-<p><b>Fully Funded - Masters + PhD in AI</b></p>
-<p>Mohamed Bin Zayed University of Artificial Intelligence. Best for AI students. Full tuition + $2000 monthly stipend.</p>
-<a href="https://mbzuai.ac.ae/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇳🇬 PTDF Scholarship - Nigeria</h3>
-<p><b>Fully Funded - Masters + PhD - Oil & Gas</b></p>
-<p>Petroleum Technology Development Fund. For Nigerians to study in UK, Germany, France, Malaysia. Very popular!</p>
-<a href="https://ptdf.gov.ng/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇳🇬 NNPC / SEPLAT Scholarship - Nigeria</h3>
-<p><b>Undergraduate - ₦200,000 / Year</b></p>
-<p>For Nigerian undergraduate students in university. SEPLAT, NNPC, Agbami, TotalEnergies - Apply every year.</p>
-<a href="https://www.seplat.com/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🌍 Mastercard Foundation Scholarship - Africa</h3>
-<p><b>Fully Funded - Bachelor, Masters</b></p>
-<p>For African students with leadership potential. Covers tuition, books, accommodation, travel. Partner universities worldwide.</p>
-<a href="https://mastercardfdn.org/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇺🇸 Hubert Humphrey Fellowship - USA</h3>
-<p><b>Fully Funded - 1 Year Professional</b></p>
-<p>US Government Fellowship for young professionals. 10 months in USA, leadership + study. No degree needed.</p>
-<a href="https://www.humphreyfellowship.org/" target="_blank">Apply Now →</a>
-</div>
-
-<div class="scholarship-card">
-<h3>🇨🇭 Swiss Government Excellence Scholarship - Switzerland</h3>
-<p><b>Fully Funded - Masters, PhD, Postdoc</b></p>
-<p>Swiss Government Scholarship. Monthly payment, tuition exemption, health insurance, airfare.</p>
-<a href="https://www.sbfi.admin.ch/" target="_blank">Apply Now →</a>
-</div>
-<div class="footer">ScholarSphere © 2026 • 100% Free • No Agent Fee</div>
+<header>
+ <div class="container nav">
+  <a class="brand" href="index.html">Scholar<span>Sphere</span></a>
+  <nav class="navlinks" aria-label="Main navigation">
+   <a href="index.html">Home</a><a href="scholarships.html">Explore Scholarships</a><a href="#how-it-works">How It Works</a>
+  </nav>
+  <div class="nav-actions"><a class="login" href="login.html">Log in</a><a class="signup" href="signup.html">Create account</a><button class="menu" onclick="location.href='scholarships.html'" aria-label="Explore scholarships">☰</button></div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="eyebrow">🎓 Your scholarship discovery hub</div>
+  <h1>Find opportunities.<br><span>Shape your future.</span></h1>
+  <p class="hero-copy">Explore scholarship opportunities from universities, governments and organisations around the world. Compare the details, check eligibility and continue to the provider's official website to apply.</p>
+  <form class="search-panel" action="scholarships.html" method="get">
+   <input type="search" name="q" placeholder="Search by scholarship, country or study level..." aria-label="Search scholarships">
+   <button type="submit">Explore scholarships →</button>
+  </form>
+  <p class="search-hint">Browse opportunities by destination, study level and other details.</p>
+ </div>
+</section>
+<section class="section">
+ <div class="container">
+  <div class="section-head"><div class="kicker">A clearer way to explore</div><h2>Scholarship discovery, made simpler</h2><p>ScholarSphere brings useful opportunity information together so you can research options and reach the original scholarship provider.</p></div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">🔎</div><h3>Discover opportunities</h3><p>Explore scholarship listings from different countries, institutions and funding organisations in one place.</p></article>
+   <article class="feature"><div class="feature-icon">📋</div><h3>Understand the details</h3><p>Review study levels, eligibility information, benefits, requirements and deadlines before taking the next step.</p></article>
+   <article class="feature"><div class="feature-icon">↗️</div><h3>Apply with the provider</h3><p>When you are ready, follow the official link to the scholarship provider's own website or application portal.</p></article>
+  </div>
+ </div>
+</section>
+<section class="section" style="padding-top:8px">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Explore the world</div><h2>Popular study destinations</h2><p>Start exploring opportunities by destination. Availability and eligibility depend on each scholarship.</p></div>
+  <div class="destinations">
+   <a class="destination" href="scholarships.html?q=United%20Kingdom"><span>🇬🇧 United Kingdom</span></a>
+   <a class="destination" href="scholarships.html?q=Germany"><span>🇩🇪 Germany</span></a>
+   <a class="destination" href="scholarships.html?q=Japan"><span>🇯🇵 Japan</span></a>
+   <a class="destination" href="scholarships.html?q=Turkey"><span>🇹🇷 Türkiye</span></a>
+  </div>
+ </div>
+</section>
+<section class="section how-section" id="how-it-works">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Simple three-step journey</div><h2>How ScholarSphere works</h2><p>ScholarSphere helps you discover and research opportunities. Scholarship providers handle the actual applications and decisions.</p></div>
+  <div class="steps">
+   <article class="step"><span class="step-no">STEP 01</span><h3>Discover</h3><p>Search and browse scholarship opportunities by country, study level or keyword.</p></article>
+   <article class="step"><span class="step-no">STEP 02</span><h3>Review details</h3><p>Read the available information and check the provider's official source for the latest requirements and dates.</p></article>
+   <article class="step"><span class="step-no">STEP 03</span><h3>Apply officially</h3><p>Use the external official link to continue on the scholarship provider's website or application portal.</p></article>
+  </div>
+  <div class="notice"><strong>Important:</strong> ScholarSphere is an independent scholarship discovery directory. It does not award scholarships, make admission decisions or collect applications on behalf of scholarship providers. Always confirm current information on the provider's official website.</div>
+ </div>
+</section>
+<section class="final-cta">
+ <div class="container"><h2>Your next opportunity starts with a search.</h2><p>Explore scholarship listings and visit the official provider websites for application details.</p><a href="scholarships.html">Browse scholarships →</a></div>
+</section>
+</main>
+<footer>
+ <div class="container footer-inner">
+  <div><a class="brand" href="index.html">Scholar<span>Sphere</span></a><p>Discover scholarships. Explore opportunities. Apply officially.<br>ScholarSphere is an independent information directory.</p></div>
+  <div class="footer-links"><a href="scholarships.html">Explore</a><a href="login.html">Log in</a><a href="signup.html">Create account</a></div>
+  <p>© 2026 ScholarSphere. All rights reserved.</p>
+ </div>
+</footer>
 </body>
 </html>
