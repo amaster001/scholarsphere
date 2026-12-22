@@ -37,8 +37,9 @@
 <div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="userCount">—</div><div class="stat-note">Profiles recorded in Firestore</div></div>
 </section>
 <section class="panel"><div class="panelhead"><h2>Scholarship Management</h2><span class="tag">PUBLISH · UNPUBLISH · DELETE</span></div><p class="msg" id="scholarshipMsg">Loading scholarship listings…</p><div class="tablewrap"><table><thead><tr><th>Scholarship</th><th>Destination</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scholarshipRows"></tbody></table></div><div class="notice">Delete is a reversible soft-delete: it hides the listing from the public directory. Publish restores it. The original listing content remains in the website source until a future database migration.</div></section>
-<section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Last login</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
+<section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Registered</th><th>Last login</th><th>Details</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
 </main>
+<div id="userDetailModal" style="display:none;position:fixed;inset:0;background:#0b1734b8;z-index:30;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:18px;width:min(520px,100%);max-height:85vh;overflow:auto;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:var(--navy)">User details</h2><button class="action" id="closeUserDetails">Close</button></div><div id="userDetailContent" style="margin-top:16px;font-size:13px;line-height:1.8"></div></div></div>
 <section class="denied" id="denied"><h2>Admin access denied</h2><p>This account does not have the required ScholarSphere admin permission. You can return to the student dashboard.</p><a class="btn" href="dashboard.html">Back to dashboard</a></section>
 <script type="module">
 import {auth,db} from "./firebase.js";
@@ -48,6 +49,14 @@ const app=document.getElementById("adminApp"),denied=document.getElementById("de
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html");});
 const keyFor=card=>(card.dataset.name||card.querySelector("h2")?.textContent||"scholarship").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function showUserDetails(u){
+ const dateText=value=>value?.toDate?value.toDate().toLocaleString():"Not recorded";
+ const rows=[["Full name",u.displayName||"Not provided"],["Email address",u.email||"Not available"],["User ID",u.id],["Registration date",dateText(u.createdAt)],["Last login",dateText(u.lastLoginAt)],["Dream country",u.dreamCountry||"Not added yet"],["Study interest",u.interest||"Not added yet"]];
+ document.getElementById("userDetailContent").innerHTML=rows.map(([k,v])=>'<div style="padding:10px 0;border-bottom:1px solid #edf0f5"><b style="display:block;color:#68778e;font-size:10px;text-transform:uppercase">'+esc(k)+'</b><span style="overflow-wrap:anywhere">'+esc(v)+'</span></div>').join("");
+ document.getElementById("userDetailModal").style.display="flex";
+}
+document.getElementById("closeUserDetails").addEventListener("click",()=>document.getElementById("userDetailModal").style.display="none");
+document.getElementById("userDetailModal").addEventListener("click",e=>{if(e.target.id==="userDetailModal")e.currentTarget.style.display="none";});
 async function loadScholarships(){
  const msg=document.getElementById("scholarshipMsg"),body=document.getElementById("scholarshipRows");
  try{
@@ -94,8 +103,9 @@ async function loadUsers(){
   users.sort((a,b)=>String(a.displayName||"").localeCompare(String(b.displayName||"")));
   users.forEach(u=>{
    const tr=document.createElement("tr");
-   let last="Not recorded";if(u.lastLoginAt?.toDate)last=u.lastLoginAt.toDate().toLocaleString();
-   tr.innerHTML='<td><strong>'+esc(u.displayName||"Name not set")+'</strong></td><td>'+esc(u.email||"Not available")+'</td><td><span class="sub">'+esc(u.id)+'</span></td><td>'+esc(last)+'</td>';
+   const dateText=value=>value?.toDate?value.toDate().toLocaleString():"Not recorded";
+   tr.innerHTML='<td><strong>'+esc(u.displayName||"Name not set")+'</strong></td><td>'+esc(u.email||"Not available")+'</td><td><span class="sub">'+esc(u.id)+'</span></td><td>'+esc(dateText(u.createdAt))+'</td><td>'+esc(dateText(u.lastLoginAt))+'</td><td><button class="action primary" type="button">View details</button></td>';
+   tr.querySelector("button").addEventListener("click",()=>showUserDetails(u));
    body.appendChild(tr);
   });
   document.getElementById("userCount").textContent=users.length;
