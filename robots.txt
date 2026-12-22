@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /profile.html
+Disallow: /match.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /forgot.html
+Disallow: /partial.html
+
+Sitemap: https://amaster001.github.io/scholarsphere/sitemap.xml
