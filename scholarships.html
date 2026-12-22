@@ -344,7 +344,8 @@ cards.forEach(attachCard);
 if(mode==='full')funding.value='support';
 if(mode==='partial')funding.value='partial';
 [sonAuthStateChanged(auth,async user=>{
- currentUser=user||null;
+ if(!user){window.location.replace('login.html?returnUrl='+encodeURIComponent('scholarships.html'+location.search));return;}
+ currentUser=user;
  if(!user&&savedMode==='saved'){
   window.location.replace('login.html?returnUrl='+encodeURIComponent('scholarships.html'+location.search));
   return;
