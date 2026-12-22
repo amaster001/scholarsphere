@@ -1,57 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Dashboard - ScholarSphere</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Dashboard - ScholarSphere</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
-:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb;--red:#a33b3b;--green:#28754f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;visibility:hidden}a{text-decoration:none;color:inherit}
-.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1200px)/2));position:sticky;top:0;z-index:5}.logo{font:800 22px Manrope;color:var(--navy)}.logo span{color:#b98731}.topright{display:flex;align-items:center;gap:12px}.pill{font-size:11px;font-weight:800;color:#8a641e;background:#fbf4e5;padding:7px 11px;border-radius:30px}.logout{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:9px;font-weight:700;color:#53617a}
-.wrap{width:min(1200px,calc(100% - 36px));margin:30px auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#a0711d;font-weight:800}.intro h1{font:800 clamp(26px,4vw,36px) Manrope;color:var(--navy);margin:8px 0}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.status{font-size:11px;color:#28754f;background:#e9f5ef;padding:8px 12px;border-radius:30px;font-weight:800;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 24px #152c4b08}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font:800 25px Manrope;color:var(--navy);margin:10px 0 4px}.stat-note{font-size:10px;color:#9aa4b4}.panel{margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font:800 17px Manrope;color:var(--navy);margin:0}.tag{font-size:10px;font-weight:800;background:#f0f3f8;color:#64718a;padding:6px 9px;border-radius:20px}.empty{border:1px dashed #d8e0eb;border-radius:13px;padding:28px 16px;text-align:center}.emptyicon{font-size:27px}.empty h3{font-size:14px;color:var(--navy);margin:10px 0 6px}.empty p{font-size:12px;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{background:#f8fafd;border:1px solid var(--line);border-radius:13px;padding:15px}.feature b{display:block;font-size:12px;color:var(--navy);margin:7px 0}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.notice{margin-top:16px;padding:13px 15px;background:#fff8e9;border:1px solid #f1dfb9;border-radius:12px;color:#75551c;font-size:11px;line-height:1.6}.denied{display:none;max-width:520px;margin:12vh auto;background:white;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}.denied h2{color:#9b3434}.denied p{font-size:13px;color:var(--muted);line-height:1.7}.btn{display:inline-block;margin-top:10px;background:var(--navy);color:white;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800}
-@media(max-width:760px){.wrap{margin:22px auto}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.top{padding:0 15px}.logo{font-size:19px}.pill{display:none}}
-</style>
-</head>
-<body>
+.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1200px)/2));position:sticky;top:0;z-index:5}.logo{font:800 22px Manrope;color:var(--navy)}.logo span{color:#b98731}.topright{display:flex;align-items:center;gap:12px}.pill{font-size:11px;font-weight:800;color:#8a641e;background:#fbf4e5;padding:7px 11px;border-radius:30px}.logout,.action{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:9px;font-weight:700;color:#53617a;cursor:pointer}
+.wrap{width:min(1200px,calc(100% - 36px));margin:30px auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#a0711d;font-weight:800}.intro h1{font:800 clamp(26px,4vw,36px) Manrope;color:var(--navy);margin:8px 0}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.status{font-size:11px;color:var(--green);background:#e9f5ef;padding:8px 12px;border-radius:30px;font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 24px #152c4b08}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font:800 25px Manrope;color:var(--navy);margin:10px 0 4px}.stat-note{font-size:10px;color:#9aa4b4}.panel{margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h2{font:800 17px Manrope;color:var(--navy);margin:0}.tag{font-size:10px;font-weight:800;background:#f0f3f8;color:#64718a;padding:6px 9px;border-radius:20px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:12px;vertical-align:middle}th{color:#718097;font-size:10px;text-transform:uppercase;letter-spacing:.5px}td strong{color:var(--navy)}.sub{display:block;color:#8490a2;font-size:10px;margin-top:4px}.actions{display:flex;gap:6px;flex-wrap:wrap}.action{font-size:11px;padding:8px 10px}.action.primary{background:#17345c;color:white;border-color:#17345c}.action.warn{color:#9b3434;border-color:#f0d4d4}.empty{border:1px dashed #d8e0eb;border-radius:13px;padding:22px 16px;text-align:center;color:var(--muted);font-size:12px}.notice{margin-top:13px;padding:12px 14px;background:#fff8e9;border:1px solid #f1dfb9;border-radius:12px;color:#75551c;font-size:11px;line-height:1.6}.msg{font-size:12px;color:var(--muted);margin:8px 0}.denied{display:none;max-width:520px;margin:12vh auto;background:white;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}.denied h2{color:#9b3434}.denied p{font-size:13px;color:var(--muted);line-height:1.7}.btn{display:inline-block;margin-top:10px;background:var(--navy);color:white;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:800}
+@media(max-width:760px){.wrap{margin:22px auto}.grid{grid-template-columns:repeat(2,1fr)}.intro{align-items:flex-start;flex-direction:column}.top{padding:0 15px}.logo{font-size:19px}.pill{display:none}.stat{padding:15px}.stat-value{font-size:22px}}
+</style></head><body>
 <header class="top"><a class="logo" href="dashboard.html">Scholar<span>Sphere</span></a><div class="topright"><span class="pill">ADMIN WORKSPACE</span><button class="logout" id="logoutBtn">Log out</button></div></header>
 <main class="wrap" id="adminApp">
-<section class="intro"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage the scholarship discovery workflow and review platform activity.</p></div><span class="status">✓ Admin verified</span></section>
+<section class="intro"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage published scholarships and review registered user profiles.</p></div><span class="status">✓ Admin verified</span></section>
 <section class="grid">
-<div class="stat"><div class="stat-label">Discovered scholarships</div><div class="stat-value">—</div><div class="stat-note">Discovery service not connected</div></div>
-<div class="stat"><div class="stat-label">Awaiting review</div><div class="stat-value">—</div><div class="stat-note">Review queue not connected</div></div>
-<div class="stat"><div class="stat-label">Published listings</div><div class="stat-value">16</div><div class="stat-note">Current directory cards</div></div>
-<div class="stat"><div class="stat-label">Expired listings</div><div class="stat-value">—</div><div class="stat-note">Expiry monitoring not connected</div></div>
+<div class="stat"><div class="stat-label">Directory scholarships</div><div class="stat-value" id="totalCount">—</div><div class="stat-note">Current listings</div></div>
+<div class="stat"><div class="stat-label">Published</div><div class="stat-value" id="publishedCount">—</div><div class="stat-note">Visible to visitors</div></div>
+<div class="stat"><div class="stat-label">Unpublished / deleted</div><div class="stat-value" id="hiddenCount">—</div><div class="stat-note">Hidden from directory</div></div>
+<div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="userCount">—</div><div class="stat-note">Profiles recorded in Firestore</div></div>
 </section>
-<section class="panel"><div class="panelhead"><h2>Scholarship discovery</h2><span class="tag">NEXT MODULE</span></div><div class="empty"><div class="emptyicon">🌐</div><h3>Automatic discovery is not connected yet</h3><p>When the discovery service is built, new opportunities from official university and government sources will appear here for review. Nothing will be published automatically without admin approval.</p></div></section>
-<section class="panel"><div class="panelhead"><h2>Admin tools</h2><span class="tag">PLANNED WORKFLOW</span></div><div class="features">
-<div class="feature"><div>🔎</div><b>Review discovered opportunities</b><p>Inspect source links, eligibility, funding details and deadlines before approval.</p></div>
-<div class="feature"><div>✏️</div><b>Edit scholarship records</b><p>Correct listing details and verify official application routes before publishing.</p></div>
-<div class="feature"><div>📣</div><b>Publish or reject</b><p>Choose which reviewed opportunities become visible in the public directory.</p></div>
-</div><div class="notice"><b>Important:</b> This is the first secure Admin Dashboard shell. Automatic discovery, live review queues and editing/publishing controls still need to be developed and connected.</div></section>
+<section class="panel"><div class="panelhead"><h2>Scholarship Management</h2><span class="tag">PUBLISH · UNPUBLISH · DELETE</span></div><p class="msg" id="scholarshipMsg">Loading scholarship listings…</p><div class="tablewrap"><table><thead><tr><th>Scholarship</th><th>Destination</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scholarshipRows"></tbody></table></div><div class="notice">Delete is a reversible soft-delete: it hides the listing from the public directory. Publish restores it. The original listing content remains in the website source until a future database migration.</div></section>
+<section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Last login</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
 </main>
 <section class="denied" id="denied"><h2>Admin access denied</h2><p>This account does not have the required ScholarSphere admin permission. You can return to the student dashboard.</p><a class="btn" href="dashboard.html">Back to dashboard</a></section>
 <script type="module">
-import { auth, db } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const app=document.getElementById("adminApp");
-const denied=document.getElementById("denied");
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {collection,doc,getDoc,getDocs,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app=document.getElementById("adminApp"),denied=document.getElementById("denied");
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html");});
-onAuthStateChanged(auth,async(user)=>{
-  if(!user){location.replace("login.html?returnUrl=admin.html");return;}
-  try{
-    const snap=await getDoc(doc(db,"admins",user.uid));
-    if(snap.exists() && snap.data().role==="admin"){
-      document.body.style.visibility="visible";
-    }else{
-      app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";
-    }
-  }catch(error){
-    app.style.display="none";denied.style.display="block";denied.querySelector("p").textContent="Admin permission could not be verified. Check your internet connection and Firestore rules, then try again.";document.body.style.visibility="visible";
-  }
+const keyFor=card=>(card.dataset.name||card.querySelector("h2")?.textContent||"scholarship").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+async function loadScholarships(){
+ const msg=document.getElementById("scholarshipMsg"),body=document.getElementById("scholarshipRows");
+ try{
+  const response=await fetch("scholarships.html",{cache:"no-store"});if(!response.ok)throw new Error("Could not load directory");
+  const html=await response.text(),parsed=new DOMParser().parseFromString(html,"text/html");
+  const cards=[...parsed.querySelectorAll(".card")],snap=await getDocs(collection(db,"scholarshipControls"));
+  const controls=new Map(snap.docs.map(d=>[d.id,d.data()]));
+  let published=0,hidden=0;
+  body.innerHTML="";
+  cards.forEach(card=>{
+   const id=keyFor(card),data=controls.get(id)||{},isVisible=data.published!==false&&data.deleted!==true;
+   if(isVisible)published++;else hidden++;
+   const title=card.querySelector("h2")?.textContent||card.dataset.name||id;
+   const dest=card.dataset.country||"Not specified";
+   const tr=document.createElement("tr");
+   tr.innerHTML='<td><strong>'+esc(title)+'</strong><span class="sub">'+esc(id)+'</span></td><td>'+esc(dest)+'</td><td>'+(data.deleted===true?'<span style="color:#9b3434">Deleted</span>':isVisible?'<span style="color:#28754f">Published</span>':'<span style="color:#9b6b20">Unpublished</span>')+'</td><td><div class="actions">'+(isVisible?'<button class="action" data-action="hide">Unpublish</button>':'<button class="action primary" data-action="publish">Publish</button>')+(data.deleted===true?'<button class="action warn" data-action="restore">Restore</button>':'<button class="action warn" data-action="delete">Delete</button>')+'</div></td>';
+   tr.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",async()=>{
+    const action=btn.dataset.action;
+    if(action==="delete"&&!confirm("Hide this scholarship from the public directory?"))return;
+    btn.disabled=true;msg.textContent="Saving change…";
+    try{
+     const ref=doc(db,"scholarshipControls",id);
+     if(action==="hide")await setDoc(ref,{published:false,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+     if(action==="publish")await setDoc(ref,{published:true,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+     if(action==="restore")await setDoc(ref,{published:true,deleted:false,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+     if(action==="delete")await setDoc(ref,{published:false,deleted:true,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+     await loadScholarships();
+    }catch(e){console.error(e);msg.textContent="Could not save. Check Firestore Rules and connection.";btn.disabled=false;}
+   }));
+   body.appendChild(tr);
+  });
+  document.getElementById("totalCount").textContent=cards.length;
+  document.getElementById("publishedCount").textContent=published;
+  document.getElementById("hiddenCount").textContent=hidden;
+  msg.textContent=cards.length+" listings loaded.";
+ }catch(e){console.error(e);msg.textContent="Could not load listings. Check connection and Firestore Rules.";}
+}
+async function loadUsers(){
+ const msg=document.getElementById("userMsg"),body=document.getElementById("userRows");
+ try{
+  const snap=await getDocs(collection(db,"users"));
+  const users=snap.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.email||u.displayName);
+  body.innerHTML="";
+  users.sort((a,b)=>String(a.displayName||"").localeCompare(String(b.displayName||"")));
+  users.forEach(u=>{
+   const tr=document.createElement("tr");
+   let last="Not recorded";if(u.lastLoginAt?.toDate)last=u.lastLoginAt.toDate().toLocaleString();
+   tr.innerHTML='<td><strong>'+esc(u.displayName||"Name not set")+'</strong></td><td>'+esc(u.email||"Not available")+'</td><td><span class="sub">'+esc(u.id)+'</span></td><td>'+esc(last)+'</td>';
+   body.appendChild(tr);
+  });
+  document.getElementById("userCount").textContent=users.length;
+  msg.textContent=users.length?users.length+" profile(s) found.":"No tracked profiles yet. Users appear after their next login.";
+ }catch(e){console.error(e);msg.textContent="Could not load users. Check Firestore Rules.";}
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html?returnUrl=admin.html");return;}
+ try{
+  const adminSnap=await getDoc(doc(db,"admins",user.uid));
+  if(!(adminSnap.exists()&&adminSnap.data().role==="admin")){app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";return;}
+  document.body.style.visibility="visible";
+  await Promise.all([loadScholarships(),loadUsers()]);
+ }catch(e){console.error(e);app.style.display="none";denied.style.display="block";denied.querySelector("p").textContent="Admin permission could not be verified. Check Firestore Rules and try again.";document.body.style.visibility="visible";}
 });
-</script>
-</body>
-</html>
+</script></body></html>
