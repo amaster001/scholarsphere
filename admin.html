@@ -40,7 +40,7 @@
 <div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="userCount">—</div><div class="stat-note">Profiles recorded in Firestore</div></div>
 </section>
 <section class="panel"><div class="panelhead"><h2>Scholarship Management</h2><span class="tag">PUBLISH · UNPUBLISH · DELETE</span></div><p class="msg" id="scholarshipMsg">Loading scholarship listings…</p><div class="tablewrap"><table><thead><tr><th>Scholarship</th><th>Destination</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scholarshipRows"></tbody></table></div><div class="notice">Delete is a reversible soft-delete: it hides the listing from the public directory. Publish restores it. The original listing content remains in the website source until a future database migration.</div></section>
-<section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Registered</th><th>Last login</th><th>Details</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
+<section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><input id="userSearch" type="search" placeholder="Search by name, email or user ID" aria-label="Search users" style="width:100%;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;outline:none;margin:4px 0 10px"><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Registered</th><th>Last login</th><th>Details</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
 </main>
 <div id="userDetailModal" style="display:none;position:fixed;inset:0;background:#0b1734b8;z-index:30;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:18px;width:min(520px,100%);max-height:85vh;overflow:auto;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:var(--navy)">User details</h2><button class="action" id="closeUserDetails">Close</button></div><div id="userDetailContent" style="margin-top:16px;font-size:13px;line-height:1.8"></div></div></div>
 <section class="denied" id="denied"><h2>Admin access denied</h2><p>This account does not have the required ScholarSphere admin permission. You can return to the student dashboard.</p><a class="btn" href="dashboard.html">Back to dashboard</a></section>
@@ -97,24 +97,32 @@ async function loadScholarships(){
   msg.textContent=cards.length+" listings loaded.";
  }catch(e){console.error(e);msg.textContent="Could not load listings. Check connection and Firestore Rules.";}
 }
-async function loadUsers(){
+let allUsers=[];
+function renderUsers(){
  const msg=document.getElementById("userMsg"),body=document.getElementById("userRows");
+ const query=document.getElementById("userSearch").value.trim().toLowerCase();
+ const users=allUsers.filter(u=>[u.displayName,u.email,u.id].some(value=>String(value||"").toLowerCase().includes(query)));
+ body.innerHTML="";
+ users.forEach(u=>{
+  const tr=document.createElement("tr");
+  const dateText=value=>value?.toDate?value.toDate().toLocaleString():"Not recorded";
+  tr.innerHTML='<td><strong>'+esc(u.displayName||"Name not set")+'</strong></td><td>'+esc(u.email||"Not available")+'</td><td><span class="sub">'+esc(u.id)+'</span></td><td>'+esc(dateText(u.createdAt))+'</td><td>'+esc(dateText(u.lastLoginAt))+'</td><td><button class="action primary" type="button">View details</button></td>';
+  tr.querySelector("button").addEventListener("click",()=>showUserDetails(u));
+  body.appendChild(tr);
+ });
+ msg.textContent=query?(users.length?users.length+" matching profile(s).":"No users match your search."):allUsers.length?allUsers.length+" profile(s) found.":"No tracked profiles yet. Users appear after their next login.";
+}
+async function loadUsers(){
+ const msg=document.getElementById("userMsg");
  try{
   const snap=await getDocs(collection(db,"users"));
-  const users=snap.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.email||u.displayName);
-  body.innerHTML="";
-  users.sort((a,b)=>String(a.displayName||"").localeCompare(String(b.displayName||"")));
-  users.forEach(u=>{
-   const tr=document.createElement("tr");
-   const dateText=value=>value?.toDate?value.toDate().toLocaleString():"Not recorded";
-   tr.innerHTML='<td><strong>'+esc(u.displayName||"Name not set")+'</strong></td><td>'+esc(u.email||"Not available")+'</td><td><span class="sub">'+esc(u.id)+'</span></td><td>'+esc(dateText(u.createdAt))+'</td><td>'+esc(dateText(u.lastLoginAt))+'</td><td><button class="action primary" type="button">View details</button></td>';
-   tr.querySelector("button").addEventListener("click",()=>showUserDetails(u));
-   body.appendChild(tr);
-  });
-  document.getElementById("userCount").textContent=users.length;
-  msg.textContent=users.length?users.length+" profile(s) found.":"No tracked profiles yet. Users appear after their next login.";
+  allUsers=snap.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.email||u.displayName);
+  allUsers.sort((a,b)=>String(a.displayName||"").localeCompare(String(b.displayName||"")));
+  document.getElementById("userCount").textContent=allUsers.length;
+  renderUsers();
  }catch(e){console.error(e);msg.textContent="Could not load users. Check Firestore Rules.";}
 }
+document.getElementById("userSearch").addEventListener("input",renderUsers);
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html?returnUrl=admin.html");return;}
  try{
