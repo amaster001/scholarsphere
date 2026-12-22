@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forgot Password - ScholarSphere</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a1a4d;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px;box-sizing:border-box}
+.box{background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.box h1{color:#0a1a4d;margin:0;font-size:26px}
+.box p{color:#777;font-size:14px;margin:8px 0 20px}
+input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd;font-size:15px;box-sizing:border-box;margin-bottom:12px;outline:none}
+input:focus{border-color:#0a1a4d}
+.btn{width:100%;background:#ffc107;color:#000;border:none;padding:14px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.err{display:none;background:#ffe0e0;color:#c00;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;margin-bottom:12px}
+.ok{display:none;background:#d4edda;color:#155724;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;margin-bottom:12px}
+a{color:#0a1a4d;text-decoration:none;font-weight:bold}
+.small{font-size:14px;color:#777;margin-top:14px}
+:root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb}
+body{font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(circle at 15% 15%,#294a77 0,#172f54 34%,#0d1d37 75%);padding:22px}
+a,button,input{transition:all .18s ease}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:#e8d5a8;color:#102342}
+.box{max-width:430px;border:1px solid #ffffff50;border-radius:24px;padding:38px 32px;box-shadow:0 28px 80px #07132666;text-align:left}
+.box:before{content:'ScholarSphere';display:block;color:#17345c;font:800 17px Manrope,sans-serif;letter-spacing:-.5px;margin-bottom:27px}
+.box h1{font:800 29px Manrope,sans-serif;letter-spacing:-.8px}
+.box p{line-height:1.6}
+.box input{border:1px solid #dfe5ee;border-radius:11px;padding:15px;margin-bottom:14px;font:14px 'DM Sans',sans-serif}
+.box input:focus{border-color:#234b7d;box-shadow:0 0 0 3px #234b7d14}
+.btn{background:#e7bd69;color:#17263d;border-radius:11px;padding:15px;font:800 14px 'DM Sans',sans-serif}
+.btn:hover{background:#f0cb7f;transform:translateY(-1px)}
+.box a{color:#234b7d}
+.small{font-size:13px}
+@media(max-width:480px){body{padding:14px}.box{padding:30px 22px;border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Reset Password</h1>
+<p>Enter your account email and we’ll send you a password reset link.</p>
+<div class="err" id="err"></div>
+<div class="ok" id="ok"></div>
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<button class="btn" id="btn" onclick="resetPassword()">Send Reset Link →</button>
+<p class="small"><a href="login.html">← Back to Login</a></p>
+</div>
+<script type="module">
+import { auth } from "./firebase.js";
+import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+const errBox=document.getElementById("err");
+const okBox=document.getElementById("ok");
+function showErr(message){errBox.textContent=message;errBox.style.display="block";okBox.style.display="none";}
+function showOk(message){okBox.textContent=message;okBox.style.display="block";errBox.style.display="none";}
+window.resetPassword=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const btn=document.getElementById("btn");
+ if(!email || !email.includes("@") || !email.includes(".")){showErr("Please enter a valid email address.");return;}
+ btn.disabled=true;btn.textContent="Sending...";
+ try{
+  await sendPasswordResetEmail(auth,email);
+  showOk("If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.");
+  btn.textContent="Email Sent";
+ }catch(error){
+  btn.disabled=false;btn.textContent="Send Reset Link →";
+  if(error.code==="auth/invalid-email") showErr("Please check the email address and try again.");
+  else if(error.code==="auth/too-many-requests") showErr("Too many requests. Please wait a little and try again.");
+  else if(error.code==="auth/network-request-failed") showErr("Connection problem. Check your internet and try again.");
+  else showErr("Could not send the reset email. Please check the address and try again.");
+ }
+};
+</script>
+</body>
+</html>
