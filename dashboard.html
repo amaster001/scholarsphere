@@ -5,54 +5,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard - ScholarSphere</title>
 <style>
-body{visibility:hidden}
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f6ff;padding-bottom:90px}
-.top{background:#0a1a4d;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:21px}.logout{background:#ffc107;border:none;padding:10px 20px;border-radius:25px;font-weight:900;cursor:pointer}
-.wrap{padding:14px 16px;max-width:640px;margin:auto}
-.green{background:#1da851;color:#fff;border-radius:16px;padding:16px;font-weight:700}.green a{color:#fff}
-.welcome{background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:20px;padding:20px;margin-top:14px}
-.welcome small{color:#ffc107;font-weight:900}.welcome h1{font-size:28px;margin:6px 0}.welcome p{color:#dbe2ff;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}.stat{background:#fff;border-radius:14px;padding:16px 6px;text-align:center}.stat b{display:block;font-size:24px;color:#0a1a4d}.stat span{font-size:13px;color:#666}
-h2{color:#0a1a4d;font-size:19px;margin:22px 0 12px}
-.open-item{background:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;margin-bottom:10px}.days{color:#1da851;font-weight:900}
-.ai-box,.wa-box{background:#fff;border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ai-box p,.wa-box p{font-size:14px;color:#666;margin:6px 0 0}
-.chat-btn{background:#0a1a4d;color:#fff;border:none;padding:11px 18px;border-radius:25px;font-weight:900;cursor:pointer}.wa-btn{background:#25D366;color:#fff;padding:11px 18px;border-radius:25px;font-weight:900;text-decoration:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card2{background:#fff;border-radius:18px;padding:20px;text-align:center;cursor:pointer}.card2 div{font-size:34px}.card2 span{font-size:14px;color:#666}.card2 b{color:#0a1a4d}
-.story{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px}.story p{font-size:13px;color:#666}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;z-index:20}.bottom a{text-decoration:none;color:#777;text-align:center;font-size:12px}.bottom a.active{color:#0a1a4d;font-weight:bold}.bottom div{font-size:20px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;justify-content:flex-end;flex-direction:column}.modal-box{background:#fff;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column}.modal-head{background:#0a1a4d;color:#fff;padding:14px 16px;border-radius:20px 20px 0 0;display:flex;justify-content:space-between}.modal-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
-#chat{padding:14px;overflow-y:auto;flex:1;max-height:55vh}.msg{padding:11px 13px;border-radius:14px;margin-bottom:9px;font-size:14px;line-height:1.6;max-width:88%}.ai{background:#f0f2ff}.me{background:#0a1a4d;color:#fff;margin-left:auto}
-.typing{font-size:12px;color:#777;padding:0 14px 8px}.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.chat-input input{flex:1;padding:11px;border-radius:25px;border:1.5px solid #ddd;outline:none}.chat-input button{background:#ffc107;border:none;padding:11px 16px;border-radius:25px;font-weight:900;cursor:pointer}
-.profile-box{padding:18px}.profile-box input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}.profile-box button{width:100%;background:#0a1a4d;color:#fff;border:none;padding:13px;border-radius:25px;font-weight:900;cursor:pointer}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root{--navy:#101d3a;--gold:#f4bd4f;--ink:#172033;--muted:#69758a;--paper:#f5f7fb;--line:#e6eaf1}
+*{box-sizing:border-box}body{visibility:hidden;margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;padding:0 0 36px}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{height:72px;background:#fff;border-bottom:1px solid var(--line);padding:0 max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30}.logo{font:800 22px Manrope,sans-serif;letter-spacing:-.8px;color:var(--navy)}.logo span{color:#d99b25}.top-right{display:flex;align-items:center;gap:13px}.user-chip{display:flex;align-items:center;gap:9px;color:#48546a;font-size:13px;font-weight:700}.user-dot{width:34px;height:34px;border-radius:50%;background:#edf1f8;color:var(--navy);display:grid;place-items:center;font-weight:800}.logout{border:1px solid var(--line);background:#fff;color:#34415a;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px}
+.layout{width:min(1160px,calc(100% - 40px));margin:28px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:25px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;height:max-content;position:sticky;top:92px}.side-label{font-size:10px;letter-spacing:1.2px;color:#9aa3b2;font-weight:800;padding:8px 10px 11px}.side-link{display:flex;align-items:center;gap:11px;padding:12px 11px;margin:3px 0;border-radius:10px;color:#536078;font-size:13px;font-weight:700}.side-link:hover,.side-link.active{background:#eef2f9;color:var(--navy)}.side-icon{width:20px;text-align:center;font-size:16px}.side-note{margin-top:20px;padding:14px;background:#f7f8fb;border-radius:12px;color:#647087;font-size:12px;line-height:1.6}.side-note b{color:var(--navy);display:block;margin-bottom:4px}.content{min-width:0}
+.welcome{background:linear-gradient(115deg,#101d3a,#243e70);color:#fff;border-radius:20px;padding:28px 30px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px}.welcome:after{content:'';position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-125px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.welcome small{color:#f6ca70;font-size:11px;font-weight:800;letter-spacing:1.3px}.welcome h1{font:800 clamp(25px,3vw,34px) Manrope,sans-serif;letter-spacing:-1px;margin:9px 0 7px}.welcome p{margin:0;color:#dce5f5;font-size:14px;line-height:1.65;max-width:540px}.welcome-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}.primary-btn,.light-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:800;white-space:nowrap}.primary-btn{background:var(--gold);color:#17233e}.light-btn{border:1px solid #ffffff55;color:#fff;background:#ffffff10}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h2{font:800 18px Manrope,sans-serif;color:var(--navy);margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.text-link{font-size:12px;color:#8b641c;font-weight:800}.action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.action-card{display:block;background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;min-height:150px;transition:transform .18s,border-color .18s,box-shadow .18s}.action-card:hover{transform:translateY(-2px);border-color:#d4dbea;box-shadow:0 10px 25px #172b500b}.action-icon{width:39px;height:39px;border-radius:12px;background:#eef2f9;display:grid;place-items:center;font-size:19px;margin-bottom:14px}.action-card h3{font-size:14px;color:var(--navy);margin:0 0 6px}.action-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.action-arrow{font-size:12px;color:#a16f15;font-weight:800;display:block;margin-top:13px}
+.lower-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}.panel h2{font:800 16px Manrope,sans-serif;color:var(--navy);margin:0 0 7px}.panel-sub{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 15px}.steps{display:grid;gap:12px}.step{display:flex;gap:11px;align-items:flex-start}.step-num{flex:0 0 27px;height:27px;border-radius:9px;background:#f2f4f8;color:#34496f;display:grid;place-items:center;font-size:11px;font-weight:800}.step b{font-size:12px;color:#29364f;display:block;margin:1px 0 3px}.step span{font-size:11px;color:var(--muted);line-height:1.5;display:block}.community{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}.community b{font-size:13px;color:var(--navy)}.community p{font-size:11px;line-height:1.55;color:var(--muted);margin:6px 0 12px}.wa-btn{display:inline-flex;background:#e8f5ee;color:#1e714a;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800}.footer-note{font-size:11px;color:#8993a4;text-align:center;margin:24px 0 5px;line-height:1.6}.bottom{display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,20,42,.55);z-index:50;justify-content:flex-end;flex-direction:column}.modal-box{background:#fff;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column}.modal-head{background:var(--navy);color:#fff;padding:14px 16px;border-radius:20px 20px 0 0;display:flex;justify-content:space-between}.modal-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}#chat{padding:14px;overflow-y:auto;flex:1;max-height:55vh}.msg{padding:11px 13px;border-radius:14px;margin-bottom:9px;font-size:14px;line-height:1.6;max-width:88%}.ai{background:#f0f2ff}.me{background:var(--navy);color:#fff;margin-left:auto}.typing{font-size:12px;color:#777;padding:0 14px 8px}.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.chat-input input{flex:1;padding:11px;border-radius:25px;border:1.5px solid #ddd;outline:none}.chat-input button{background:var(--gold);border:none;padding:11px 16px;border-radius:25px;font-weight:900;cursor:pointer}.profile-box{padding:18px}.profile-box input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}.profile-box button{width:100%;background:var(--navy);color:#fff;border:none;padding:13px;border-radius:25px;font-weight:900;cursor:pointer}
+@media(max-width:760px){body{padding-bottom:78px}.top{height:62px;padding:0 16px}.logo{font-size:19px}.user-chip{font-size:0}.user-dot{font-size:13px}.layout{display:block;width:calc(100% - 28px);margin:16px auto}.sidebar{display:none}.welcome{padding:22px 19px;display:block}.welcome h1{font-size:27px}.welcome-actions{margin-top:17px}.primary-btn,.light-btn{padding:11px 13px}.action-grid{grid-template-columns:1fr 1fr;gap:10px}.action-card{padding:14px;min-height:142px}.lower-grid{grid-template-columns:1fr}.section-head{margin-top:22px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 2px max(8px,env(safe-area-inset-bottom));z-index:25}.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#778196;font-size:10px;font-weight:700;min-width:55px}.bottom a.active{color:var(--navy)}.bottom div{font-size:18px}.footer-note{margin-bottom:10px}}
+@media(max-width:380px){.action-grid{grid-template-columns:1fr}.welcome-actions{display:grid;grid-template-columns:1fr 1fr}.primary-btn,.light-btn{font-size:11px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">🎓 ScholarSphere</div><button class="logout" onclick="doLogout()">Logout</button></div>
-<div class="wrap">
-<div id="google_translate_element" style="margin-bottom:12px;background:#fff;padding:8px;border-radius:25px"></div>
-
-<div class="welcome"><small>YOUR PERSONAL SPACE</small><h1>Welcome, <span id="userName">Student</span> 👋</h1><p>Discover opportunities, keep track of scholarships you save and manage your profile.</p></div>
-<h2>🌍 Explore opportunities</h2><div class="open-item"><b>Browse all scholarship listings</b><a href="scholarships.html" style="color:#0a1a4d;font-weight:800">Explore →</a></div>
-<h2>🤖 AI Help Center</h2>
-<div class="ai-box"><div><h3>🤖 AI Help Center - Super Smart</h3><p>Talk to me directly - in any language - like Meta AI</p></div><button class="chat-btn" onclick="openAI()">Chat →</button></div>
-<div class="wa-box"><div><h3>📣 WhatsApp Channel</h3><p>New scholarships every day</p></div><a class="wa-btn" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank">Follow →</a></div>
-<h2>📚 My Space</h2>
-<div class="grid2">
-<div class="card2" onclick="location.href='scholarships.html?type=partial'"><div>💰</div><span>Partial Scholarships</span><b>15 Available</b></div>
-<div class="card2" onclick="openProfile()"><div>👤</div><span>My Profile</span><b>View Details</b></div>
-<div class="card2" onclick="location.href='scholarships.html'"><div>❤️</div><span>Saved</span><b>2 Saved</b></div>
-<div class="card2" onclick="openAI()"><div>🤖</div><span>AI Assistant</span><b>Ask Anything</b></div>
-</div>
-
-</div>
-<div class="bottom">
-<a href="dashboard.html" class="active"><div>🏠</div>Home</a>
-<a href="scholarships.html?type=full"><div>🌍</div>Fully Funded</a>
-<a href="scholarships.html?type=partial"><div>💰</div>Partial</a>
-<a href="javascript:void(0)" onclick="openAI()"><div>🤖</div>AI Help</a>
-<a href="javascript:void(0)" onclick="openProfile()"><div>👤</div>Profile</a>
-</div>
+<header class="top"><a class="logo" href="dashboard.html">Scholar<span>Sphere</span></a><div class="top-right"><div class="user-chip"><span class="user-dot" id="topAvatar">S</span><span id="topName">Student account</span></div><button class="logout" onclick="doLogout()">Log out</button></div></header>
+<div class="layout">
+<aside class="sidebar"><div class="side-label">WORKSPACE</div>
+<a class="side-link active" href="dashboard.html"><span class="side-icon">⌂</span>Overview</a>
+<a class="side-link" href="scholarships.html"><span class="side-icon">⌕</span>Explore scholarships</a>
+<a class="side-link" href="scholarships.html?type=full"><span class="side-icon">✦</span>Fully funded</a>
+<a class="side-link" href="scholarships.html?type=partial"><span class="side-icon">◈</span>Partial funding</a>
+<a class="side-link" href="scholarships.html?filter=saved"><span class="side-icon">♡</span>Saved opportunities</a>
+<div class="side-label" style="margin-top:14px">YOUR ACCOUNT</div>
+<a class="side-link" href="javascript:void(0)" onclick="openProfile()"><span class="side-icon">◉</span>My profile</a>
+<a class="side-link" href="javascript:void(0)" onclick="openAI()"><span class="side-icon">✧</span>AI help centre</a>
+<div class="side-note"><b>About ScholarSphere</b>Discover opportunities from scholarship providers. Applications are completed on each provider's official website.</div></aside>
+<main class="content">
+<section class="welcome"><div><small>YOUR SCHOLARSHIP WORKSPACE</small><h1>Welcome back, <span id="userName">Student</span>.</h1><p>Find opportunities that match your goals, review the details and continue to the official provider when you're ready.</p></div><div class="welcome-actions"><a class="primary-btn" href="scholarships.html">Explore scholarships →</a><a class="light-btn" href="javascript:void(0)" onclick="openProfile()">My profile</a></div></section>
+<div class="section-head"><div><h2>Explore opportunities</h2><p>Choose a category to start discovering scholarships.</p></div><a class="text-link" href="scholarships.html">View all →</a></div>
+<section class="action-grid">
+<a class="action-card" href="scholarships.html"><div class="action-icon">🌍</div><h3>All scholarships</h3><p>Browse opportunities across countries and study levels.</p><span class="action-arrow">Explore listings →</span></a>
+<a class="action-card" href="scholarships.html?type=full"><div class="action-icon">✦</div><h3>Fully funded</h3><p>Find opportunities that advertise full funding.</p><span class="action-arrow">View opportunities →</span></a>
+<a class="action-card" href="scholarships.html?type=partial"><div class="action-icon">◈</div><h3>Partial funding</h3><p>Explore scholarships with partial financial support.</p><span class="action-arrow">View opportunities →</span></a>
+<a class="action-card" href="scholarships.html?filter=saved"><div class="action-icon">♡</div><h3>Saved opportunities</h3><p>Return to scholarship listings you have saved.</p><span class="action-arrow">View saved →</span></a>
+<a class="action-card" href="javascript:void(0)" onclick="openProfile()"><div class="action-icon">◉</div><h3>My profile</h3><p>Review your account details and update your preferences.</p><span class="action-arrow">Manage profile →</span></a>
+<a class="action-card" href="javascript:void(0)" onclick="openAI()"><div class="action-icon">✧</div><h3>AI help centre</h3><p>Get help understanding scholarship information and next steps.</p><span class="action-arrow">Ask a question →</span></a>
+</section>
+<section class="lower-grid"><div class="panel"><h2>How ScholarSphere works</h2><p class="panel-sub">A simple way to discover opportunities and reach the right application source.</p><div class="steps">
+<div class="step"><div class="step-num">01</div><div><b>Discover</b><span>Search listings by country, study level, funding type or keyword.</span></div></div>
+<div class="step"><div class="step-num">02</div><div><b>Review</b><span>Read the scholarship details and confirm requirements and dates with the provider.</span></div></div>
+<div class="step"><div class="step-num">03</div><div><b>Apply officially</b><span>Continue to the provider's official website to complete the application.</span></div></div>
+</div></div><div class="panel"><h2>Stay informed</h2><p class="panel-sub">Follow the ScholarSphere community for updates and discovery tips.</p><div class="community"><b>ScholarSphere updates</b><p>Get announcements and scholarship discovery updates through our WhatsApp channel.</p><a class="wa-btn" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank" rel="noopener">Visit WhatsApp channel ↗</a></div></div></section>
+<p class="footer-note">ScholarSphere is an independent scholarship discovery directory. It does not award scholarships or submit applications on behalf of providers. Always verify current details on the official source.</p>
+</main></div>
+<nav class="bottom"><a href="dashboard.html" class="active"><div>⌂</div>Home</a><a href="scholarships.html"><div>⌕</div>Explore</a><a href="scholarships.html?filter=saved"><div>♡</div>Saved</a><a href="javascript:void(0)" onclick="openAI()"><div>✧</div>AI Help</a><a href="javascript:void(0)" onclick="openProfile()"><div>◉</div>Profile</a></nav>
 <div class="modal" id="aiModal"><div class="modal-box"><div class="modal-head"><b>🤖 AI Help Center - I know everything 🌍</b><button onclick="closeAI()">✕</button></div><div id="chat"></div><div class="typing" id="typing" style="display:none">AI is typing...</div><div class="chat-input"><input id="inp" placeholder="Tambayi komai... Ask anything like Meta AI..." onkeydown="if(event.key==='Enter')sendAI()"><button onclick="sendAI()">Send →</button></div></div></div><div class="modal" id="profileModal"><div class="modal-box"><div class="modal-head"><b>👤 My Profile</b><button onclick="closeProfile()">✕</button></div><div class="profile-box" style="text-align:center">
 <div style="width:90px;height:90px;background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:5px auto 10px" id="profileAvatar">A</div>
 <h3 style="margin:0;font-size:20px;color:#0a1a4d" id="profileName">Abdulmajid yau muazu</h3>
@@ -80,7 +77,7 @@ onAuthStateChanged(auth, (user) => {
  const name = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
  const niceName = name.replace(/[._-]/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
  const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
- put("userName", niceName); put("profileName", niceName);
+ put("userName", niceName); put("topName", niceName); put("topAvatar", niceName.charAt(0).toUpperCase()); put("profileName", niceName);
  put("profileAvatar", niceName.charAt(0).toUpperCase());
  put("profileEmail", user.email || "Not available");
  document.body.style.visibility = "visible";
