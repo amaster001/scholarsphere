@@ -65,6 +65,8 @@ footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justif
 .path{padding:18px}
 @media(max-width:700px){.ss-visual{height:120px}.jobphoto,.card-photo{height:128px!important;min-height:128px!important}}
 .jobcategory{padding:0 0 16px!important}.category-photo{height:116px;background-size:cover;background-position:center}.jobcategory .emoji{margin-top:13px!important}@media(max-width:700px){.category-photo{height:100px}}
+/* Keep filtered cards hidden even when card CSS defines display:flex/grid. */
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -196,7 +198,7 @@ const keyword=document.getElementById('keyword'),country=document.getElementById
 function toggleDetails(button){const panel=button.nextElementSibling;const opening=panel.hidden;panel.hidden=!opening;button.textContent=opening?'Hide Full Details −':'View Full Details +'}
 function searchJobs(){const q=keyword.value.trim().toLowerCase(),c=country.value.toLowerCase(),e=education.value,w=worktype.value.toLowerCase(),sp=support.value;let n=0;document.querySelectorAll('.jobcard,.employer').forEach(card=>{const text=(card.dataset.name+' '+card.innerText).toLowerCase(),countries=(card.dataset.country||'').toLowerCase(),edu=(card.dataset.education||''),work=(card.dataset.worktype||'').toLowerCase(),supportData=(card.dataset.support||'unconfirmed');const supportOk=!sp||(sp==='supportAny'?supportData!=='unconfirmed':supportData.split(' ').includes(sp));const ok=(!q||text.includes(q))&&(!c||countries.includes(c)||countries==='global')&&(!e||edu.includes(e))&&(!w||work.includes(w))&&supportOk;card.hidden=!ok;if(ok)n++});document.getElementById('no-results').hidden=n>0;document.getElementById('result-count').textContent=n+' matching listings';document.querySelectorAll('.countrychip').forEach(b=>b.classList.toggle('active',b.dataset.country.toLowerCase()===c))}
 document.querySelectorAll('.countrychip').forEach(b=>b.addEventListener('click',()=>{country.value=country.value===b.dataset.country?'':b.dataset.country;searchJobs();document.getElementById('vacancy-results').scrollIntoView({behavior:'smooth'})}));
-keyword.addEventListener('keydown',e=>{if(e.key==='Enter')searchJobs()});[country,education,worktype,support].forEach(el=>el.addEventListener('change',searchJobs));
+keyword.addEventListener('input',searchJobs);keyword.addEventListener('search',searchJobs);keyword.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchJobs()}});[country,education,worktype,support].forEach(el=>el.addEventListener('change',searchJobs));
 const params=new URLSearchParams(location.search);education.value='nondegree';if(params.has('support'))support.value=params.get('support');searchJobs();
 </script>
 
