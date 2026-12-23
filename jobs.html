@@ -27,6 +27,23 @@ footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justif
 
 /* Jobs hero photography */
 .hero{background-image:linear-gradient(110deg,#0b1c38ed,#1d416fd6),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover}
+
+/* ScholarSphere unified opportunity-card system */
+.card,.jobcard,.jobcategory,.path{border:1px solid #e5eaf2;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 24px #1023420a;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.jobcard:hover,.jobcategory:hover,.path:hover{transform:translateY(-3px);box-shadow:0 15px 32px #10234212}
+.ss-visual{height:148px;overflow:hidden;background:#e9eef5;margin:0 0 17px;border-radius:12px;position:relative}
+.ss-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.card{padding:18px}
+.card .ss-visual{margin:-1px -1px 17px;border-radius:13px}
+.jobphoto,.card-photo{height:156px!important;min-height:156px!important;background-size:cover!important;background-position:center!important;border-radius:13px 13px 0 0!important;display:block!important}
+.jobcard{padding:15px!important}
+.jobcard .jobphoto{margin:-15px -15px 16px!important;width:calc(100% + 30px)!important}
+.jobcategory{padding:0 0 17px!important}
+.jobcategory .emoji{margin:14px 16px 7px!important}
+.jobcategory h3,.jobcategory p,.jobcategory small{margin-left:16px!important;margin-right:16px!important}
+.path{padding:18px}
+@media(max-width:700px){.ss-visual{height:120px}.jobphoto,.card-photo{height:128px!important;min-height:128px!important}}
+.jobcategory{padding:0 0 16px!important}.category-photo{height:116px;background-size:cover;background-position:center}.jobcategory .emoji{margin-top:13px!important}@media(max-width:700px){.category-photo{height:100px}}
 </style>
 </head>
 <body>
@@ -205,5 +222,26 @@ function searchJobs(){const q=keyword.value.trim().toLowerCase(),c=country.value
 document.querySelectorAll('.countrychip').forEach(b=>b.addEventListener('click',()=>{country.value=country.value===b.dataset.country?'':b.dataset.country;searchJobs();document.getElementById('vacancy-results').scrollIntoView({behavior:'smooth'})}));
 keyword.addEventListener('keydown',e=>{if(e.key==='Enter')searchJobs()});[country,education,worktype,support].forEach(el=>el.addEventListener('change',searchJobs));
 const params=new URLSearchParams(location.search);if(params.has('education'))education.value=params.get('education');if(params.has('support'))support.value=params.get('support');searchJobs();
+</script>
+
+<script>
+(function(){
+ const pics={
+ "Driver":"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+ "Cleaner":"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+ "Warehouse & Packing":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
+ "Factory Worker":"https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=80",
+ "Kitchen Assistant":"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80",
+ "Hotel Housekeeping":"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+ "Farm & Harvest":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+ "Retail Assistant":"https://images.unsplash.com/photo- retail"
+ };
+ document.querySelectorAll(".jobcategory").forEach(function(card){
+  if(card.querySelector(".category-photo"))return;
+  const name=card.querySelector("h3")?.textContent.trim();const src=pics[name];if(!src||src.endsWith("photo- retail"))return;
+  const box=document.createElement("div");box.className="category-photo";box.style.backgroundImage="url('"+src+"')";
+  card.insertBefore(box,card.firstChild);
+ });
+})();
 </script>
 </body></html>
