@@ -363,6 +363,21 @@ onAuthStateChanged(auth,async user=>{
   const controlsSnapshot=await getDocs(collection(db,'scholarshipControls'));
   scholarshipControls=new Map(controlsSnapshot.docs.map(item=>[item.id,item.data()]));
   const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const countryFlag=name=>({
+   'Hungary':'🇭🇺','Brunei':'🇧🇳','Türkiye':'🇹🇷','Turkey':'🇹🇷','Brazil':'🇧🇷',
+   'South Korea':'🇰🇷','Korea':'🇰🇷','Japan':'🇯🇵','China':'🇨🇳','Qatar':'🇶🇦',
+   'Saudi Arabia':'🇸🇦','Russia':'🇷🇺','United Kingdom':'🇬🇧','UK':'🇬🇧',
+   'United States':'🇺🇸','USA':'🇺🇸','Canada':'🇨🇦','Australia':'🇦🇺',
+   'Germany':'🇩🇪','France':'🇫🇷','Italy':'🇮🇹','Spain':'🇪🇸','Netherlands':'🇳🇱',
+   'Sweden':'🇸🇪','Norway':'🇳🇴','Finland':'🇫🇮','Denmark':'🇩🇰','Switzerland':'🇨🇭',
+   'Poland':'🇵🇱','Romania':'🇷🇴','Czech Republic':'🇨🇿','Austria':'🇦🇹',
+   'Ireland':'🇮🇪','Belgium':'🇧🇪','Portugal':'🇵🇹','Greece':'🇬🇷',
+   'Türkiye':'🇹🇷','Turkey':'🇹🇷','United Arab Emirates':'🇦🇪','UAE':'🇦🇪',
+   'Malaysia':'🇲🇾','Singapore':'🇸🇬','India':'🇮🇳','Pakistan':'🇵🇰',
+   'Bangladesh':'🇧🇩','Indonesia':'🇮🇩','Thailand':'🇹🇭','Vietnam':'🇻🇳',
+   'Egypt':'🇪🇬','South Africa':'🇿🇦','Nigeria':'🇳🇬','Ghana':'🇬🇭',
+   'Kenya':'🇰🇪','Morocco':'🇲🇦','Ethiopia':'🇪🇹','Rwanda':'🇷🇼'
+  })[String(name||'').trim()]||'🌍';
   controlsSnapshot.docs.forEach(item=>{
    const data=item.data();if(data.custom!==true)return;
    const card=document.createElement('article');card.className='card';
@@ -370,7 +385,7 @@ onAuthStateChanged(auth,async user=>{
    card.dataset.level=data.level||"Bachelor's";card.dataset.funding=data.funding==='partial'?'partial':'support';
    const levels=String(data.level||"Bachelor's").split(' ');
    if(data.country&&!Array.from(country.options).some(option=>option.value===data.country)){const option=document.createElement('option');option.value=data.country;option.textContent=data.country;country.appendChild(option);}
-   card.innerHTML='<div class="card-head"><span class="country">'+escapeHTML(data.country||'International')+'</span><span class="funding">'+escapeHTML(data.fundingText||'Funding details on official page')+'</span></div>'+
+   card.innerHTML='<div class="card-head"><span class="country">'+countryFlag(data.country)+' '+escapeHTML(data.country||'International')+'</span><span class="funding">'+escapeHTML(data.fundingText||'Funding details on official page')+'</span></div>'+
     '<h2>'+escapeHTML(data.title||'Scholarship')+'</h2><p class="provider">'+escapeHTML(data.provider||'Official provider')+'</p>'+
     '<div class="levels">'+levels.map(level=>'<span>'+escapeHTML(level)+'</span>').join('')+'</div>'+
     '<div class="quick"><div><b>Deadline</b><span>'+escapeHTML(data.deadline||'Check official page')+'</span></div><div><b>Study level</b><span>'+escapeHTML(data.level||'Check official page')+'</span></div></div>'+
