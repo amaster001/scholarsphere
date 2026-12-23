@@ -41,6 +41,8 @@ footer{background:#0b1530;color:#c2cce0;padding:25px 0}.foot{display:flex;justif
 .path{padding:18px}
 @media(max-width:700px){.ss-visual{height:120px}.jobphoto,.card-photo{height:128px!important;min-height:128px!important}}
 .card-photo{margin:-1px -1px 16px!important;width:calc(100% + 2px)!important;border-radius:13px!important}
+/* Keep filtered cards hidden even when card CSS defines display:flex/grid. */
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
