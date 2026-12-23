@@ -17,24 +17,17 @@
 @media(max-width:800px){body{padding-bottom:78px}.top{height:65px;padding:0 17px}.logo{font-size:20px}.user-chip{font-size:0}.user-dot{font-size:13px}.layout{display:block;width:calc(100% - 28px);margin:17px auto}.sidebar{display:none}.welcome{display:block;padding:25px 21px;min-height:0}.welcome h1{font-size:28px;line-height:1.2}.welcome-actions{margin-top:19px}.action-grid{grid-template-columns:1fr 1fr;gap:11px}.action-card{padding:15px;min-height:160px}.lower-grid{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px max(9px,env(safe-area-inset-bottom));z-index:25}.bottom a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7b879b;font-size:10px;font-weight:700;min-width:54px}.bottom a.active{color:var(--navy)}.bottom div{font-size:18px}}
 @media(max-width:390px){.action-grid{grid-template-columns:1fr}.action-card{min-height:145px}.welcome-actions{display:flex}.primary-btn,.light-btn{padding:11px 12px;font-size:11px}}
 
-/* ScholarSphere dashboard category photos */
-.action-card{position:relative;overflow:hidden;padding-top:116px}
-.action-card:before{content:"";position:absolute;top:0;left:0;right:0;height:100px;background-size:cover;background-position:center; background-repeat:no-repeat}
-.action-card:after{content:"";position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(180deg,#10234212,#10234255);pointer-events:none}
-.action-card .action-icon{position:absolute;top:76px;left:18px;z-index:2;width:34px;height:34px;margin:0;border:2px solid #fff;box-shadow:0 3px 12px #10234222}
-.action-card h3,.action-card p,.action-card .action-arrow{position:relative;z-index:1}
-.action-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(7):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(8):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(9):before{background-image:url("https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80")}
-.action-card:nth-child(10):before{background-image:url("https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80")}
-@media(max-width:800px){.action-card{padding-top:112px}.action-card .action-icon{left:14px}}
-
+/* Structured dashboard opportunity cards */
+.card-visual{height:132px;margin:-1px -1px 17px;position:relative;overflow:hidden;border-radius:13px;background:#e8edf5}
+.card-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.action-card:hover .card-visual img{transform:scale(1.045)}
+.visual-tag{position:absolute;left:11px;bottom:10px;padding:6px 9px;border-radius:6px;background:#102342d9;color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px}
+.action-card{padding:17px!important;min-height:0!important;display:flex;flex-direction:column;gap:0}
+.action-card .action-icon{position:static!important;width:37px;height:37px;margin:0 0 12px!important;border:0!important;box-shadow:none!important;flex:0 0 37px}
+.action-card h3{font-size:15px;line-height:1.35;margin:0 0 7px}
+.action-card p{font-size:12px;line-height:1.65;margin:0;color:var(--muted)}
+.action-card .action-arrow{display:block;margin-top:auto;padding-top:15px;font-size:11px}
+@media(max-width:800px){.card-visual{height:112px;margin-bottom:14px}.action-card{padding:13px!important}.action-card h3{font-size:13px}.action-card p{font-size:11px}}
 /* ScholarSphere premium global polish */
 :root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb}
 body{font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -46,13 +39,9 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 @media(max-width:800px){.top{height:68px;padding:0 16px}.layout{width:calc(100% - 28px);margin:18px auto}.welcome{border-radius:20px;padding:26px 22px}.action-card{border-radius:16px;padding:16px;min-height:168px}.panel{padding:19px}.bottom{box-shadow:0 -6px 20px #152c4b0a}.bottom a{padding:3px}}
 
 
-/* Dashboard image layout fix */
-.action-card{position:relative!important;overflow:hidden!important;padding:116px 22px 22px!important;min-height:185px!important}
-.action-card:before{height:100px!important;top:0!important;left:0!important;right:0!important;display:block!important}
-.action-card:after{height:100px!important;top:0!important;left:0!important;right:0!important}
-.action-card .action-icon{top:76px!important;left:18px!important;z-index:3!important}
-.action-card h3,.action-card p,.action-card .action-arrow{position:relative!important;z-index:2!important}
-@media(max-width:800px){.action-card{padding:112px 16px 16px!important;min-height:168px!important}.action-card .action-icon{left:14px!important}}
+/* Clean card layout: image, icon, title, description and action each have their own space. */
+.action-card{overflow:hidden;border-radius:18px}
+.card-visual{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -77,16 +66,16 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <section class="welcome"><div><small>YOUR SCHOLARSHIP WORKSPACE</small><h1>Welcome back, <span id="userName">Student</span>.</h1><p>Find opportunities that match your goals, review the details and continue to the official provider when you're ready.</p></div><div class="welcome-actions"><a class="primary-btn" href="scholarships.html">Explore scholarships →</a><a class="light-btn" href="javascript:void(0)" onclick="openProfile()">My profile</a></div></section>
 <div class="section-head"><div><h2>Explore opportunities</h2><p>Choose a category to start discovering scholarships.</p></div><a class="text-link" href="scholarships.html">View all →</a></div>
 <section class="action-grid">
-<a class="action-card" href="match.html"><div class="action-icon">🎯</div><h3>Scholarship Match</h3><p>Find opportunities that may fit your country, study level and academic interests.</p><span class="action-arrow">Find my matches →</span></a>
-<a class="action-card" href="scholarships.html"><div class="action-icon">🌍</div><h3>All scholarships</h3><p>Browse opportunities across countries and study levels.</p><span class="action-arrow">Explore listings →</span></a>
-<a class="action-card" href="jobs.html"><div class="action-icon">💼</div><h3>Global jobs</h3><p>Explore job opportunities for degree holders and non-degree holders by country, company and work type.</p><span class="action-arrow">Find jobs →</span></a>
-<a class="action-card" href="internships.html"><div class="action-icon">🌐</div><h3>Global internships</h3><p>Explore internship programmes and official opportunities from organisations around the world.</p><span class="action-arrow">Explore internships →</span></a>
-<a class="action-card" href="courses.html"><div class="action-icon">📚</div><h3>Courses &amp; Training</h3><p>Discover online courses and skills training from established learning providers.</p><span class="action-arrow">Explore courses →</span></a>
-<a class="action-card" href="scholarships.html?type=full"><div class="action-icon">✦</div><h3>Fully funded</h3><p>Find opportunities that advertise full funding.</p><span class="action-arrow">View opportunities →</span></a>
-<a class="action-card" href="scholarships.html?type=partial"><div class="action-icon">◈</div><h3>Partial funding</h3><p>Explore scholarships with partial financial support.</p><span class="action-arrow">View opportunities →</span></a>
-<a class="action-card" href="scholarships.html?filter=saved"><div class="action-icon">♡</div><h3>Saved opportunities</h3><p>Return to scholarship listings you have saved.</p><span class="action-arrow">View saved →</span></a>
-<a class="action-card" href="javascript:void(0)" onclick="openProfile()"><div class="action-icon">◉</div><h3>My profile</h3><p>Review your account details and update your preferences.</p><span class="action-arrow">Manage profile →</span></a>
-<a class="action-card" id="adminActionCard" href="admin.html" style="display:none"><div class="action-icon">⚙</div><h3>Admin Dashboard</h3><p>Manage and review ScholarSphere platform operations.</p><span class="action-arrow">Open admin workspace →</span></a>
+<a class="action-card" href="match.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">PERSONALISED</span></div><div class="action-icon">🎯</div><h3>Scholarship Match</h3><p>Find opportunities that may fit your country, study level and academic interests.</p><span class="action-arrow">Find my matches →</span></a>
+<a class="action-card" href="scholarships.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">GLOBAL DIRECTORY</span></div><div class="action-icon">🌍</div><h3>All scholarships</h3><p>Browse opportunities across countries and study levels.</p><span class="action-arrow">Explore listings →</span></a>
+<a class="action-card" href="jobs.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">CAREER</span></div><div class="action-icon">💼</div><h3>Global jobs</h3><p>Explore job opportunities for degree holders and non-degree holders by country, company and work type.</p><span class="action-arrow">Find jobs →</span></a>
+<a class="action-card" href="internships.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">EARLY CAREER</span></div><div class="action-icon">🌐</div><h3>Global internships</h3><p>Explore internship programmes and official opportunities from organisations around the world.</p><span class="action-arrow">Explore internships →</span></a>
+<a class="action-card" href="courses.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">LEARNING</span></div><div class="action-icon">📚</div><h3>Courses &amp; Training</h3><p>Discover online courses and skills training from established learning providers.</p><span class="action-arrow">Explore courses →</span></a>
+<a class="action-card" href="scholarships.html?type=full"><div class="card-visual"><img src="https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">FUNDING</span></div><div class="action-icon">✦</div><h3>Fully funded</h3><p>Find opportunities that advertise full funding.</p><span class="action-arrow">View opportunities →</span></a>
+<a class="action-card" href="scholarships.html?type=partial"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">FUNDING</span></div><div class="action-icon">◈</div><h3>Partial funding</h3><p>Explore scholarships with partial financial support.</p><span class="action-arrow">View opportunities →</span></a>
+<a class="action-card" href="scholarships.html?filter=saved"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">BOOKMARKS</span></div><div class="action-icon">♡</div><h3>Saved opportunities</h3><p>Return to scholarship listings you have saved.</p><span class="action-arrow">View saved →</span></a>
+<a class="action-card" href="javascript:void(0)" onclick="openProfile()"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">ACCOUNT</span></div><div class="action-icon">◉</div><h3>My profile</h3><p>Review your account details and update your preferences.</p><span class="action-arrow">Manage profile →</span></a>
+<a class="action-card" id="adminActionCard" href="admin.html" style="display:none"><div class="card-visual"><img src="https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">ADMIN</span></div><div class="action-icon">⚙</div><h3>Admin Dashboard</h3><p>Manage and review ScholarSphere platform operations.</p><span class="action-arrow">Open admin workspace →</span></a>
 
 </section>
 <section class="lower-grid"><div class="panel"><h2>How ScholarSphere works</h2><p class="panel-sub">A simple way to discover opportunities and reach the right application source.</p><div class="steps">
