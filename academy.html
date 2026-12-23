@@ -19,6 +19,7 @@ main{width:min(1120px,calc(100% - 30px));margin:24px auto 60px}.hero{background:
 <main>
 <section id="catalog">
  <div class="hero"><span class="eyebrow">LEARN • PRACTISE • GROW</span><h1>ScholarSphere Academy</h1><p>Learn directly here, one lesson at a time. Read the lessons, practise what you learn, answer short quizzes and track your progress on this device.</p><div class="stats"><span class="stat">📘 3 starter courses</span><span class="stat">🧩 9 short lessons</span><span class="stat">✅ Practice quizzes</span></div></div>
+ <div id="academyCloudStatus" role="status" aria-live="polite" style="margin-top:12px;font-size:11px;font-weight:700;color:#ffe0ad">Checking cloud sync…</div>
  <div style="display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px"><a href="learning-dashboard.html" style="display:inline-block;background:#102342;color:#fff;padding:11px 14px;border-radius:9px;font-size:12px;font-weight:800">📊 My Learning Dashboard →</a><a href="certificates.html" style="display:inline-block;background:#fff;border:1px solid #e5eaf1;color:#102342;padding:11px 14px;border-radius:9px;font-size:12px;font-weight:800">🏅 My Certificates</a></div>
  <div class="section-head"><h2>Start learning</h2><p>Choose a course, learn in short steps and continue where you left off.</p></div>
  <label for="courseSearch" class="sr-only">Search Academy courses</label><input id="courseSearch" type="search" placeholder="Search courses..." oninput="renderCatalog(this.value)" aria-label="Search Academy courses" style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:11px;margin:0 0 14px;font:inherit;font-size:14px">
@@ -53,7 +54,7 @@ const courses=[
 let activeCourse=null,activeLesson=0;
 const KEY="ssAcademyProgress_v1",RESUME_KEY="ssAcademyResume_v1";
 function readProgress(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
-function saveProgress(p){localStorage.setItem(KEY,JSON.stringify(p))}
+function saveProgress(p){localStorage.setItem(KEY,JSON.stringify(p));if(window.academyCloudSave)window.academyCloudSave()}
 function completed(id){return readProgress()[id]||[]}
 function renderCatalog(query=""){
  const grid=document.getElementById("courseGrid"),term=query.trim().toLowerCase();
@@ -85,12 +86,56 @@ const capstones={
  career:{title:"Career Starter Pack",goal:"Prepare a truthful starter profile and a checklist for evaluating one real opportunity.",tasks:["Write a short two-sentence professional profile.","List three skills and a genuine example for each.","Create a checklist to verify an employer, requirements, deadline and official application link."],placeholder:"My professional profile, skills with examples and opportunity-checklist..."}
 };
 function renderProject(){const p=capstones[activeCourse.id];if(!p)return;let saved={},done={};try{saved=JSON.parse(localStorage.getItem("ssAcademyProjects_v1")||"{}");done=JSON.parse(localStorage.getItem("ssAcademyProjectDone_v1")||"{}")}catch(e){}const key=activeCourse.id,answer=saved[key]||"",finished=done[key]===true;document.getElementById("projectPanel").innerHTML='<span class="tag">COURSE CAPSTONE PROJECT</span><h2>'+p.title+'</h2><p>'+p.goal+'</p><b style="font-size:12px;color:var(--navy)">Your project tasks</b><ol>'+p.tasks.map(t=>'<li>'+t+'</li>').join("")+'</ol><label for="capstoneAnswer" style="display:block;font-size:12px;font-weight:800;color:var(--navy);margin:13px 0 7px">Your project work</label><textarea id="capstoneAnswer" rows="7" placeholder="'+p.placeholder.replace(/"/g,"&quot;")+'">'+answer.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</textarea><div class="project-actions"><button class="ghost" onclick="saveProject()">Save project</button><button class="primary" onclick="completeProject()">Mark project complete</button></div><div id="projectStatus" class="project-status '+(finished?'done':'')+'" role="status">'+(finished?'✓ Project marked complete on this device.': 'Your project is not yet marked complete.')+'</div><p class="meta">Project work is saved locally in this browser. It is not reviewed or graded by an instructor yet.</p>'}
-function saveProject(){const box=document.getElementById("capstoneAnswer");if(!box)return;let data={};try{data=JSON.parse(localStorage.getItem("ssAcademyProjects_v1")||"{}")}catch(e){}data[activeCourse.id]=box.value;localStorage.setItem("ssAcademyProjects_v1",JSON.stringify(data));const status=document.getElementById("projectStatus");status.textContent="Project saved on this device.";status.className="project-status"}
-function completeProject(){const box=document.getElementById("capstoneAnswer"),status=document.getElementById("projectStatus");if(!box||box.value.trim().length<40){status.textContent="Add a little more detail to your project (at least 40 characters), then save and mark it complete.";status.className="project-status";return}saveProject();let done={};try{done=JSON.parse(localStorage.getItem("ssAcademyProjectDone_v1")||"{}")}catch(e){}done[activeCourse.id]=true;localStorage.setItem("ssAcademyProjectDone_v1",JSON.stringify(done));status.textContent="✓ Project marked complete on this device. Keep your work as part of your learning portfolio.";status.className="project-status done"}
-function goLesson(i){activeLesson=i;const r=readResume();r[activeCourse.id]=i;localStorage.setItem(RESUME_KEY,JSON.stringify(r));renderLesson()}
+function saveProject(){const box=document.getElementById("capstoneAnswer");if(!box)return;let data={};try{data=JSON.parse(localStorage.getItem("ssAcademyProjects_v1")||"{}")}catch(e){}data[activeCourse.id]=box.value;localStorage.setItem("ssAcademyProjects_v1",JSON.stringify(data));if(window.academyCloudSave)window.academyCloudSave();const status=document.getElementById("projectStatus");status.textContent="Project saved on this device.";status.className="project-status"}
+function completeProject(){const box=document.getElementById("capstoneAnswer"),status=document.getElementById("projectStatus");if(!box||box.value.trim().length<40){status.textContent="Add a little more detail to your project (at least 40 characters), then save and mark it complete.";status.className="project-status";return}saveProject();let done={};try{done=JSON.parse(localStorage.getItem("ssAcademyProjectDone_v1")||"{}")}catch(e){}done[activeCourse.id]=true;localStorage.setItem("ssAcademyProjectDone_v1",JSON.stringify(done));if(window.academyCloudSave)window.academyCloudSave();status.textContent="✓ Project marked complete on this device. Keep your work as part of your learning portfolio.";status.className="project-status done"}
+function goLesson(i){activeLesson=i;const r=readResume();r[activeCourse.id]=i;localStorage.setItem(RESUME_KEY,JSON.stringify(r));if(window.academyCloudSave)window.academyCloudSave();renderLesson()}
 function markComplete(){if(activeLesson===activeCourse.lessons.length-1&&!JSON.parse(localStorage.getItem("ssAcademyQuizPassed_v1")||"{}")[activeCourse.id]){const f=document.getElementById("quizFeedback");if(f)f.textContent="Pass the final knowledge check before completing this lesson.";return}const p=readProgress();p[activeCourse.id]=p[activeCourse.id]||[];if(!p[activeCourse.id].includes(activeLesson))p[activeCourse.id].push(activeLesson);saveProgress(p);renderLesson()}
-function savePractice(){const box=document.getElementById("practiceAnswer"),feedback=document.getElementById("practiceFeedback");if(!box)return;let data={};try{data=JSON.parse(localStorage.getItem("ssAcademyPractice_v1")||"{}")}catch(e){}data[activeCourse.id+"_"+activeLesson]=box.value;localStorage.setItem("ssAcademyPractice_v1",JSON.stringify(data));feedback.textContent="Your practical notes have been saved on this device.";feedback.style.color="#24744e"}
-function checkQuiz(){const sets={digital:[1,0,2],web:[0,1,1],career:[1,1,0]},answers=sets[activeCourse.id],f=document.getElementById("quizFeedback");let score=0,missing=false;answers.forEach((answer,i)=>{const picked=document.querySelector('input[name="finalquiz'+i+'"]:checked');if(!picked)missing=true;else if(Number(picked.value)===answer)score++});if(missing){f.textContent="Please answer all three questions before submitting.";f.style.color="#a56b16";return}if(score>=2){const q=JSON.parse(localStorage.getItem("ssAcademyQuizPassed_v1")||"{}");q[activeCourse.id]=true;localStorage.setItem("ssAcademyQuizPassed_v1",JSON.stringify(q));f.textContent="Passed: "+score+"/3 correct. You can now complete this lesson and qualify for the course certificate after all lessons are complete.";f.style.color="#24744e"}else{f.textContent="Score: "+score+"/3. You need at least 2 correct. Review the lessons and try again.";f.style.color="#a34c42"}}
+function savePractice(){const box=document.getElementById("practiceAnswer"),feedback=document.getElementById("practiceFeedback");if(!box)return;let data={};try{data=JSON.parse(localStorage.getItem("ssAcademyPractice_v1")||"{}")}catch(e){}data[activeCourse.id+"_"+activeLesson]=box.value;localStorage.setItem("ssAcademyPractice_v1",JSON.stringify(data));if(window.academyCloudSave)window.academyCloudSave();feedback.textContent="Your practical notes have been saved on this device.";feedback.style.color="#24744e"}
+function checkQuiz(){const sets={digital:[1,0,2],web:[0,1,1],career:[1,1,0]},answers=sets[activeCourse.id],f=document.getElementById("quizFeedback");let score=0,missing=false;answers.forEach((answer,i)=>{const picked=document.querySelector('input[name="finalquiz'+i+'"]:checked');if(!picked)missing=true;else if(Number(picked.value)===answer)score++});if(missing){f.textContent="Please answer all three questions before submitting.";f.style.color="#a56b16";return}if(score>=2){const q=JSON.parse(localStorage.getItem("ssAcademyQuizPassed_v1")||"{}");q[activeCourse.id]=true;localStorage.setItem("ssAcademyQuizPassed_v1",JSON.stringify(q));if(window.academyCloudSave)window.academyCloudSave();f.textContent="Passed: "+score+"/3 correct. You can now complete this lesson and qualify for the course certificate after all lessons are complete.";f.style.color="#24744e"}else{f.textContent="Score: "+score+"/3. You need at least 2 correct. Review the lessons and try again.";f.style.color="#a34c42"}}
 renderCatalog();
+</script>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const academyKeys=["ssAcademyProgress_v1","ssAcademyQuizPassed_v1","ssAcademyProjectDone_v1","ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1","ssAcademyCertificates_v1"];
+const statusEl=document.getElementById("academyCloudStatus");
+let uid=null,ref=null,unsubscribe=null,saveTimer=null,ready=false,writing=false;
+function status(message,ok){if(statusEl){statusEl.textContent=message;statusEl.style.color=ok?"#d8f5e5":"#ffe0ad";}}
+function readLocal(){const out={};academyKeys.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)out[k]=JSON.parse(v)}catch(e){}});return out;}
+function writeLocal(data){academyKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data,k)){try{localStorage.setItem(k,JSON.stringify(data[k]))}catch(e){}}});}
+function mergeData(cloud,local){
+ const out={...cloud,...local};
+ const pk="ssAcademyProgress_v1",qk="ssAcademyQuizPassed_v1",dk="ssAcademyProjectDone_v1",ck="ssAcademyCertificates_v1";
+ const p={...(cloud[pk]||{}),...(local[pk]||{})};Object.keys(p).forEach(k=>p[k]=Array.from(new Set([...(cloud[pk]?.[k]||[]),...(local[pk]?.[k]||[])])));if(Object.keys(p).length)out[pk]=p;
+ [qk,dk].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};Object.keys(m).forEach(id=>m[id]=!!((cloud[k]||{})[id]||(local[k]||{})[id]));if(Object.keys(m).length)out[k]=m;});
+ const certs=[...(Array.isArray(cloud[ck])?cloud[ck]:[]),...(Array.isArray(local[ck])?local[ck]:[])];const byCourse=new Map();certs.forEach(c=>{if(c&&c.courseId&&!byCourse.has(c.courseId))byCourse.set(c.courseId,c)});if(byCourse.size)out[ck]=Array.from(byCourse.values());
+ ["ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1"].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};if(Object.keys(m).length)out[k]=m;});
+ return out;
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+async function upload(){if(!uid||!ready||writing)return;const data=readLocal();writing=true;try{await setDoc(ref,{academyData:data,academyUpdatedAt:serverTimestamp()},{merge:true});status("✓ Progress saved to your ScholarSphere cloud account.",true);}catch(e){console.error("Academy cloud save failed",e);status("Cloud save failed. Your progress is still saved on this device.",false);}finally{writing=false;}}
+function scheduleSave(){if(!uid||!ready)return;clearTimeout(saveTimer);status("Saving your learning progress to cloud…",true);saveTimer=setTimeout(upload,650);}
+window.academyCloudSave=scheduleSave;
+window.addEventListener("academy-data-changed",scheduleSave);
+onAuthStateChanged(auth,async user=>{
+ if(unsubscribe){unsubscribe();unsubscribe=null;}uid=user?.uid||null;ready=false;
+ if(!user){statusEl?.classList.remove("cloud-ok");status("Sign in to sync your learning across devices. Local saving remains available.",false);return;}
+ ref=doc(db,"users",user.uid);
+ try{
+  const snap=await getDoc(ref);const cloud=snap.exists()?(snap.data().academyData||{}):{};const merged=mergeData(cloud,readLocal());writeLocal(merged);
+  await setDoc(ref,{academyData:merged,academyUpdatedAt:serverTimestamp()},{merge:true});
+  ready=true;status("✓ Cloud sync is connected for this account.",true);
+  if(typeof render==="function")render();
+  if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  unsubscribe=onSnapshot(ref,s=>{
+   if(!s.exists())return;const remote=s.data().academyData||{},local=readLocal(),combined=mergeData(remote,local);
+   if(!same(combined,local))writeLocal(combined);
+   if(!same(combined,remote))scheduleSave();
+   if(typeof render==="function")render();
+   if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  },err=>{console.error("Academy cloud listener failed",err);status("Cloud sync paused. Your local progress is safe.",false);});
+ }catch(e){console.error("Academy cloud setup failed",e);status("Could not connect to cloud storage. Your local progress is safe; check your account or try again.",false);}
+});
 </script>
 </body></html>
