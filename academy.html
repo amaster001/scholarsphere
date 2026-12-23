@@ -20,7 +20,7 @@ main{width:min(1120px,calc(100% - 30px));margin:24px auto 60px}.hero{background:
  <div class="hero"><span class="eyebrow">LEARN • PRACTISE • GROW</span><h1>ScholarSphere Academy</h1><p>Learn directly here, one lesson at a time. Read the lessons, practise what you learn, answer short quizzes and track your progress on this device.</p><div class="stats"><span class="stat">📘 3 starter courses</span><span class="stat">🧩 9 short lessons</span><span class="stat">✅ Practice quizzes</span></div></div>
  <div class="section-head"><h2>Start learning</h2><p>These are original beginner-friendly ScholarSphere lessons. Choose a course to open its lessons inside this website.</p></div>
  <section class="grid" id="courseGrid"></section>
- <div class="notice"><b>Progress note:</b> Your lesson progress is saved in this browser on this device. Cloud syncing between phones and downloadable certificates are not enabled yet. Courses are free to read here.</div>
+ <div class="notice"><b>Certificates:</b> After completing all lessons and passing the final quiz, open <a href="certificates.html" style="font-weight:800;color:#95691d">My Academy Certificates</a> to generate your certificate. <b>Progress note:</b> Your lesson progress is saved in this browser on this device. Cloud syncing between phones and downloadable certificates are not enabled yet. Courses are free to read here.</div>
  <div class="section-head"><h2>More external courses</h2><p>For additional courses from recognised providers, visit our separate Courses &amp; Training directory.</p><p><a href="courses.html" style="color:#95691d;font-weight:800">Browse external learning providers →</a></p></div>
 </section>
 <section id="courseView">
@@ -68,8 +68,8 @@ function renderLesson(){
  window.scrollTo(0,0);
 }
 function goLesson(i){activeLesson=i;renderLesson()}
-function markComplete(){const p=readProgress();p[activeCourse.id]=p[activeCourse.id]||[];if(!p[activeCourse.id].includes(activeLesson))p[activeCourse.id].push(activeLesson);saveProgress(p);renderLesson()}
-function checkQuiz(){const picked=document.querySelector('input[name="finalquiz"]:checked');const f=document.getElementById("quizFeedback");if(!picked){f.textContent="Choose an answer first.";f.style.color="#a56b16";return}if(picked.value==="b"){f.textContent="Correct. Good work! You can now mark this lesson complete.";f.style.color="#24744e"}else{f.textContent="Not quite. Review the lesson points and try again.";f.style.color="#a34c42"}}
+function markComplete(){if(activeLesson===activeCourse.lessons.length-1&&!JSON.parse(localStorage.getItem("ssAcademyQuizPassed_v1")||"{}")[activeCourse.id]){const f=document.getElementById("quizFeedback");if(f)f.textContent="Pass the final knowledge check before completing this lesson.";return}const p=readProgress();p[activeCourse.id]=p[activeCourse.id]||[];if(!p[activeCourse.id].includes(activeLesson))p[activeCourse.id].push(activeLesson);saveProgress(p);renderLesson()}
+function checkQuiz(){const picked=document.querySelector('input[name="finalquiz"]:checked');const f=document.getElementById("quizFeedback");if(!picked){f.textContent="Choose an answer first.";f.style.color="#a56b16";return}if(picked.value==="b"){const q=JSON.parse(localStorage.getItem("ssAcademyQuizPassed_v1")||"{}");q[activeCourse.id]=true;localStorage.setItem("ssAcademyQuizPassed_v1",JSON.stringify(q));f.textContent="Correct. Good work! You can now mark this lesson complete.";f.style.color="#24744e"}else{f.textContent="Not quite. Review the lesson points and try again.";f.style.color="#a34c42"}}
 renderCatalog();
 </script>
 </body></html>
