@@ -161,7 +161,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 </div></div><div class="panel"><h2>Stay informed</h2><p class="panel-sub">Follow the ScholarSphere community for updates and discovery tips.</p><div class="community"><b>ScholarSphere updates</b><p>Get announcements and scholarship discovery updates through our WhatsApp channel.</p><a class="wa-btn" href="https://whatsapp.com/channel/0029VbE4PcWDjiOcmdfR2W0c" target="_blank" rel="noopener">Visit WhatsApp channel ↗</a></div></div></section>
 <p class="footer-note">ScholarSphere is an independent scholarship discovery directory. It does not award scholarships or submit applications on behalf of providers. Always verify current details on the official source.</p>
 </main></div>
-<nav class="bottom"><a href="dashboard.html" class="active"><div>⌂</div>Home</a><a href="scholarships.html"><div>⌕</div>Scholarships</a><a href="jobs.html"><div>💼</div>Jobs</a><a href="courses.html"><div>📚</div>Courses</a><a href="academy.html"><div>🎓</div>Academy</a><a href="scholarships.html?filter=saved"><div>♡</div>Saved</a><a href="javascript:void(0)" onclick="openProfile()"><div>◉</div>Profile</a></nav>
+
 <div class="modal" id="profileModal"><div class="modal-box"><div class="modal-head"><b>👤 My Profile</b><button onclick="closeProfile()">✕</button></div><div class="profile-box" style="text-align:center">
 <div style="width:90px;height:90px;background:linear-gradient(135deg,#0a1a4d,#1a3a8f);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:5px auto 10px" id="profileAvatar">A</div>
 <h3 style="margin:0;font-size:20px;color:#0a1a4d" id="profileName">Abdulmajid yau muazu</h3>
@@ -274,5 +274,58 @@ function doLogout(){ if(window.myAuth && window.mySignOut){ window.mySignOut(win
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,ha,fr,ar,yo,ig,sw,es,pt,hi,zh,de,it,nl,ru,tr,fa,ur,bn,id,ms,th,vi,ko,ja,am,so,ff,tw,zu,af,pl,uk,pa,ta,te,mr,ne,km,lo,my',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+/* Final mobile drawer control: use explicit inline styles to avoid conflicting legacy CSS. */
+function toggleScholarSidebar(){
+ const sidebar=document.getElementById("scholarSidebar");
+ const scrim=document.getElementById("sidebarScrim");
+ const btn=document.getElementById("sidebarToggle");
+ if(!sidebar) return;
+ if(window.matchMedia("(max-width:800px)").matches){
+   const opening=!document.body.classList.contains("mobile-sidebar-open");
+   document.body.classList.toggle("mobile-sidebar-open",opening);
+   sidebar.style.setProperty("display","block","important");
+   sidebar.style.setProperty("position","fixed","important");
+   sidebar.style.setProperty("left","0","important");
+   sidebar.style.setProperty("top","68px","important");
+   sidebar.style.setProperty("bottom","0","important");
+   sidebar.style.setProperty("width","min(300px,86vw)","important");
+   sidebar.style.setProperty("height","auto","important");
+   sidebar.style.setProperty("overflow-y","auto","important");
+   sidebar.style.setProperty("z-index","1002","important");
+   sidebar.style.setProperty("background","#fff","important");
+   sidebar.style.setProperty("visibility","visible","important");
+   sidebar.style.setProperty("opacity","1","important");
+   sidebar.style.setProperty("transform",opening?"translateX(0)":"translateX(-105%)","important");
+   sidebar.querySelectorAll(".side-link,.side-label,.side-note").forEach(el=>{
+     el.style.setProperty("visibility","visible","important");
+     el.style.setProperty("opacity","1","important");
+   });
+   if(scrim){
+     scrim.style.setProperty("display",opening?"block":"none","important");
+     scrim.style.setProperty("position","fixed","important");
+     scrim.style.setProperty("inset","68px 0 0","important");
+     scrim.style.setProperty("z-index","1001","important");
+     scrim.style.setProperty("background","#0b18338c","important");
+   }
+   if(btn){btn.setAttribute("aria-expanded",String(opening));btn.setAttribute("aria-label",opening?"Close navigation menu":"Open navigation menu");}
+   document.body.style.overflow=opening?"hidden":"";
+ }else{
+   document.body.classList.toggle("sidebar-collapsed");
+ }
+}
+function closeScholarSidebar(){
+ const sidebar=document.getElementById("scholarSidebar");
+ const scrim=document.getElementById("sidebarScrim");
+ document.body.classList.remove("mobile-sidebar-open");
+ if(sidebar && window.matchMedia("(max-width:800px)").matches) sidebar.style.setProperty("transform","translateX(-105%)","important");
+ if(scrim) scrim.style.setProperty("display","none","important");
+ document.body.style.overflow="";
+ const btn=document.getElementById("sidebarToggle");
+ if(btn){btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open navigation menu");}
+}
+</script>
+
 </body>
 </html>
