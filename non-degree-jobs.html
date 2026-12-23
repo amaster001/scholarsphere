@@ -27,6 +27,11 @@ main{padding:0 0 62px}.search-panel{background:#fff;border:1px solid var(--line)
 .category-link h3{font:800 15px Manrope;color:var(--navy);margin:0 0 6px}
 .category-link p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px}
 .category-link a{display:inline-flex;background:#f7f0e2;color:#73521b;padding:9px 12px;border-radius:8px;font-size:11px;font-weight:800}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.detail-grid div{background:#f6f8fb;border:1px solid #e8edf4;border-radius:8px;padding:9px;min-width:0}
+.detail-grid b{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#8792a3;margin-bottom:4px}
+.detail-grid span{display:block;font-size:11px;line-height:1.5;color:#35445c}
+@media(max-width:650px){.detail-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.category-link-grid{grid-template-columns:1fr}}
 .jobtype .emoji{font-size:23px;margin-bottom:9px}
 .jobtype h3{font:800 14px Manrope;color:var(--navy);margin:0 0 6px}
@@ -149,12 +154,15 @@ const categorySources={
 ["ISS Careers","Global facilities and cleaning jobs; use job-category and country filters.","https://jobs.issworld.com/"],
 ["ABM Careers","Facilities and hourly roles, including cleaning and building services.","https://www.abm.com/careers"],
 ["Sodexo Jobs","Global support-services vacancies; choose a country and search local roles.","https://www.sodexo.com/working-at-sodexo/find-a-job"],
-["Hilton Careers","Hotel housekeeping and other hotel operations roles.","https://jobs.hilton.com/"]]},
+["Hilton Careers","Hotel housekeeping and other hotel operations roles.","https://jobs.hilton.com/"],
+["Molly Apartment — Cleaner / Housekeeping Attendant","Specific Nigeria vacancy: Ajah, Lagos; ₦50,000–₦60,000 per month; full-time. SSCE/WAEC or equivalent, or demonstrable practical housekeeping experience. Duties include apartment and bathroom cleaning, bed-making, laundry, ironing, kitchen cleaning and reporting damage. English level, minimum age, accommodation, transport support and closing date are not stated; confirm directly.","https://career.odunelagroup.com/careers/job?job=HR-OPN-2026-0053"],
+["O’Jez — Cleaner","Specific Nigeria vacancy: Lagos; ₦40,000–₦60,000 per month; full-time/flexible hours. SSCE, three years’ experience stated, English required. Duties include cleaning floors, guest areas, restrooms, waste handling and hygiene. Minimum age, accommodation, transport support and closing date are not stated; confirm whether applications remain open.","https://ojezgroup.com.ng/jobs/cleaner/"]]},
 "Driver":{description:"Delivery, courier and company-driver searches. A valid local licence and relevant experience may be required.",links:[
 ["FedEx Driver Jobs","Official job search with Driver category and country filters.","https://careers.fedex.com/jobs?keyword=driver"],
 ["DHL Frontline Careers","Delivery-driver and frontline logistics career information.","https://careers.dhl.com/global/en/frontlineworkers"],
 ["GXO Careers","Search local truck-driver and logistics vacancies.","https://gxo.com/careers/"],
-["UPS Careers","Search operational and logistics roles by job title and location.","https://www.jobs-ups.com/global/en"]]},
+["UPS Careers","Search operational and logistics roles by job title and location.","https://www.jobs-ups.com/global/en"],
+["FAYEMEES — Business Driver","A Nigeria-based Abuja listing describes a full-time business driver role transporting staff and business goods. Requirements stated: valid Nigerian driving licence, at least three years’ professional driving experience and a clean driving record. Salary, language level, minimum age, visa (not applicable to this Nigeria-based role), accommodation details and closing date need direct confirmation. The employer careers page should be checked to confirm the advert is still live.","https://fayemees.company/careers"]]},
 "Warehouse & Packing":{description:"Warehouse operative, picker, packer, sorter and distribution-centre searches.",links:[
 ["DHL Frontline Careers","Picker, packer, sorter and warehouse frontline roles.","https://careers.dhl.com/global/en/frontlineworkers"],
 ["GXO Careers","Warehouse and forklift-operator career searches.","https://gxo.com/careers/"],
@@ -168,7 +176,8 @@ const categorySources={
 "Kitchen Assistant":{description:"Kitchen porter, food-service assistant, catering and entry-level hospitality searches.",links:[
 ["Compass Group Jobs","Food-service and support vacancies across many countries.","https://www.compass-group.com/en/careers/find-jobs"],
 ["Sodexo Jobs","Search catering, kitchen and support-service roles by country.","https://www.sodexo.com/working-at-sodexo/find-a-job"],
-["Stop Over Motels Recruitment","Employer recruitment page lists kitchen assistant and other roles; confirm whether the advert is still open.","https://stopovermotels.com/recruitment-2/"]]},
+["Stop Over Motels Recruitment","Employer recruitment page lists kitchen assistant and other roles; confirm whether the advert is still open.","https://stopovermotels.com/recruitment-2/"],
+["O’Jez — Kitchen Assistant","Specific Nigeria vacancy: Lagos; ₦50,000–₦70,000 per month; full-time with flexible hours. Minimum SSCE, three years’ experience stated, English required. Duties include preparing ingredients, food preparation, dishwashing, kitchen hygiene, stocking and food-safety practices. Minimum age, accommodation, transport support and closing date are not stated; confirm whether applications remain open.","https://ojezgroup.com.ng/jobs/kitchen-assistants/"]]},
 "Hotel Housekeeping":{description:"Room attendant, laundry, public-area cleaning and hotel operations searches.",links:[
 ["Hilton Careers","Official hotel careers search; includes housekeeping roles.","https://jobs.hilton.com/"],
 ["Hilton Housekeeping Attendant — Lagos","A specific employer vacancy page surfaced for Lagos; check whether it is still accepting applications.","https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/230951/"],
@@ -183,13 +192,20 @@ const categorySources={
 ["FoodCo Careers","Official Nigeria retail and store-operations vacancies.","https://partners.foodco.ng/careers"],
 ["Sundry Markets Careers","Nigeria retail and supermarket recruitment portal.","https://careers.sundrymarkets.com/"],
 ["Retail Supermarkets Nigeria","Store operations and sales-associate career information.","https://retailsupermarkets.com/careers/"],
-["FedEx Retail Careers","Official careers portal; use Retail category and location filters.","https://careers.fedex.com/jobs"]]}
+["FedEx Retail Careers","Official careers portal; use Retail category and location filters.","https://careers.fedex.com/jobs"],
+["FAYEMEES — Sales Assistant","A Nigeria-based Abuja listing describes a full-time multi-function sales assistant role supporting customers, sales, basic maintenance and occasional delivery runs. Minimum SSCE/WAEC; OND is an advantage; at least one year of sales, logistics or maintenance experience. Salary amount and minimum age are not stated. Healthcare and accommodation are mentioned as benefits in the listing; confirm exact terms and whether the advert remains open.","https://fayemees.company/careers"]]}
 };
 function showCategory(name){
  const item=categorySources[name];if(!item)return;
  document.getElementById("category-title").textContent=name+" opportunities";
  document.getElementById("category-description").textContent=item.description;
- document.getElementById("category-link-grid").innerHTML=item.links.map(x=>'<article class="category-link"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a href="'+x[2]+'" target="_blank" rel="noopener">Open official vacancy page →</a></article>').join("");
+ document.getElementById("category-link-grid").innerHTML=item.links.map((x,i)=>{
+  const specific=x[1].startsWith("Specific Nigeria vacancy:")||x[1].startsWith("A Nigeria-based");
+  const fields=specific
+   ? '<div class="detail-grid"><div><b>Location</b><span>'+((x[1].match(/(?:vacancy:|listing describes)[^.;]*/i)||[])[0]||"See employer advert")+'</span></div><div><b>Qualification / experience</b><span>See full description below; employer-stated criteria are summarised above.</span></div><div><b>Language</b><span>As stated above; otherwise not stated.</span></div><div><b>Pay</b><span>As stated above; otherwise not stated.</span></div><div><b>Visa / work permission</b><span>Not stated for overseas applicants. Confirm legal work authorisation directly.</span></div><div><b>Accommodation / travel</b><span>Not stated unless explicitly described above.</span></div><div><b>Minimum age</b><span>Not stated by employer; confirm before applying.</span></div><div><b>Deadline / live status</b><span>Must be confirmed on the employer page.</span></div></div>'
+   : '<div class="detail-grid"><div><b>Location</b><span>Varies by vacancy and country selected on employer portal.</span></div><div><b>Qualification</b><span>Not stated centrally; see each individual advert.</span></div><div><b>Experience</b><span>Not stated centrally; see each individual advert.</span></div><div><b>Language</b><span>Not stated centrally; see each individual advert.</span></div><div><b>Pay / hours</b><span>Not stated centrally; see each individual advert.</span></div><div><b>Minimum age</b><span>Not stated centrally; confirm on the vacancy page.</span></div><div><b>Visa / work permission</b><span>No general sponsorship promise. Check the exact vacancy and destination-country rules.</span></div><div><b>Accommodation / travel / deadline</b><span>Not stated centrally; check the specific vacancy.</span></div></div>';
+  return '<article class="category-link"><h3>'+x[0]+'</h3><p>'+x[1]+'</p>'+fields+'<a href="'+x[2]+'" target="_blank" rel="noopener">Open employer vacancy / career page →</a></article>';
+ }).join("");
  const panel=document.getElementById("category-results");panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll(".jobtype[data-category]").forEach(card=>{
