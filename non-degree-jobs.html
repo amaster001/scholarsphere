@@ -20,6 +20,14 @@ main{padding:0 0 62px}.search-panel{background:#fff;border:1px solid var(--line)
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .jobtypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 24px}
 .jobtype{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.jobtype{font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.jobtype:hover,.jobtype:focus{transform:translateY(-2px);box-shadow:0 10px 24px #10234212;outline:2px solid #b9c9de;outline-offset:2px}
+.category-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.category-link{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}
+.category-link h3{font:800 15px Manrope;color:var(--navy);margin:0 0 6px}
+.category-link p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+.category-link a{display:inline-flex;background:#f7f0e2;color:#73521b;padding:9px 12px;border-radius:8px;font-size:11px;font-weight:800}
+@media(max-width:650px){.category-link-grid{grid-template-columns:1fr}}
 .jobtype .emoji{font-size:23px;margin-bottom:9px}
 .jobtype h3{font:800 14px Manrope;color:var(--navy);margin:0 0 6px}
 .jobtype p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
@@ -50,14 +58,19 @@ footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justif
 <div class="note"><strong>Who is this page for?</strong> People who do not have a university degree, including applicants with secondary-school qualifications, vocational certificates, trade skills or relevant work experience. “Non-degree” does not mean “no requirements”; read each vacancy carefully.</div>
 <div class="sectionhead"><div><h2>Explore common non-degree job types</h2><p>These are job categories to look for. A category is not a confirmed vacancy; check each employer's live advert before applying.</p></div></div>
 <section class="jobtypes" aria-label="Common non-degree job categories">
-<article class="jobtype"><div class="emoji">🧹</div><h3>Cleaner</h3><p>Office, hotel, school and building cleaning. Some employers train beginners.</p><small>English: varies by employer</small></article>
-<article class="jobtype"><div class="emoji">🚗</div><h3>Driver</h3><p>Delivery, van and company driving. A valid local licence and experience may be required.</p><small>English: basic / local language</small></article>
-<article class="jobtype"><div class="emoji">📦</div><h3>Warehouse & Packing</h3><p>Picking, sorting, packing and dispatching goods in warehouses.</p><small>English: basic instructions may be needed</small></article>
-<article class="jobtype"><div class="emoji">🏭</div><h3>Factory Worker</h3><p>Production line, product checks, packing and general factory support.</p><small>English: varies by workplace</small></article>
-<article class="jobtype"><div class="emoji">🍽️</div><h3>Kitchen Assistant</h3><p>Food preparation support, dishwashing and keeping kitchen areas clean.</p><small>English: basic / local language</small></article>
-<article class="jobtype"><div class="emoji">🛏️</div><h3>Hotel Housekeeping</h3><p>Room attendant, laundry and public-area cleaning in hotels.</p><small>English: basic communication may help</small></article>
-<article class="jobtype"><div class="emoji">🌱</div><h3>Farm & Harvest</h3><p>Planting, picking, sorting and packing agricultural produce.</p><small>English: depends on country and team</small></article>
-<article class="jobtype"><div class="emoji">🛒</div><h3>Retail Assistant</h3><p>Stocking shelves, store support and customer-facing shop work.</p><small>Local language often important</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Cleaner"><div class="emoji">🧹</div><h3>Cleaner</h3><p>Office, hotel, school and building cleaning. Some employers train beginners.</p><small>English: varies by employer</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Driver"><div class="emoji">🚗</div><h3>Driver</h3><p>Delivery, van and company driving. A valid local licence and experience may be required.</p><small>English: basic / local language</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Warehouse & Packing"><div class="emoji">📦</div><h3>Warehouse & Packing</h3><p>Picking, sorting, packing and dispatching goods in warehouses.</p><small>English: basic instructions may be needed</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Factory Worker"><div class="emoji">🏭</div><h3>Factory Worker</h3><p>Production line, product checks, packing and general factory support.</p><small>English: varies by workplace</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Kitchen Assistant"><div class="emoji">🍽️</div><h3>Kitchen Assistant</h3><p>Food preparation support, dishwashing and keeping kitchen areas clean.</p><small>English: basic / local language</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Hotel Housekeeping"><div class="emoji">🛏️</div><h3>Hotel Housekeeping</h3><p>Room attendant, laundry and public-area cleaning in hotels.</p><small>English: basic communication may help</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Farm & Harvest"><div class="emoji">🌱</div><h3>Farm & Harvest</h3><p>Planting, picking, sorting and packing agricultural produce.</p><small>English: depends on country and team</small></article>
+<article class="jobtype" role="button" tabindex="0" data-category="Retail Assistant"><div class="emoji">🛒</div><h3>Retail Assistant</h3><p>Stocking shelves, store support and customer-facing shop work.</p><small>Local language often important</small></article>
+</section>
+<section class="category-results" id="category-results" hidden aria-live="polite">
+<div class="sectionhead"><div><h2 id="category-title">Job opportunities</h2><p id="category-description"></p></div><button class="details-toggle" type="button" id="close-category">Close ×</button></div>
+<div class="category-link-grid" id="category-link-grid"></div>
+<div class="note"><strong>Important:</strong> These links lead to employers' official vacancy pages or job searches; they do not guarantee an opening today. Check each advert's minimum age, work-authorisation rules, language, pay and visa support. Many overseas jobs require applicants to be 18 or older. Never pay for a job offer.</div>
 </section>
 <div class="note"><strong>About English:</strong> There is no universal “no English required” rule. Some jobs accept basic English or teach workplace terms; others require the country's local language. Every vacancy we add should state the exact language requirement when the employer publishes it, or say “Not stated”.</div>
 <div class="sectionhead"><div><h2>Explore by country</h2><p>Choose a destination to filter the listed opportunities.</p></div></div>
@@ -130,6 +143,61 @@ footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justif
 <footer><div class="container foot"><div><a class="brand" href="index.html" style="color:white">Scholar<span>Sphere</span></a><p>Scholarship and global career opportunity directory.</p></div><div class="footlinks"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p>© 2026 ScholarSphere</p></div></footer>
 <script>
 const keyword=document.getElementById('keyword'),country=document.getElementById('country'),education=document.getElementById('education'),worktype=document.getElementById('worktype'),support=document.getElementById('support');
+
+const categorySources={
+"Cleaner":{description:"Cleaning and facilities roles. Search employers' current vacancies by country.",links:[
+["ISS Careers","Global facilities and cleaning jobs; use job-category and country filters.","https://jobs.issworld.com/"],
+["ABM Careers","Facilities and hourly roles, including cleaning and building services.","https://www.abm.com/careers"],
+["Sodexo Jobs","Global support-services vacancies; choose a country and search local roles.","https://www.sodexo.com/working-at-sodexo/find-a-job"],
+["Hilton Careers","Hotel housekeeping and other hotel operations roles.","https://jobs.hilton.com/"]]},
+"Driver":{description:"Delivery, courier and company-driver searches. A valid local licence and relevant experience may be required.",links:[
+["FedEx Driver Jobs","Official job search with Driver category and country filters.","https://careers.fedex.com/jobs?keyword=driver"],
+["DHL Frontline Careers","Delivery-driver and frontline logistics career information.","https://careers.dhl.com/global/en/frontlineworkers"],
+["GXO Careers","Search local truck-driver and logistics vacancies.","https://gxo.com/careers/"],
+["UPS Careers","Search operational and logistics roles by job title and location.","https://www.jobs-ups.com/global/en"]]},
+"Warehouse & Packing":{description:"Warehouse operative, picker, packer, sorter and distribution-centre searches.",links:[
+["DHL Frontline Careers","Picker, packer, sorter and warehouse frontline roles.","https://careers.dhl.com/global/en/frontlineworkers"],
+["GXO Careers","Warehouse and forklift-operator career searches.","https://gxo.com/careers/"],
+["FedEx Package Handler Jobs","Official careers search for package-handler and facility roles.","https://careers.fedex.com/jobs"],
+["UPS Careers","Search operations and global-logistics vacancies.","https://www.jobs-ups.com/global/en"]]},
+"Factory Worker":{description:"Production, manufacturing and factory-support career searches.",links:[
+["Unilever Careers","Search factory and manufacturing roles by country, including Nigeria.","https://careers.unilever.com/"],
+["Nestlé Careers","Official global careers portal; search production and factory roles.","https://www.nestle.com/jobs"],
+["Cargill Careers","Search plant operations, production and seasonal roles.","https://careers.cargill.com/"],
+["Bunge Careers","Official agribusiness and manufacturing job portal.","https://jobs.bunge.com/"]]},
+"Kitchen Assistant":{description:"Kitchen porter, food-service assistant, catering and entry-level hospitality searches.",links:[
+["Compass Group Jobs","Food-service and support vacancies across many countries.","https://www.compass-group.com/en/careers/find-jobs"],
+["Sodexo Jobs","Search catering, kitchen and support-service roles by country.","https://www.sodexo.com/working-at-sodexo/find-a-job"],
+["Stop Over Motels Recruitment","Employer recruitment page lists kitchen assistant and other roles; confirm whether the advert is still open.","https://stopovermotels.com/recruitment-2/"]]},
+"Hotel Housekeeping":{description:"Room attendant, laundry, public-area cleaning and hotel operations searches.",links:[
+["Hilton Careers","Official hotel careers search; includes housekeeping roles.","https://jobs.hilton.com/"],
+["Hilton Housekeeping Attendant — Lagos","A specific employer vacancy page surfaced for Lagos; check whether it is still accepting applications.","https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/job/230951/"],
+["ISS Careers","Cleaning and facilities roles across employer locations.","https://jobs.issworld.com/"],
+["Sodexo Jobs","Search cleaning, hospitality and support roles by country.","https://www.sodexo.com/working-at-sodexo/find-a-job"]]},
+"Farm & Harvest":{description:"Seasonal harvest, crop-picking, farm support and produce-packing searches. Seasonal dates and work permits vary by country.",links:[
+["KWS Seasonal Jobs","Harvest assistant and seasonal seed-production opportunities; check country-specific eligibility.","https://www.kws.com/corp/en/careers/seasonals/"],
+["Cargill Seasonal Careers","Seasonal opportunities and agricultural supply-chain roles.","https://careers.cargill.com/en/seasonaljobs"],
+["Ceres Farm Employment","Australian farm employment page with seasonal picking and packing information; work rights and transport requirements apply.","https://ceresfarm.com.au/employment/"],
+["Mavuno Organics Work With Us","Kenya-based seasonal field and packhouse work information.","https://mavunoorganics.com/work-with-us"]]},
+"Retail Assistant":{description:"Shop-floor, stock, cashier and retail operations career searches.",links:[
+["FoodCo Careers","Official Nigeria retail and store-operations vacancies.","https://partners.foodco.ng/careers"],
+["Sundry Markets Careers","Nigeria retail and supermarket recruitment portal.","https://careers.sundrymarkets.com/"],
+["Retail Supermarkets Nigeria","Store operations and sales-associate career information.","https://retailsupermarkets.com/careers/"],
+["FedEx Retail Careers","Official careers portal; use Retail category and location filters.","https://careers.fedex.com/jobs"]]}
+};
+function showCategory(name){
+ const item=categorySources[name];if(!item)return;
+ document.getElementById("category-title").textContent=name+" opportunities";
+ document.getElementById("category-description").textContent=item.description;
+ document.getElementById("category-link-grid").innerHTML=item.links.map(x=>'<article class="category-link"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><a href="'+x[2]+'" target="_blank" rel="noopener">Open official vacancy page →</a></article>').join("");
+ const panel=document.getElementById("category-results");panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll(".jobtype[data-category]").forEach(card=>{
+ const open=()=>showCategory(card.dataset.category);
+ card.addEventListener("click",open);
+ card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+});
+document.getElementById("close-category").addEventListener("click",()=>{document.getElementById("category-results").hidden=true;});
 function toggleDetails(button){const panel=button.nextElementSibling;const opening=panel.hidden;panel.hidden=!opening;button.textContent=opening?'Hide Full Details −':'View Full Details +'}
 function searchJobs(){const q=keyword.value.trim().toLowerCase(),c=country.value.toLowerCase(),e=education.value,w=worktype.value.toLowerCase(),sp=support.value;let n=0;document.querySelectorAll('.jobcard,.employer').forEach(card=>{const text=(card.dataset.name+' '+card.innerText).toLowerCase(),countries=(card.dataset.country||'').toLowerCase(),edu=(card.dataset.education||''),work=(card.dataset.worktype||'').toLowerCase(),supportData=(card.dataset.support||'unconfirmed');const supportOk=!sp||(sp==='supportAny'?supportData!=='unconfirmed':supportData.split(' ').includes(sp));const ok=(!q||text.includes(q))&&(!c||countries.includes(c)||countries==='global')&&(!e||edu.includes(e))&&(!w||work.includes(w))&&supportOk;card.hidden=!ok;if(ok)n++});document.getElementById('no-results').hidden=n>0;document.getElementById('result-count').textContent=n+' matching listings';document.querySelectorAll('.countrychip').forEach(b=>b.classList.toggle('active',b.dataset.country.toLowerCase()===c))}
 document.querySelectorAll('.countrychip').forEach(b=>b.addEventListener('click',()=>{country.value=country.value===b.dataset.country?'':b.dataset.country;searchJobs();document.getElementById('vacancy-results').scrollIntoView({behavior:'smooth'})}));
