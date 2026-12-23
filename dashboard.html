@@ -17,6 +17,24 @@
 @media(max-width:800px){body{padding-bottom:78px}.top{height:65px;padding:0 17px}.logo{font-size:20px}.user-chip{font-size:0}.user-dot{font-size:13px}.layout{display:block;width:calc(100% - 28px);margin:17px auto}.sidebar{display:none}.welcome{display:block;padding:25px 21px;min-height:0}.welcome h1{font-size:28px;line-height:1.2}.welcome-actions{margin-top:19px}.action-grid{grid-template-columns:1fr 1fr;gap:11px}.action-card{padding:15px;min-height:160px}.lower-grid{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px max(9px,env(safe-area-inset-bottom));z-index:25}.bottom a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7b879b;font-size:10px;font-weight:700;min-width:54px}.bottom a.active{color:var(--navy)}.bottom div{font-size:18px}}
 @media(max-width:390px){.action-grid{grid-template-columns:1fr}.action-card{min-height:145px}.welcome-actions{display:flex}.primary-btn,.light-btn{padding:11px 12px;font-size:11px}}
 
+/* ScholarSphere dashboard category photos */
+.action-card{position:relative;overflow:hidden;padding-top:116px}
+.action-card:before{content:"";position:absolute;top:0;left:0;right:0;height:100px;background-size:cover;background-position:center; background-repeat:no-repeat}
+.action-card:after{content:"";position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(180deg,#10234212,#10234255);pointer-events:none}
+.action-card .action-icon{position:absolute;top:76px;left:18px;z-index:2;width:34px;height:34px;margin:0;border:2px solid #fff;box-shadow:0 3px 12px #10234222}
+.action-card h3,.action-card p,.action-card .action-arrow{position:relative;z-index:1}
+.action-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(7):before{background-image:url("https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(8):before{background-image:url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(9):before{background-image:url("https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80")}
+.action-card:nth-child(10):before{background-image:url("https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80")}
+@media(max-width:800px){.action-card{padding-top:112px}.action-card .action-icon{left:14px}}
+
 /* ScholarSphere premium global polish */
 :root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb}
 body{font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
