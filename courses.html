@@ -49,24 +49,24 @@ main{padding:24px 0 60px}.toolbar{background:#fff;border:1px solid var(--line);b
 <header class="topbar"><div class="container nav"><a class="brand" href="index.html">Scholar<span>Sphere</span></a><nav class="navlinks"><a href="scholarships.html">Scholarships</a><a href="jobs.html">Jobs</a><a href="internships.html">Internships</a><a class="active" href="courses.html">Courses</a></nav></div></header>
 <section class="hero"><div class="container"><div class="eyebrow">Global learning directory</div><h1>Learn new skills. Move forward.</h1><p>Explore trusted online courses and training from universities, education organisations and technology providers. Check whether learning is free, whether a certificate is offered, and any conditions before enrolling on the provider's official platform.</p></div></section>
 <main class="container">
-<section class="toolbar" aria-label="Filter courses"><input id="search" type="search" placeholder="Search provider, subject or skill"><select id="subject"><option value="">All subjects</option><option>Technology & Coding</option><option>Digital & Business Skills</option><option>General Education</option></select><select id="cost"><option value="">All cost types</option><option value="free">Free learning</option><option value="mixed">Free and paid options</option></select><button id="clear" type="button">Clear filters</button></section>
+<section class="toolbar" aria-label="Filter courses"><input id="search" type="search" placeholder="Search provider, subject or skill"><select id="subject" aria-label="Filter by skill area"><option value="">All skill areas</option><option>Technology & IT</option><option>Business & Entrepreneurship</option><option>Vocational & Technical Skills</option><option>Languages</option><option>Professional Development</option><option>Health & Community</option><option>Agriculture & Food Systems</option><option>Creative & Design</option><option>Computer Basics</option><option>Academic & Study Skills</option><option>Environment & Climate</option><option>Communication & Leadership</option></select><select id="cost"><option value="">All cost types</option><option value="free">Free learning</option><option value="mixed">Free and paid options</option></select><button id="clear" type="button">Clear filters</button></section>
 <div class="sectionhead"><div><h2>Explore learning providers</h2><p>These are official learning platforms and catalogues, not individual course enrolments hosted by ScholarSphere.</p></div><span id="count" class="provider"></span></div>
 <section class="cards" id="cards">
-<article class="card" data-name="OpenLearn Open University free courses digital computing business health languages education" data-subject="General Education" data-cost="free">
+<article class="card" data-name="OpenLearn Open University free courses digital computing business health languages education" data-subject="Academic & Study Skills" data-cost="free">
 <div class="cardhead"><div><h3>OpenLearn — The Open University</h3><div class="provider">The Open University · United Kingdom · Online</div></div><span class="kind">Free learning</span></div>
 <p class="description">A broad catalogue of short courses across subjects including digital and computing, business, education, health, languages and more. Learners can study at their own pace.</p>
 <div class="facts"><div class="fact"><b>Cost</b><span>OpenLearn courses are free to study.</span></div><div class="fact"><b>Certificate / recognition</b><span>Free Statement of Participation on completion; selected Badged Open Courses offer a digital badge.</span></div><div class="fact"><b>Study format</b><span>Self-paced online learning; many courses can be started at any time.</span></div><div class="fact"><b>Subjects</b><span>Digital skills, computing, business, education, health, languages and others.</span></div></div>
 <div class="caution">A Statement of Participation or digital badge is not the same as an accredited university degree. Check each course page for its learning outcomes and recognition.</div>
 <a class="apply" href="https://www.open.edu/openlearn/free-courses" target="_blank" rel="noopener">Browse official free courses ↗</a>
 </article>
-<article class="card" data-name="freeCodeCamp coding programming web development python javascript databases cybersecurity artificial intelligence" data-subject="Technology & Coding" data-cost="free">
+<article class="card" data-name="freeCodeCamp coding programming web development python javascript databases cybersecurity artificial intelligence" data-subject="Technology & IT" data-cost="free">
 <div class="cardhead"><div><h3>freeCodeCamp</h3><div class="provider">Non-profit learning community · Online</div></div><span class="kind">Free learning</span></div>
 <p class="description">Project-based learning for people building technology skills. Topics include HTML, CSS, JavaScript, Python, databases, APIs, cybersecurity and AI-related learning.</p>
 <div class="facts"><div class="fact"><b>Cost</b><span>Courses, projects and certifications are free.</span></div><div class="fact"><b>Certificate / recognition</b><span>Verified certifications are available after completing required coursework and assessments.</span></div><div class="fact"><b>Study format</b><span>Self-paced lessons, coding challenges and practical projects.</span></div><div class="fact"><b>Best for</b><span>Beginners and learners developing programming and software skills.</span></div></div>
 <div class="caution">A course certificate does not guarantee a job. Build projects and practical experience, and review the current certification requirements on the official platform.</div>
 <a class="apply" href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener">Start learning on freeCodeCamp ↗</a>
 </article>
-<article class="card" data-name="Google Skillshop digital marketing Google Ads Analytics advertising measurement business" data-subject="Digital & Business Skills" data-cost="free">
+<article class="card" data-name="Google Skillshop digital marketing Google Ads Analytics advertising measurement business" data-subject="Business & Entrepreneurship" data-cost="free">
 <div class="cardhead"><div><h3>Google Skillshop</h3><div class="provider">Google · Online</div></div><span class="kind">Free training</span></div>
 <p class="description">Online training created by Google product experts. Learners can explore Google Ads, Google Analytics, Google Marketing Platform and other Google tools.</p>
 <div class="facts"><div class="fact"><b>Cost</b><span>Training is available online; check each learning path for its current terms.</span></div><div class="fact"><b>Certificate / recognition</b><span>Google product certifications are available for selected learning paths and assessments.</span></div><div class="fact"><b>Study format</b><span>Self-paced e-learning.</span></div><div class="fact"><b>Best for</b><span>Digital marketing, analytics and Google advertising tools.</span></div></div>
@@ -79,6 +79,83 @@ main{padding:24px 0 60px}.toolbar{background:#fff;border:1px solid var(--line);b
 <div class="facts"><div class="fact"><b>Cost</b><span>Core learning resources are free.</span></div><div class="fact"><b>Learning record</b><span>Progress and mastery tracking are available through a learner account; check the platform for any course-specific recognition.</span></div><div class="fact"><b>Study format</b><span>Videos, explanations, practice questions and progress tracking.</span></div><div class="fact"><b>Best for</b><span>Building foundations and strengthening academic knowledge.</span></div></div>
 <div class="caution">Khan Academy learning progress is not automatically an accredited professional certificate. Check the course details before relying on it for formal credit.</div>
 <a class="apply" href="https://www.khanacademy.org/" target="_blank" rel="noopener">Start learning on Khan Academy ↗</a>
+</article>
+<article class="card" data-name="IBM SkillsBuild artificial intelligence AI cybersecurity data analytics cloud computing workplace skills" data-subject="Technology & IT" data-cost="free">
+<div class="cardhead"><div><h3>IBM SkillsBuild</h3><div class="provider">IBM · Global · Online</div></div><span class="kind">Free learning</span></div>
+<p class="description">Free technology and workplace learning pathways covering artificial intelligence, cybersecurity, data, cloud computing, IT support and design thinking. Suitable learning options are available for secondary-school, university and adult learners.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>IBM describes its SkillsBuild learning as free.</span></div><div class="fact"><b>Credential</b><span>Selected learning paths offer IBM digital credentials; check requirements for each path.</span></div><div class="fact"><b>Format</b><span>Online courses and selected guided learning experiences.</span></div><div class="fact"><b>Topics</b><span>AI, cybersecurity, data, cloud and workplace skills.</span></div></div>
+<div class="caution">Age and programme eligibility can differ. Review the learner category and requirements on IBM's official website.</div>
+<a class="apply" href="https://skillsbuild.org/" target="_blank" rel="noopener">Explore IBM SkillsBuild ↗</a>
+</article>
+<article class="card" data-name="Cisco Networking Academy networking cybersecurity python programming data science digital literacy" data-subject="Technology & IT" data-cost="free">
+<div class="cardhead"><div><h3>Cisco Networking Academy</h3><div class="provider">Cisco · Global · Online and partner academies</div></div><span class="kind">Free courses</span></div>
+<p class="description">Learn networking, cybersecurity, programming, data science and digital skills through self-paced courses and learning pathways.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Many online courses are free; check each course listing.</span></div><div class="fact"><b>Credential</b><span>Some courses provide completion recognition; certification exams may have separate requirements or fees.</span></div><div class="fact"><b>Format</b><span>Self-paced online learning and selected instructor-led options.</span></div><div class="fact"><b>Beginner options</b><span>Introduction to Cybersecurity and Networking Basics.</span></div></div>
+<div class="caution">A course completion badge is not automatically the same as passing a professional Cisco certification exam.</div>
+<a class="apply" href="https://www.netacad.com/" target="_blank" rel="noopener">Browse Cisco courses ↗</a>
+</article>
+<article class="card" data-name="Microsoft Learn Azure AI cloud data developer security computer basics" data-subject="Technology & IT" data-cost="free">
+<div class="cardhead"><div><h3>Microsoft Learn</h3><div class="provider">Microsoft · Global · Online</div></div><span class="kind">Free learning</span></div>
+<p class="description">Official learning paths and hands-on modules for Microsoft technologies, including Azure, AI, data, security, developer tools and productivity.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Learning modules are free; some exams, products or hosted services may cost money.</span></div><div class="fact"><b>Credential</b><span>Exam-based Microsoft certifications are separate from free learning modules.</span></div><div class="fact"><b>Format</b><span>Self-paced modules, documentation and practice exercises.</span></div><div class="fact"><b>Best for</b><span>Digital skills and learning Microsoft platforms.</span></div></div>
+<div class="caution">Check exam prices, prerequisites and regional availability before planning a certification.</div>
+<a class="apply" href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Start Microsoft Learn ↗</a>
+</article>
+<article class="card" data-name="HP LIFE business entrepreneurship finance marketing communication digital skills" data-subject="Business & Entrepreneurship" data-cost="free">
+<div class="cardhead"><div><h3>HP LIFE</h3><div class="provider">HP Foundation · Global · Online</div></div><span class="kind">Free courses</span></div>
+<p class="description">Practical business and digital-skills courses for learners and aspiring entrepreneurs, including finance, marketing, communication and business planning.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>HP LIFE courses are free to access.</span></div><div class="fact"><b>Credential</b><span>Certificates of completion are available for completed courses.</span></div><div class="fact"><b>Format</b><span>Self-paced online learning.</span></div><div class="fact"><b>Best for</b><span>Entrepreneurship, small-business and workplace skills.</span></div></div>
+<div class="caution">Course completion does not guarantee business funding, customers or employment.</div>
+<a class="apply" href="https://www.life-global.org/" target="_blank" rel="noopener">Explore HP LIFE ↗</a>
+</article>
+<article class="card" data-name="Alison vocational technical workplace skills business health languages" data-subject="Vocational & Technical Skills" data-cost="mixed">
+<div class="cardhead"><div><h3>Alison</h3><div class="provider">Alison · Global · Online</div></div><span class="kind">Free and paid options</span></div>
+<p class="description">A broad catalogue of online courses across workplace skills, business, technology, health and other practical subjects.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Many courses can be studied free; certificates and diplomas may have fees.</span></div><div class="fact"><b>Credential</b><span>Paid certificates or diplomas may be offered, subject to course requirements.</span></div><div class="fact"><b>Format</b><span>Online, generally self-paced.</span></div><div class="fact"><b>Best for</b><span>Exploring practical and vocational subject areas.</span></div></div>
+<div class="caution">Check the total certificate cost and whether an award is recognised for your intended purpose before enrolling.</div>
+<a class="apply" href="https://alison.com/courses" target="_blank" rel="noopener">Browse Alison courses ↗</a>
+</article>
+<article class="card" data-name="British Council LearnEnglish English language grammar listening speaking reading" data-subject="Languages" data-cost="free">
+<div class="cardhead"><div><h3>British Council — LearnEnglish</h3><div class="provider">British Council · Global · Online</div></div><span class="kind">Free resources</span></div>
+<p class="description">English-learning resources for different levels, including grammar, vocabulary, listening, reading, writing and speaking practice.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Many learning resources are free; some services may be paid.</span></div><div class="fact"><b>Credential</b><span>Free practice resources are not an IELTS or other formal test certificate.</span></div><div class="fact"><b>Format</b><span>Online exercises, videos and learning materials.</span></div><div class="fact"><b>Best for</b><span>Building English language skills.</span></div></div>
+<div class="caution">Use the official exam website for current test dates, fees and formal English-language qualifications.</div>
+<a class="apply" href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">Start LearnEnglish ↗</a>
+</article>
+<article class="card" data-name="FAO eLearning Academy agriculture food systems climate environment rural development" data-subject="Agriculture & Food Systems" data-cost="free">
+<div class="cardhead"><div><h3>FAO eLearning Academy</h3><div class="provider">Food and Agriculture Organization · Global · Online</div></div><span class="kind">Free learning</span></div>
+<p class="description">Learning resources on agriculture, food security, nutrition, rural development, natural resources and related sustainability topics.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Courses in the academy are offered free of charge.</span></div><div class="fact"><b>Credential</b><span>Some courses provide a digital badge or certificate, depending on course rules.</span></div><div class="fact"><b>Format</b><span>Online self-paced courses and learning paths.</span></div><div class="fact"><b>Best for</b><span>Agriculture, food systems and sustainable development.</span></div></div>
+<div class="caution">Language, prerequisites and certificate conditions vary by course.</div>
+<a class="apply" href="https://elearning.fao.org/" target="_blank" rel="noopener">Explore FAO eLearning ↗</a>
+</article>
+<article class="card" data-name="Canva Design School graphic design creativity visual communication presentations" data-subject="Creative & Design" data-cost="free">
+<div class="cardhead"><div><h3>Canva Design School</h3><div class="provider">Canva · Global · Online</div></div><span class="kind">Free resources</span></div>
+<p class="description">Design learning resources and tutorials for visual communication, presentations, layouts and creating digital content.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Many learning resources are free; Canva features and assets may have paid tiers.</span></div><div class="fact"><b>Credential</b><span>Do not assume a formal professional certificate is included.</span></div><div class="fact"><b>Format</b><span>Online tutorials and learning materials.</span></div><div class="fact"><b>Best for</b><span>Creative design and communication basics.</span></div></div>
+<div class="caution">Check whether a specific course or tool requires a paid Canva plan.</div>
+<a class="apply" href="https://www.canva.com/designschool/" target="_blank" rel="noopener">Explore Design School ↗</a>
+</article>
+<article class="card" data-name="WHO Academy health community public health learning" data-subject="Health & Community" data-cost="free">
+<div class="cardhead"><div><h3>WHO Academy</h3><div class="provider">World Health Organization · Global · Online</div></div><span class="kind">Learning catalogue</span></div>
+<p class="description">Health learning and training resources developed by WHO for health professionals and other eligible learners, depending on the course.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Course access and fees depend on the individual learning offer.</span></div><div class="fact"><b>Credential</b><span>Any certificate or completion record depends on the course.</span></div><div class="fact"><b>Format</b><span>Online courses and learning resources.</span></div><div class="fact"><b>Best for</b><span>Public health and health-related learning.</span></div></div>
+<div class="caution">Some courses are intended for health workers or specific professional groups. Check eligibility before enrolling.</div>
+<a class="apply" href="https://whoacademy.org/" target="_blank" rel="noopener">Visit WHO Academy ↗</a>
+</article>
+<article class="card" data-name="OpenLearn Create professional development communication leadership teamwork education" data-subject="Professional Development" data-cost="free">
+<div class="cardhead"><div><h3>OpenLearn Create</h3><div class="provider">The Open University · Global · Online</div></div><span class="kind">Free courses</span></div>
+<p class="description">An open learning platform with courses and resources published by educators and organisations, including professional and community learning topics.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Open learning courses are available free; check each course page.</span></div><div class="fact"><b>Credential</b><span>Badges or completion records depend on the course.</span></div><div class="fact"><b>Format</b><span>Online learning materials and courses.</span></div><div class="fact"><b>Best for</b><span>Professional development and lifelong learning.</span></div></div>
+<div class="caution">Course providers set their own learning and recognition conditions.</div>
+<a class="apply" href="https://www.open.edu/openlearncreate/" target="_blank" rel="noopener">Browse OpenLearn Create ↗</a>
+</article>
+<article class="card" data-name="Coursera academic university professional certificates business technology languages" data-subject="Communication & Leadership" data-cost="mixed">
+<div class="cardhead"><div><h3>Coursera</h3><div class="provider">Coursera · Global · Online</div></div><span class="kind">Free and paid options</span></div>
+<p class="description">A large catalogue of courses and professional learning from universities and organisations in business, technology, languages and other fields.</p>
+<div class="facts"><div class="fact"><b>Cost</b><span>Options vary: some content may be free to audit; certificates and programmes often require payment.</span></div><div class="fact"><b>Credential</b><span>Certificates depend on the programme and payment conditions.</span></div><div class="fact"><b>Format</b><span>Online courses, guided projects and professional certificates.</span></div><div class="fact"><b>Best for</b><span>Exploring university and industry-created learning.</span></div></div>
+<div class="caution">Check the course's current price, financial-aid availability and certificate conditions before starting.</div>
+<a class="apply" href="https://www.coursera.org/courses" target="_blank" rel="noopener">Browse Coursera courses ↗</a>
 </article>
 </section>
 <p class="empty" id="empty" hidden>No providers match these filters. Clear a filter or try another keyword.</p>
