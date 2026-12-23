@@ -166,8 +166,16 @@ document.getElementById("userSearch").addEventListener("input",renderUsers);
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html?returnUrl=admin.html");return;}
  try{
+  // Require the designated owner account AND an explicit admin role document.
+  // A role document alone must never grant admin access to another account.
+  const designatedAdminUid="SRdYpJrq5RaOe4N3qAEXrOoRXkm2";
+  if(user.uid!==designatedAdminUid){
+   app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";return;
+  }
   const adminSnap=await getDoc(doc(db,"admins",user.uid));
-  if(!(adminSnap.exists()&&adminSnap.data().role==="admin")){app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";return;}
+  if(!(adminSnap.exists()&&adminSnap.data().role==="admin")){
+   app.style.display="none";denied.style.display="block";document.body.style.visibility="visible";return;
+  }
   document.body.style.visibility="visible";
   await Promise.all([loadScholarships(),loadUsers()]);
  }catch(e){console.error(e);app.style.display="none";denied.style.display="block";denied.querySelector("p").textContent="Admin permission could not be verified. Check Firestore Rules and try again.";document.body.style.visibility="visible";}
