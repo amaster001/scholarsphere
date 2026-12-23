@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102342">
+<title>Global Jobs | ScholarSphere</title>
+<meta name="description" content="Explore global job opportunities for degree holders and non-degree holders. Search by country, company, qualification and work type.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit}.container{width:min(1120px,calc(100% - 32px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font:800 24px Manrope,sans-serif;text-decoration:none;color:var(--navy)}.brand span{color:#d9ad55}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{font-size:14px;font-weight:700;text-decoration:none;color:#53617a}.navlinks a.active{color:#a8751d}
+.hero{background:linear-gradient(115deg,#0b1c38,#1d416f);color:#fff;padding:62px 0 54px}.eyebrow{color:#f3d99f;font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font:800 clamp(34px,5vw,54px)/1.1 Manrope,sans-serif;letter-spacing:-1.8px;margin:14px 0}.hero p{color:#d6e0f0;max-width:720px;line-height:1.7;margin:0}
+main{padding:34px 0 64px}.searchbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 35px #1023420b;margin-top:-1px}.searchgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:800;color:#59677d;margin-bottom:7px}.field input,.field select{width:100%;height:45px;border:1px solid #dce3ed;border-radius:10px;padding:0 11px;font:500 14px 'DM Sans';background:#fff;color:var(--ink)}.searchbtn{margin-top:14px;background:var(--gold);border:0;border-radius:10px;padding:13px 20px;font-weight:800;color:#18263d;cursor:pointer}
+.sectionhead{margin:34px 0 16px}.sectionhead h2{font:800 25px Manrope;color:var(--navy);margin:0 0 6px}.sectionhead p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.pathgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.path{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px}.path .icon{font-size:27px}.path h3{font:800 19px Manrope;color:var(--navy);margin:10px 0 7px}.path p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 14px}.path a,.employer a{display:inline-block;text-decoration:none;background:#f7f0e2;color:#73521b;padding:10px 13px;border-radius:9px;font-weight:800;font-size:13px}
+.filtersnote{margin-top:15px;background:#eef3fa;border:1px solid #dfe7f2;padding:14px 16px;border-radius:12px;color:#52617a;font-size:13px;line-height:1.65}
+.employers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.employer{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}.employer h3{font:800 17px Manrope;color:var(--navy);margin:0 0 8px}.employer p{font-size:13px;line-height:1.6;color:var(--muted);min-height:62px;margin:0 0 13px}
+footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}.foot p{font-size:12px;color:#aeb9cf}.footlinks{display:flex;gap:16px;flex-wrap:wrap}.footlinks a{font-size:12px;text-decoration:none;color:#d4dced}
+@media(max-width:760px){.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.navlinks{gap:13px}.navlinks a{font-size:12px}.searchgrid{grid-template-columns:1fr 1fr}.searchgrid .field:first-child{grid-column:1/-1}.pathgrid{grid-template-columns:1fr}.employers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><a class="brand" href="index.html">Scholar<span>Sphere</span></a><nav class="navlinks"><a href="index.html">Home</a><a href="scholarships.html">Scholarships</a><a class="active" href="jobs.html">Jobs</a></nav></div></header>
+<section class="hero"><div class="container"><div class="eyebrow">Global career opportunities</div><h1>Find work opportunities<br>around the world.</h1><p>Explore opportunities for graduates and people without a university degree. Search by country, job title, company and qualification. Always read the employer's original vacancy before applying.</p></div></section>
+<main class="container">
+<section class="searchbox" aria-label="Job search">
+<div class="searchgrid">
+<div class="field"><label for="keyword">Job title or company</label><input id="keyword" placeholder="e.g. Customer support, IBM, Driver"></div>
+<div class="field"><label for="country">Country</label><select id="country"><option value="">All countries</option><option>Nigeria</option><option>United Kingdom</option><option>Canada</option><option>United States</option><option>Germany</option><option>United Arab Emirates</option><option>Remote / Worldwide</option></select></div>
+<div class="field"><label for="education">Education</label><select id="education"><option value="">All qualifications</option><option value="degree">Degree required</option><option value="nondegree">No degree required</option></select></div>
+<div class="field"><label for="worktype">Work type</label><select id="worktype"><option value="">All work types</option><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Internship</option><option>Apprenticeship</option></select></div>
+</div><button class="searchbtn" type="button" onclick="searchEmployers()">Search opportunities</button>
+</section>
+<div class="sectionhead"><h2>Choose your opportunity path</h2><p>Separate browsing areas so people can focus on jobs that match their education and experience.</p></div>
+<section class="pathgrid">
+<article class="path"><div class="icon">🎓</div><h3>Jobs for Degree Holders</h3><p>Graduate programmes and professional roles where employers ask for a university degree or equivalent qualification.</p><a href="#employer-directory" onclick="document.getElementById('education').value='degree'">Explore degree-level employers →</a></article>
+<article class="path"><div class="icon">🛠️</div><h3>Jobs for Non-Degree Holders</h3><p>Roles that may accept secondary education, practical skills, certificates, training or relevant experience instead of a university degree.</p><a href="#employer-directory" onclick="document.getElementById('education').value='nondegree'">Explore non-degree employers →</a></article>
+</section>
+<div class="filtersnote"><strong>Important before applying:</strong> “Remote” does not automatically mean worldwide. Check the exact work location, countries accepted, education and experience requirements, work authorisation and visa support on the employer's own vacancy page. Do not pay anyone to obtain a job or an interview.</div>
+<div class="sectionhead" id="employer-directory"><h2>Official employer career pages</h2><p>These are starting points to search vacancies on employer websites. They are not promises that a vacancy is open in every country.</p></div>
+<section class="employers" id="employer-results">
+<article class="employer" data-name="IBM" data-country="Remote / Worldwide" data-education="degree nondegree" data-worktype="Full-time Internship Apprenticeship"><h3>IBM Careers</h3><p>Explore professional, entry-level, internship and apprenticeship opportunities. Some apprenticeship paths may not require a degree.</p><a href="https://www.ibm.com/careers" target="_blank" rel="noopener">Official IBM careers →</a></article>
+<article class="employer" data-name="Concentrix" data-country="Global" data-education="degree nondegree" data-worktype="Full-time Part-time"><h3>Concentrix Careers</h3><p>Search customer experience, support, technology and business roles by location and job category.</p><a href="https://jobs.concentrix.com/" target="_blank" rel="noopener">Official careers →</a></article>
+<article class="employer" data-name="Foundever" data-country="Global" data-education="degree nondegree" data-worktype="Full-time Part-time"><h3>Foundever Careers</h3><p>Browse customer service and business support vacancies and check each role's location and requirements.</p><a href="https://jobs.foundever.com/" target="_blank" rel="noopener">Official careers →</a></article>
+<article class="employer" data-name="Gates Foundation" data-country="United States United Kingdom Nigeria Germany" data-education="degree" data-worktype="Full-time"><h3>Gates Foundation Careers</h3><p>Professional roles across its global offices. Review the experience and work-authorisation requirements for each vacancy.</p><a href="https://www.gatesfoundation.org/about/careers" target="_blank" rel="noopener">Official careers →</a></article>
+<article class="employer" data-name="Clarksons" data-country="United Kingdom Global" data-education="degree nondegree" data-worktype="Full-time Internship Apprenticeship"><h3>Clarksons Careers</h3><p>Explore graduate and early-career routes. Some trainee programmes state that a degree is not a fixed requirement; check current openings.</p><a href="https://www.clarksons.com/careers/" target="_blank" rel="noopener">Official careers →</a></article>
+</section>
+<p id="no-results" hidden style="padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)">No employer pages match these filters. Try a broader search.</p>
+</main>
+<footer><div class="container foot"><div><a class="brand" href="index.html" style="color:white">Scholar<span>Sphere</span></a><p>Scholarships and global career opportunities.</p></div><div class="footlinks"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p>© 2026 ScholarSphere</p></div></footer>
+<script>
+function searchEmployers(){const q=document.getElementById('keyword').value.trim().toLowerCase(),c=document.getElementById('country').value.toLowerCase(),e=document.getElementById('education').value,w=document.getElementById('worktype').value.toLowerCase();let n=0;document.querySelectorAll('.employer').forEach(card=>{const ok=(!q||(card.dataset.name+' '+card.innerText).toLowerCase().includes(q))&&(!c||(card.dataset.country||'').toLowerCase().includes(c))&&(!e||(card.dataset.education||'').includes(e))&&(!w||(card.dataset.worktype||'').toLowerCase().includes(w));card.hidden=!ok;if(ok)n++});document.getElementById('no-results').hidden=n>0}
+document.getElementById('keyword').addEventListener('keydown',e=>{if(e.key==='Enter')searchEmployers()});
+</script>
+</body></html>
