@@ -59,6 +59,23 @@ body{background:#f4f7fb;font-family:'DM Sans',Arial,sans-serif}.hero{padding:25p
 .grid .card:nth-child(5n+3):before{background-image:url('https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1000&q=80')}
 .grid .card:nth-child(5n+4):before{background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80')}
 .grid .card:nth-child(5n):before{background-image:url('https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1000&q=80')}
+
+/* ScholarSphere unified opportunity-card system */
+.card,.jobcard,.jobcategory,.path{border:1px solid #e5eaf2;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 24px #1023420a;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.jobcard:hover,.jobcategory:hover,.path:hover{transform:translateY(-3px);box-shadow:0 15px 32px #10234212}
+.ss-visual{height:148px;overflow:hidden;background:#e9eef5;margin:0 0 17px;border-radius:12px;position:relative}
+.ss-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.card{padding:18px}
+.card .ss-visual{margin:-1px -1px 17px;border-radius:13px}
+.jobphoto,.card-photo{height:156px!important;min-height:156px!important;background-size:cover!important;background-position:center!important;border-radius:13px 13px 0 0!important;display:block!important}
+.jobcard{padding:15px!important}
+.jobcard .jobphoto{margin:-15px -15px 16px!important;width:calc(100% + 30px)!important}
+.jobcategory{padding:0 0 17px!important}
+.jobcategory .emoji{margin:14px 16px 7px!important}
+.jobcategory h3,.jobcategory p,.jobcategory small{margin-left:16px!important;margin-right:16px!important}
+.path{padding:18px}
+@media(max-width:700px){.ss-visual{height:120px}.jobphoto,.card-photo{height:128px!important;min-height:128px!important}}
+
 </style>
 </head>
 <body>
@@ -765,5 +782,26 @@ onAuthStateChanged(auth,async user=>{
   runFilter();
  }
 });</script>
+
+<script>
+(function(){
+ const photos={
+  scholarship:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
+  internship:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80",
+  course:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"
+ };
+ function addVisuals(){
+  document.querySelectorAll("#cards > .card").forEach(function(card){
+   if(card.querySelector(".ss-visual"))return;
+   const title=card.querySelector("h2,h3");
+   const kind=location.pathname.indexOf("internships")>-1?"internship":location.pathname.indexOf("courses")>-1?"course":"scholarship";
+   const box=document.createElement("div");box.className="ss-visual";
+   const img=document.createElement("img");img.src=photos[kind];img.alt=kind==="scholarship"?"University campus and study environment":kind==="internship"?"Professional internship and teamwork environment":"Online learning and digital skills environment";img.loading="lazy";
+   box.appendChild(img);card.insertBefore(box,card.firstChild);
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addVisuals);else addVisuals();
+})();
+</script>
 </body>
 </html>
