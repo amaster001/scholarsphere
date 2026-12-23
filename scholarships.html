@@ -388,7 +388,7 @@ onAuthStateChanged(auth,async user=>{
    card.innerHTML='<div class="card-head"><span class="country">'+countryFlag(data.country)+' '+escapeHTML(data.country||'International')+'</span><span class="funding">'+escapeHTML(data.fundingText||'Funding details on official page')+'</span></div>'+
     '<h2>'+escapeHTML(data.title||'Scholarship')+'</h2><p class="provider">'+escapeHTML(data.provider||'Official provider')+'</p>'+
     '<div class="levels">'+levels.map(level=>'<span>'+escapeHTML(level)+'</span>').join('')+'</div>'+
-    '<div class="quick"><div><b>Deadline</b><span>'+escapeHTML(data.deadline||'Check official page')+'</span></div><div><b>Study level</b><span>'+escapeHTML(data.level||'Check official page')+'</span></div></div>'+
+    '<div class="quick"><div><b>Deadline</b><span>'+escapeHTML(data.deadline||'Check official page')+'</span></div><div><b>Study level</b><span>'+escapeHTML(data.level||'Check official page')+'</span></div><div><b>Scholarship provider</b><span>'+escapeHTML(data.provider||'Official provider')+'</span></div><div><b>Funding category</b><span>'+escapeHTML(data.fundingText||'Check official page')+'</span></div></div>'+
     '<details><summary>View full scholarship details</summary><div class="full">'+
     '<h3>Benefits and coverage</h3><p>'+escapeHTML(data.benefits||'Check the official provider page.')+'</p>'+
     '<h3>Eligibility</h3><p>'+escapeHTML(data.eligibility||'Check the official provider page.')+'</p>'+
