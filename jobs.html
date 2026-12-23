@@ -234,11 +234,11 @@ const params=new URLSearchParams(location.search);if(params.has('education'))edu
  "Kitchen Assistant":"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80",
  "Hotel Housekeeping":"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
  "Farm & Harvest":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
- "Retail Assistant":"https://images.unsplash.com/photo- retail"
+ "Retail Assistant":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
  };
  document.querySelectorAll(".jobcategory").forEach(function(card){
   if(card.querySelector(".category-photo"))return;
-  const name=card.querySelector("h3")?.textContent.trim();const src=pics[name];if(!src||src.endsWith("photo- retail"))return;
+  const name=card.querySelector("h3")?.textContent.trim();const src=pics[name];if(!src)return;
   const box=document.createElement("div");box.className="category-photo";box.style.backgroundImage="url('"+src+"')";
   card.insertBefore(box,card.firstChild);
  });
