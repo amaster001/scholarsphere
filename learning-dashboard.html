@@ -7,7 +7,7 @@
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:1fr}.hero{padding:23px 19px}.course{padding:16px}}
 </style></head><body>
 <header><a class="logo" href="dashboard.html">Scholar<span>Sphere</span></a><a href="academy.html" style="font-size:12px;font-weight:800;color:#102342">← Academy</a></header>
-<main><section class="hero"><span class="eyebrow">YOUR LEARNING SPACE</span><h1>My Learning Dashboard</h1><p>Track your Academy lessons, quizzes, practical projects and course certificates. Your progress is read from the learning records saved in this browser.</p><div class="actions"><a class="btn" href="academy.html">Continue learning →</a><a class="btn alt" href="certificates.html">My certificates</a></div></section>
+<main><section class="hero"><span class="eyebrow">YOUR LEARNING SPACE</span><h1>My Learning Dashboard</h1><p>Track your Academy lessons, quizzes, practical projects and course certificates. Your progress is read from the learning records saved in this browser.</p><div id="academyCloudStatus" role="status" aria-live="polite" style="margin-top:12px;font-size:11px;font-weight:700;color:#ffe0ad">Checking cloud sync…</div><div class="actions"><a class="btn" href="academy.html">Continue learning →</a><a class="btn alt" href="certificates.html">My certificates</a></div></section>
 <section class="stats" aria-label="Learning summary"><div class="stat"><small>Courses started</small><b id="started">0</b></div><div class="stat"><small>Lessons completed</small><b id="lessons">0 / 9</b></div><div class="stat"><small>Quizzes passed</small><b id="quizzes">0 / 3</b></div><div class="stat"><small>Projects completed</small><b id="projects">0 / 3</b></div></section>
 <div class="head"><h2>Course progress</h2><p>Open a course to continue from the Academy.</p></div><section class="course-grid" id="courseGrid" aria-live="polite"></section>
 <div class="head"><h2>Certificates</h2><p>Your course-completion certificates recorded on this device.</p></div><section class="panel" id="certificatePanel"></section>
@@ -23,4 +23,48 @@ document.getElementById("courseGrid").innerHTML=courses.map(c=>{const n=Array.is
 document.getElementById("started").textContent=started;document.getElementById("lessons").textContent=total+" / 9";document.getElementById("quizzes").textContent=passed+" / 3";document.getElementById("projects").textContent=projects+" / 3";
 document.getElementById("certificatePanel").innerHTML=certs.length?certs.map(c=>'<div style="padding:10px 0;border-bottom:1px solid #e5eaf1"><b style="color:#102342;font-size:13px">'+esc(c.course||"Academy course")+'</b><p class="sub">Issued to '+esc(c.name||"Learner")+' · '+esc(c.issued||"Date unavailable")+' · ID: '+esc(c.id||"")+'</p></div>').join(""):'<p class="sub">No certificates recorded yet. Complete all three lessons and pass a course quiz, then visit My certificates.</p>';}
 render();
-</script></body></html>
+</script><script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const academyKeys=["ssAcademyProgress_v1","ssAcademyQuizPassed_v1","ssAcademyProjectDone_v1","ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1","ssAcademyCertificates_v1"];
+const statusEl=document.getElementById("academyCloudStatus");
+let uid=null,ref=null,unsubscribe=null,saveTimer=null,ready=false,writing=false;
+function status(message,ok){if(statusEl){statusEl.textContent=message;statusEl.style.color=ok?"#d8f5e5":"#ffe0ad";}}
+function readLocal(){const out={};academyKeys.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)out[k]=JSON.parse(v)}catch(e){}});return out;}
+function writeLocal(data){academyKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data,k)){try{localStorage.setItem(k,JSON.stringify(data[k]))}catch(e){}}});}
+function mergeData(cloud,local){
+ const out={...cloud,...local};
+ const pk="ssAcademyProgress_v1",qk="ssAcademyQuizPassed_v1",dk="ssAcademyProjectDone_v1",ck="ssAcademyCertificates_v1";
+ const p={...(cloud[pk]||{}),...(local[pk]||{})};Object.keys(p).forEach(k=>p[k]=Array.from(new Set([...(cloud[pk]?.[k]||[]),...(local[pk]?.[k]||[])])));if(Object.keys(p).length)out[pk]=p;
+ [qk,dk].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};Object.keys(m).forEach(id=>m[id]=!!((cloud[k]||{})[id]||(local[k]||{})[id]));if(Object.keys(m).length)out[k]=m;});
+ const certs=[...(Array.isArray(cloud[ck])?cloud[ck]:[]),...(Array.isArray(local[ck])?local[ck]:[])];const byCourse=new Map();certs.forEach(c=>{if(c&&c.courseId&&!byCourse.has(c.courseId))byCourse.set(c.courseId,c)});if(byCourse.size)out[ck]=Array.from(byCourse.values());
+ ["ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1"].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};if(Object.keys(m).length)out[k]=m;});
+ return out;
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+async function upload(){if(!uid||!ready||writing)return;const data=readLocal();writing=true;try{await setDoc(ref,{academyData:data,academyUpdatedAt:serverTimestamp()},{merge:true});status("✓ Progress saved to your ScholarSphere cloud account.",true);}catch(e){console.error("Academy cloud save failed",e);status("Cloud save failed. Your progress is still saved on this device.",false);}finally{writing=false;}}
+function scheduleSave(){if(!uid||!ready)return;clearTimeout(saveTimer);status("Saving your learning progress to cloud…",true);saveTimer=setTimeout(upload,650);}
+window.academyCloudSave=scheduleSave;
+window.addEventListener("academy-data-changed",scheduleSave);
+onAuthStateChanged(auth,async user=>{
+ if(unsubscribe){unsubscribe();unsubscribe=null;}uid=user?.uid||null;ready=false;
+ if(!user){statusEl?.classList.remove("cloud-ok");status("Sign in to sync your learning across devices. Local saving remains available.",false);return;}
+ ref=doc(db,"users",user.uid);
+ try{
+  const snap=await getDoc(ref);const cloud=snap.exists()?(snap.data().academyData||{}):{};const merged=mergeData(cloud,readLocal());writeLocal(merged);
+  await setDoc(ref,{academyData:merged,academyUpdatedAt:serverTimestamp()},{merge:true});
+  ready=true;status("✓ Cloud sync is connected for this account.",true);
+  if(typeof render==="function")render();
+  if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  unsubscribe=onSnapshot(ref,s=>{
+   if(!s.exists())return;const remote=s.data().academyData||{},local=readLocal(),combined=mergeData(remote,local);
+   if(!same(combined,local))writeLocal(combined);
+   if(!same(combined,remote))scheduleSave();
+   if(typeof render==="function")render();
+   if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  },err=>{console.error("Academy cloud listener failed",err);status("Cloud sync paused. Your local progress is safe.",false);});
+ }catch(e){console.error("Academy cloud setup failed",e);status("Could not connect to cloud storage. Your local progress is safe; check your account or try again.",false);}
+});
+</script>
+</body></html>
