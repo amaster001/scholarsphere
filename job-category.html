@@ -18,6 +18,12 @@ main{padding:24px 0 60px}.toolbar{background:#fff;border:1px solid var(--line);b
 .note{margin:18px 0;background:#eef3fa;border:1px solid #dfe7f2;padding:14px 16px;border-radius:11px;color:#52617a;font-size:11px;line-height:1.7}.note strong{color:var(--navy)}
 footer{background:#0b1530;color:#c2cce0;padding:25px 0}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.foot p{font-size:11px;color:#aeb9cf}
 @media(max-width:700px){.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.toolbar button{height:42px}.cards{grid-template-columns:1fr}.navlinks{gap:9px}.navlinks a{font-size:10px}.brand{font-size:20px}.facts{grid-template-columns:1fr 1fr}}
+
+/* ScholarSphere category photo cards */
+#cards .card{overflow:hidden;padding:0 18px 18px}
+#cards .card-photo{height:150px;margin:0 -18px 17px;background-size:cover;background-position:center;border-radius:14px 14px 0 0}
+.hero{background-image:linear-gradient(110deg,#0b1c38ed,#1d416fd6),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover}
+@media(max-width:640px){#cards .card-photo{height:135px}}
 </style>
 </head>
 <body>
@@ -103,6 +109,16 @@ document.getElementById('page-description').textContent=item.description+' Each 
 document.getElementById('results-title').textContent=category+' opportunities';
 document.getElementById('category-nav').innerHTML=order.map(name=>'<a '+(name===category?'class="active" ':'')+'href="job-category.html?category='+encodeURIComponent(name)+'">'+DATA[name].icon+' '+name+'</a>').join('');
 function countryFlag(name){const flags={'Nigeria':'🇳🇬','Netherlands':'🇳🇱','Spain':'🇪🇸','Portugal':'🇵🇹','United Kingdom':'🇬🇧','United States':'🇺🇸','Australia':'🇦🇺','Kenya':'🇰🇪','Global / multiple countries':'🌍','Multiple countries':'🌍'};return flags[name]||'🌍'}
+const categoryPhotos={
+"Cleaner":"https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80",
+"Driver":"https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=80",
+"Warehouse & Packing":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80",
+"Factory Worker":"https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=80",
+"Kitchen Assistant":"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+"Hotel Housekeeping":"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80",
+"Farm & Harvest":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80",
+"Retail Assistant":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80"
+};
 function render(){
  const q=document.getElementById('search').value.trim().toLowerCase(),c=document.getElementById('country').value.toLowerCase(),t=document.getElementById('type').value;
  const filtered=item.items.filter(x=>(!q||x.slice(0,6).join(' ').toLowerCase().includes(q))&&(!c||x[2].toLowerCase().includes(c))&&(!t||(t==='vacancy'?x[1].toLowerCase().includes('specific')||x[1].toLowerCase().includes('recruitment advert'):!x[1].toLowerCase().includes('specific'))));
@@ -111,7 +127,7 @@ function render(){
  document.getElementById('cards').innerHTML=filtered.map(x=>{
  const isVac=x[1].toLowerCase().includes('specific')||x[1].toLowerCase().includes('recruitment advert');
  const facts=[['Country',countryFlag(x[2])+' '+x[2]],['City / location',x[3]],['Qualifications / experience',x[5]],['Salary',x[6]],['Language',x[7]],['Accommodation',x[8]],['Travel support',x[9]],['Visa / age / deadline',x[10]]];
- return '<article class="card"><div class="cardhead"><div><h3>'+x[0]+'</h3><div class="company">'+x[2]+' · '+x[3]+'</div></div><span class="kind '+(isVac?'vacancy':'')+'">'+x[1]+'</span></div><p class="description">'+x[4]+'</p><div class="facts">'+facts.map(f=>'<div class="fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div><div class="caution">Important: '+x[10]+' Visa sponsorship is not assumed unless the employer explicitly confirms it. Confirm minimum age and legal work authorisation before any application.</div><a class="apply" href="'+x[11]+'" target="_blank" rel="noopener">Open official employer page →</a></article>';
+ return '<article class="card"><div class="card-photo" role="img" aria-label="'+category+' work environment" style="background-image:url('+ (categoryPhotos[category]||categoryPhotos.Driver) +')"></div><div class="cardhead"><div><h3>'+x[0]+'</h3><div class="company">'+x[2]+' · '+x[3]+'</div></div><span class="kind '+(isVac?'vacancy':'')+'">'+x[1]+'</span></div><p class="description">'+x[4]+'</p><div class="facts">'+facts.map(f=>'<div class="fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div><div class="caution">Important: '+x[10]+' Visa sponsorship is not assumed unless the employer explicitly confirms it. Confirm minimum age and legal work authorisation before any application.</div><a class="apply" href="'+x[11]+'" target="_blank" rel="noopener">Open official employer page →</a></article>';
  }).join('');
 }
 ['search','country','type'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
