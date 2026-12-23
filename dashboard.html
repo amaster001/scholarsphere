@@ -129,7 +129,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <a class="side-link" href="scholarships.html?type=full"><span class="side-icon">✦</span>Fully funded</a>
 <a class="side-link" href="scholarships.html?type=partial"><span class="side-icon">◈</span>Partial funding</a>
 <a class="side-link" href="scholarships.html?filter=saved"><span class="side-icon">♡</span>Saved opportunities</a>
-<a class="side-link" id="adminSideLink" href="admin.html" style="display:none"><span class="side-icon">⚙</span>Admin Dashboard</a>
+<a class="side-link" id="adminSideLink" href="admin.html" hidden style="display:none!important"><span class="side-icon">⚙</span>Admin Dashboard</a>
 <div class="side-label" style="margin-top:14px">YOUR ACCOUNT</div>
 <a class="side-link" href="javascript:void(0)" onclick="openProfile()"><span class="side-icon">◉</span>My profile</a>
 
@@ -148,7 +148,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <a class="action-card" href="scholarships.html?type=partial"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">FUNDING</span></div><div class="action-icon">◈</div><h3>Partial funding</h3><p>Explore scholarships with partial financial support.</p><span class="action-arrow">View opportunities →</span></a>
 <a class="action-card" href="scholarships.html?filter=saved"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758876016678-9e412ab12d9c?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">BOOKMARKS</span></div><div class="action-icon">♡</div><h3>Saved opportunities</h3><p>Return to scholarship listings you have saved.</p><span class="action-arrow">View saved →</span></a>
 <a class="action-card" href="javascript:void(0)" onclick="openProfile()"><div class="card-visual"><img src="https://images.unsplash.com/photo-1758685848208-e108b6af94cc?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">ACCOUNT</span></div><div class="action-icon">◉</div><h3>My profile</h3><p>Review your account details and update your preferences.</p><span class="action-arrow">Manage profile →</span></a>
-<a class="action-card" id="adminActionCard" href="admin.html" style="display:none"><div class="card-visual"><img src="https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">ADMIN</span></div><div class="action-icon">⚙</div><h3>Admin Dashboard</h3><p>Manage and review ScholarSphere platform operations.</p><span class="action-arrow">Open admin workspace →</span></a>
+<a class="action-card" id="adminActionCard" href="admin.html" hidden style="display:none!important"><div class="card-visual"><img src="https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="visual-tag">ADMIN</span></div><div class="action-icon">⚙</div><h3>Admin Dashboard</h3><p>Manage and review ScholarSphere platform operations.</p><span class="action-arrow">Open admin workspace →</span></a>
 
 
 <a class="action-card" href="fellowships.html"><div class="card-visual"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Young people taking part in an international exchange" loading="lazy"><span class="visual-tag">GLOBAL EXCHANGE</span></div><div class="action-icon">🌐</div><h3>Fellowships &amp; Exchange</h3><p>Discover youth exchanges, leadership fellowships and professional development programmes.</p><span class="action-arrow">Explore fellowships →</span></a>
@@ -214,8 +214,8 @@ onAuthStateChanged(auth, async (user) => {
  if (user.uid === "SRdYpJrq5RaOe4N3qAEXrOoRXkm2") {
    const side = document.getElementById("adminSideLink");
    const card = document.getElementById("adminActionCard");
-   if (side) side.style.display = "flex";
-   if (card) card.style.display = "flex";
+   if (side) { side.hidden = false; side.style.setProperty("display", "flex", "important"); }
+   if (card) { card.hidden = false; card.style.setProperty("display", "flex", "important"); }
  }
  document.body.style.visibility = "visible";
 });
