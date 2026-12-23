@@ -42,6 +42,8 @@ main{padding:24px 0 60px}.toolbar{background:#fff;border:1px solid var(--line);b
 .path{padding:18px}
 @media(max-width:700px){.ss-visual{height:120px}.jobphoto,.card-photo{height:128px!important;min-height:128px!important}}
 
+/* Keep filtered cards hidden even when card CSS defines display:flex/grid. */
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -94,7 +96,7 @@ main{padding:24px 0 60px}.toolbar{background:#fff;border:1px solid var(--line);b
 <script>
 const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),country=document.getElementById('country'),support=document.getElementById('support'),count=document.getElementById('count'),empty=document.getElementById('empty');
 function filterCards(){const q=search.value.trim().toLowerCase(),c=country.value,s=support.value;let shown=0;cards.forEach(card=>{const matchQ=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q),matchC=!c||card.dataset.country===c,matchS=!s||card.dataset.support===s,show=matchQ&&matchC&&matchS;card.hidden=!show;if(show)shown++});count.textContent=shown+' programme pages';empty.hidden=shown!==0}
-[search,country,support].forEach(el=>el.addEventListener('input',filterCards));document.getElementById('clear').addEventListener('click',()=>{search.value='';country.value='';support.value='';filterCards()});filterCards();
+search.addEventListener('input',filterCards);search.addEventListener('search',filterCards);[country,support].forEach(el=>el.addEventListener('change',filterCards));document.getElementById('clear').addEventListener('click',()=>{search.value='';country.value='';support.value='';filterCards()});filterCards();
 </script>
 
 <script>
