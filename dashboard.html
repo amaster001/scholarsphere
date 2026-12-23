@@ -67,6 +67,49 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 /* Clean card layout: image, icon, title, description and action each have their own space. */
 .action-card{overflow:hidden;border-radius:18px}
 .card-visual{flex:0 0 auto}
+
+/* Mobile sidebar visibility fix: override the later mobile .sidebar{display:none} rule */
+@media(max-width:800px){
+  .layout{display:block!important}
+  #scholarSidebar.sidebar{
+    display:block!important;
+    position:fixed!important;
+    left:0!important;
+    top:68px!important;
+    bottom:0!important;
+    width:min(300px,86vw)!important;
+    height:auto!important;
+    overflow-y:auto!important;
+    z-index:42!important;
+    background:#fff!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:translateX(-105%);
+    padding:18px!important;
+  }
+  body.mobile-sidebar-open #scholarSidebar.sidebar{
+    display:block!important;
+    transform:translateX(0)!important;
+  }
+  #scholarSidebar .side-label,
+  #scholarSidebar .side-note{display:block!important}
+  #scholarSidebar .side-link{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    color:#52627c!important;
+    font-size:13px!important;
+    line-height:1.4!important;
+    min-height:43px;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #scholarSidebar .side-link.active{background:#edf2fa!important;color:#14264b!important}
+  #scholarSidebar .side-icon{display:inline-block!important;width:21px!important;font-size:17px!important}
+  #sidebarScrim{z-index:41!important}
+}
+
 </style>
 </head>
 <body>
