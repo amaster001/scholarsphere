@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102342">
+<title>Fellowships & Exchange Programmes | ScholarSphere</title>
+<meta name="description" content="Explore international fellowships, youth exchanges and professional exchange programmes. Check eligibility, funding, deadlines and official programme sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.container{width:min(1120px,calc(100% - 30px));margin:auto}
+.hero{background:linear-gradient(110deg,#0b1c38ed,#1d416fdc),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:27px 0 66px}
+.back{display:inline-flex;color:#f6dfaa;text-decoration:none;border:1px solid #ffffff38;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#f3d99f;text-transform:uppercase;margin-top:27px}
+h1{font:800 clamp(30px,5vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-1.4px;margin:10px 0}
+.hero p{max-width:770px;color:#d6e0f0;line-height:1.75;font-size:14px;margin:0}
+main{padding:24px 0 60px}.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#59677d;font-size:12px;line-height:1.75;margin-top:-42px;position:relative;box-shadow:0 12px 32px #10234212}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:22px 0 12px}
+.toolbar input,.toolbar select{width:100%;height:45px;border:1px solid #dce3ed;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font:inherit;font-size:12px;min-width:0}
+.toolbar button{border:0;border-radius:10px;background:var(--gold);padding:0 17px;font-weight:800;color:#18263d;cursor:pointer}
+.count{font-size:12px;color:var(--muted);margin:13px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 25px #14294a08;min-width:0}
+.cover{height:135px;background:linear-gradient(120deg,#17345c,#41638c);display:flex;align-items:flex-end;padding:15px;color:#fff;font:800 14px Manrope;letter-spacing:.2px;position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07162dbb,transparent 75%)}
+.cover span{position:relative;z-index:1}
+.content{padding:19px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.tag{font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:7px;padding:7px 9px;background:#edf2f8;color:#53617a}
+.status{font-size:9px;font-weight:800;border-radius:7px;padding:7px 9px;background:#fff1df;color:#8a5b16}
+.status.open{background:#e8f5ed;color:#17633f}
+h2{font:800 18px/1.35 Manrope;color:var(--navy);margin:13px 0 5px}
+.provider{font-size:11px;color:var(--muted);margin:0}
+.desc{font-size:12px;line-height:1.75;color:#56657b;margin:13px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fact{background:#f7f9fc;border:1px solid #edf1f6;border-radius:9px;padding:10px;min-width:0}
+.fact b{display:block;font-size:9px;color:#8792a3;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.fact span{font-size:11px;line-height:1.5;color:#35445c;display:block}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;list-style:none;color:var(--navy);font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font-size:18px;color:#8b6b24}details[open] summary:after{content:"−"}
+.full{padding-top:9px}.full h3{font-size:12px;color:var(--navy);margin:13px 0 5px}.full p,.full li{font-size:11px;line-height:1.75;color:#56637a}.full ul{padding-left:18px;margin:5px 0}
+.notice{background:#fff7e8;border:1px solid #f1e4c7;border-radius:9px;padding:10px 12px;color:#76551e;font-size:11px;line-height:1.7;margin-top:12px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.link{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 12px;border-radius:9px;font-size:11px;font-weight:800}.link.alt{background:#edf2f8;color:var(--navy)}
+.empty{background:#fff;border:1px dashed #cbd4e2;padding:24px;text-align:center;color:var(--muted);border-radius:12px}
+.note{margin:18px 0;background:#eef3fa;border:1px solid #dfe7f2;padding:14px 16px;border-radius:11px;color:#52617a;font-size:11px;line-height:1.7}.note strong{color:var(--navy)}
+footer{background:#0b1530;color:#c2cce0;padding:25px 0}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.brand{font:800 21px Manrope;color:#fff;text-decoration:none}.brand span{color:var(--gold)}.foot p{font-size:11px;color:#aeb9cf}
+[hidden]{display:none!important}
+@media(max-width:700px){.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.toolbar button{height:43px}.cards{grid-template-columns:1fr}.hero{padding-bottom:58px}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="container">
+<a class="back" href="index.html">← Back to Home</a>
+<div class="eyebrow">Global learning, leadership & mobility</div>
+<h1>Fellowships & Exchange Programmes</h1>
+<p>Discover leadership fellowships, professional development programmes and international youth exchanges. Review who can participate, what support is available and how to reach the official programme source.</p>
+</div></header>
+<main class="container">
+<div class="intro"><strong>How this section works:</strong> ScholarSphere is an independent information directory, not a fellowship provider or travel agency. Some programmes accept individual applications; others require a school, youth group or partner organisation to apply. A programme page is not proof that recruitment is currently open.</div>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search programme, country, age, topic or provider" aria-label="Search fellowships and exchanges">
+<select id="country" aria-label="Filter by host country"><option value="">All host destinations</option><option value="United States">United States</option><option value="Multiple">Multiple countries</option></select>
+<select id="type" aria-label="Filter by programme type"><option value="">All programme types</option><option value="Youth Exchange">Youth exchange</option><option value="Youth Fellowship">Youth fellowship</option><option value="Professional Fellowship">Professional fellowship</option></select>
+<button id="clear" type="button">Clear filters</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<section class="cards" id="cards">
+<article class="card" data-name="Erasmus Plus Youth Exchanges European Commission youth 13 30 travel activity support Europe international group" data-country="Multiple" data-type="Youth Exchange">
+<div class="cover" style="background:linear-gradient(120deg,#17436b,#3b7b8e),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80') center/cover"><span>EUROPEAN UNION · YOUTH MOBILITY</span></div>
+<div class="content"><div class="top"><span class="tag">Youth exchange · Group-based</span><span class="status open">Programme framework</span></div>
+<h2>Erasmus+ Youth Exchanges</h2><p class="provider">European Commission · Erasmus+</p>
+<p class="desc">Short international group exchanges where young people learn through workshops, discussions, creative activities and intercultural projects. Activities usually last 5–21 days, excluding travel.</p>
+<div class="facts"><div class="fact"><b>Participant age</b><span>13–30 years</span></div><div class="fact"><b>Duration</b><span>5–21 activity days</span></div><div class="fact"><b>Support</b><span>Eligible travel and activity costs supported through the project grant</span></div><div class="fact"><b>How to join</b><span>Find a participating youth organisation or an approved project</span></div></div>
+<details><summary>View full programme details</summary><div class="full">
+<h3>Who can participate?</h3><p>Young people aged 13–30 who meet the country and project rules. The countries and partner organisations allowed depend on the specific action and project. A group leader must be at least 18.</p>
+<h3>What is funded?</h3><p>The project grant can support eligible travel, practical arrangements and activity-related costs. Exact support depends on the approved project budget and Erasmus+ rules; it is not an unrestricted cash scholarship.</p>
+<h3>How to take part</h3><ul><li>Look for a youth organisation, school or group running an approved exchange.</li><li>Ask for the project dates, partner countries, participant selection rules and what costs are covered.</li><li>Confirm parental/guardian consent and safeguarding arrangements where required for under-18 participants.</li></ul>
+<div class="notice">You do not normally submit an individual grant application directly to the European Commission. Organisations or eligible informal youth groups apply for project funding, then recruit participants.</div>
+<div class="links"><a class="link" href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/youth-exchanges-and-activities" target="_blank" rel="noopener">Official programme information ↗</a><a class="link alt" href="https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-exchanges" target="_blank" rel="noopener">Official eligibility & rules ↗</a></div>
+</div></details></div></article>
+
+<article class="card" data-name="Hurford Youth Fellows Program National Endowment for Democracy Washington DC youth democracy civic leadership" data-country="United States" data-type="Youth Fellowship">
+<div class="cover" style="background:linear-gradient(120deg,#17345c,#526e91),url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1000&q=80') center/cover"><span>WASHINGTON, D.C. · LEADERSHIP</span></div>
+<div class="content"><div class="top"><span class="tag">Youth fellowship</span><span class="status">2027 cycle closed</span></div>
+<h2>Hurford Youth Fellows Program</h2><p class="provider">National Endowment for Democracy (NED) · United States</p>
+<p class="desc">A four-month residential fellowship for emerging youth leaders working on civic participation and democratic development, including the relationship between technology and democracy.</p>
+<div class="facts"><div class="fact"><b>Age</b><span>30 years or younger</span></div><div class="fact"><b>2027 dates</b><span>1 May – 31 August 2027</span></div><div class="fact"><b>Support</b><span>Monthly living stipend, basic health cover and round-trip economy airfare</span></div><div class="fact"><b>2027 deadline</b><span>7 December 2026; recommendation letters 11 December</span></div></div>
+<details><summary>View full programme details</summary><div class="full">
+<h3>Who can apply?</h3><p>Emerging youth leaders from around the world who are 30 or younger and can demonstrate commitment to and experience in advancing youth participation in democracy. The programme particularly encourages applicants connected with civic organisations, human-rights groups and democracy initiatives.</p>
+<h3>Programme activities</h3><p>Fellows develop a project related to a democratic challenge in their country or region, take part in seminars and roundtables, and connect with civil society, academic, media and policy communities.</p>
+<h3>Funding</h3><p>The official programme describes a monthly living stipend, basic health insurance and round-trip economy-class travel to Washington, D.C. Confirm all terms in the current call.</p>
+<div class="notice">The 2027 application and recommendation-letter deadlines have passed. This listing is for programme research; check NED for a future call. Do not treat it as currently open.</div>
+<div class="links"><a class="link" href="https://www.ned.org/fellowships/hurford-youth-fellows-program/" target="_blank" rel="noopener">Official fellowship page ↗</a></div>
+</div></details></div></article>
+
+<article class="card" data-name="Mandela Washington Fellowship Young African Leaders Initiative Africa leadership business civic engagement public management" data-country="United States" data-type="Youth Fellowship">
+<div class="cover" style="background:linear-gradient(120deg,#17345c,#527b70),url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80') center/cover"><span>UNITED STATES · AFRICAN LEADERS</span></div>
+<div class="content"><div class="top"><span class="tag">African youth fellowship</span><span class="status">2027 cycle closed</span></div>
+<h2>Mandela Washington Fellowship</h2><p class="provider">U.S. Department of State · Young African Leaders Initiative</p>
+<p class="desc">A six-week leadership institute at a U.S. college or university, with tracks in business, civic engagement and public management, plus possible professional development opportunities.</p>
+<div class="facts"><div class="fact"><b>Age</b><span>25–35 years</span></div><div class="fact"><b>Who</b><span>Eligible citizens and residents of Sub-Saharan African countries</span></div><div class="fact"><b>Duration</b><span>Six-week institute</span></div><div class="fact"><b>2027 status</b><span>Applications closed</span></div></div>
+<details><summary>View full programme details</summary><div class="full">
+<h3>Who can apply?</h3><p>Accomplished young African leaders aged 25–35 who are citizens and residents of eligible Sub-Saharan African countries and meet the programme's other requirements. Applicants need a record of leadership and positive community impact.</p>
+<h3>Programme components</h3><p>Fellows attend a six-week institute hosted by a U.S. college or university. Some fellows may later apply for a professional development experience with a U.S. organisation.</p>
+<h3>Funding and application</h3><p>Review the official programme page and application instructions for the current cycle's travel, accommodation and other support terms. The 2027 application cycle is closed.</p>
+<div class="notice">This is a competitive leadership programme, not an undergraduate scholarship. It is not open to applicants outside the stated age range.</div>
+<div class="links"><a class="link" href="https://www.mandelawashingtonfellowship.org/about/" target="_blank" rel="noopener">Official fellowship page ↗</a><a class="link alt" href="https://exchanges.state.gov/non-us/program/mandela-washington-fellowship-young-african-leaders/applying.html" target="_blank" rel="noopener">Official eligibility ↗</a></div>
+</div></details></div></article>
+
+<article class="card" data-name="Hubert H Humphrey Fellowship professional mid career development United States technology policy management public service" data-country="United States" data-type="Professional Fellowship">
+<div class="cover" style="background:linear-gradient(120deg,#17345c,#8a7957),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80') center/cover"><span>UNITED STATES · PROFESSIONAL DEVELOPMENT</span></div>
+<div class="content"><div class="top"><span class="tag">Professional fellowship</span><span class="status">2027–28 Nigeria call closed</span></div>
+<h2>Hubert H. Humphrey Fellowship</h2><p class="provider">U.S. Department of State · Administered by IIE</p>
+<p class="desc">A ten-month non-degree professional enrichment programme for experienced professionals, combining graduate-level coursework, leadership development and professional collaboration.</p>
+<div class="facts"><div class="fact"><b>Experience</b><span>At least 5 years full-time professional experience</span></div><div class="fact"><b>Education</b><span>First university degree required</span></div><div class="fact"><b>Support</b><span>Tuition, living allowance, travel, books and limited health cover</span></div><div class="fact"><b>Nigeria 2027–28</b><span>Deadline was 31 July 2026</span></div></div>
+<details><summary>View full programme details</summary><div class="full">
+<h3>Who can apply?</h3><p>Applicants generally need a bachelor's-level first university degree, at least five years of full-time professional experience after that degree, leadership or policy responsibilities, and English proficiency. Country-specific requirements apply.</p>
+<h3>Programme and support</h3><p>The programme lasts about ten months and is non-degree. The Nigeria call listed tuition and fees, a living allowance, round-trip airfare, books and supplies, a computer subsidy, professional development funding and limited health coverage.</p>
+<h3>Nigeria application status</h3><p>The U.S. Embassy in Nigeria published the 2027–2028 call with a deadline of 31 July 2026. That cycle is closed; monitor the U.S. Embassy Nigeria page for a later call.</p>
+<div class="notice">This is a mid-career professional programme, not a route for current secondary-school students or recent school leavers.</div>
+<div class="links"><a class="link" href="https://ng.usembassy.gov/humphrey-fellowship/" target="_blank" rel="noopener">U.S. Embassy Nigeria details ↗</a><a class="link alt" href="https://exchanges.state.gov/non-us/program/hubert-h-humphrey-fellowship-program" target="_blank" rel="noopener">Official programme overview ↗</a></div>
+</div></details></div></article>
+</section>
+<p class="empty" id="empty" hidden>No programmes match these filters. Clear a filter or try another keyword.</p>
+<div class="note"><strong>Safety and verification:</strong> Always check the official host's eligibility, deadline, travel arrangements, accommodation, insurance and safeguarding rules. Under-18 participants may need parent/guardian consent and an approved adult leader. Never pay an individual who promises selection or a guaranteed visa.</div>
+</main>
+<footer><div class="container foot"><div><a class="brand" href="index.html">Scholar<span>Sphere</span></a><p>Free global opportunity discovery directory.</p></div><p>© 2026 ScholarSphere</p></div></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),country=document.getElementById('country'),type=document.getElementById('type'),count=document.getElementById('count'),empty=document.getElementById('empty');
+function filterCards(){const q=search.value.trim().toLowerCase(),c=country.value,t=type.value;let shown=0;cards.forEach(card=>{const okQ=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q),okC=!c||card.dataset.country===c,okT=!t||card.dataset.type===t,show=okQ&&okC&&okT;card.hidden=!show;if(show)shown++});count.textContent=shown+' programme'+(shown===1?'':'s')+' found';empty.hidden=shown!==0}
+[search,country,type].forEach(el=>el.addEventListener('input',filterCards));document.getElementById('clear').addEventListener('click',()=>{search.value='';country.value='';type.value='';filterCards()});filterCards();
+</script>
+</body></html>
