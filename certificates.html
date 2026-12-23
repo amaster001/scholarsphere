@@ -5,7 +5,7 @@
 </style></head><body>
 <header><b>ScholarSphere Academy</b><a href="academy.html">← Back to Academy</a></header>
 <main><section class="panel"><h1>My Academy Certificates</h1><p>Earn a certificate by completing all three lessons in a course and passing its final knowledge check. Choose a course below.</p><label for="learnerName"><b style="font-size:12px">Full name to appear on certificates</b></label><input id="learnerName" maxlength="70" placeholder="Enter your full name"><div id="courseList"></div></section>
-<div class="notice"><b>Important:</b> These are ScholarSphere Academy course-completion certificates. They are not university degrees, professional licences or government-accredited qualifications. Certificates and progress are stored in this browser on this device. Public online verification and cloud syncing are not available yet.</div><div id="certificateOutput"></div></main>
+<div id="academyCloudStatus" role="status" aria-live="polite" style="margin:12px 0;font-size:12px;font-weight:700"></div><div class="notice"><b>Important:</b> These are ScholarSphere Academy course-completion certificates. They are not university degrees, professional licences or government-accredited qualifications. Certificates and progress are stored in this browser on this device. Public online verification and cloud syncing are not available yet.</div><div id="certificateOutput"></div></main>
 <script>
 const courses=[{id:"digital",title:"Digital Literacy Basics"},{id:"web",title:"Web Development Foundations"},{id:"career",title:"Career & Job Readiness"}];
 const progressKey="ssAcademyProgress_v1",quizKey="ssAcademyQuizPassed_v1",certKey="ssAcademyCertificates_v1";
@@ -13,7 +13,51 @@ function read(key){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(
 function certs(){try{return JSON.parse(localStorage.getItem(certKey)||"[]")}catch(e){return []}}
 function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function render(){const p=read(progressKey),q=read(quizKey),list=certs();document.getElementById("courseList").innerHTML=courses.map(c=>{const ok=Array.isArray(p[c.id])&&p[c.id].length===3&&q[c.id]===true;const earned=list.find(x=>x.courseId===c.id);return '<div class="course"><span><b>'+c.title+'</b><small>'+(earned?'Certificate earned · '+earned.id:ok?'Course completed · ready for certificate':'Complete all 3 lessons and pass the final quiz')+'</small></span><button '+(!ok&&!earned?'disabled':'')+' onclick="makeCertificate(\''+c.id+'\')">'+(earned?'View / Print':'Generate certificate')+'</button></div>'}).join("")}
-function makeCertificate(id){const c=courses.find(x=>x.id===id);if(!c)return;const name=document.getElementById("learnerName").value.trim();if(name.length<2){alert("Please enter the learner's full name.");return}const p=read(progressKey),q=read(quizKey);if(!(Array.isArray(p[id])&&p[id].length===3&&q[id]===true)){alert("This course is not yet complete. Finish all lessons and pass the quiz first.");return}let list=certs(),record=list.find(x=>x.courseId===id);if(!record){record={id:"SS-A-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase(),courseId:id,course:c.title,name:name,issued:new Date().toLocaleDateString("en-GB")};list.push(record);localStorage.setItem(certKey,JSON.stringify(list))}else if(record.name!==name){alert("A certificate has already been issued for this course in this browser. The original name is retained.");}showCertificate(record)}
+function makeCertificate(id){const c=courses.find(x=>x.id===id);if(!c)return;const name=document.getElementById("learnerName").value.trim();if(name.length<2){alert("Please enter the learner's full name.");return}const p=read(progressKey),q=read(quizKey);if(!(Array.isArray(p[id])&&p[id].length===3&&q[id]===true)){alert("This course is not yet complete. Finish all lessons and pass the quiz first.");return}let list=certs(),record=list.find(x=>x.courseId===id);if(!record){record={id:"SS-A-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase(),courseId:id,course:c.title,name:name,issued:new Date().toLocaleDateString("en-GB")};list.push(record);localStorage.setItem(certKey,JSON.stringify(list));if(window.academyCloudSave)window.academyCloudSave()}else if(record.name!==name){alert("A certificate has already been issued for this course in this browser. The original name is retained.");}showCertificate(record)}
 function showCertificate(c){document.getElementById("certificateOutput").innerHTML='<section class="panel"><div class="cert"><div class="eyebrow">SCHOLARSPHERE ACADEMY</div><h2>Certificate of Completion</h2><p>This certificate is proudly presented to</p><div class="name">'+esc(c.name)+'</div><p>for successfully completing the beginner course</p><div class="course-name">'+esc(c.course)+'</div><p>and completing all lessons and the final knowledge check.</p><p>Date issued: '+esc(c.issued)+'</p><div class="id">Certificate ID: '+esc(c.id)+'</div><p class="fine">A ScholarSphere Academy course-completion record; not a university degree or government-accredited qualification.</p></div><button class="primary" style="margin-top:14px" onclick="window.print()">Print / Save as PDF</button></section>';document.getElementById("certificateOutput").scrollIntoView({behavior:"smooth"})}
 render();
-</script></body></html>
+</script><script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import { doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const academyKeys=["ssAcademyProgress_v1","ssAcademyQuizPassed_v1","ssAcademyProjectDone_v1","ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1","ssAcademyCertificates_v1"];
+const statusEl=document.getElementById("academyCloudStatus");
+let uid=null,ref=null,unsubscribe=null,saveTimer=null,ready=false,writing=false;
+function status(message,ok){if(statusEl){statusEl.textContent=message;statusEl.style.color=ok?"#d8f5e5":"#ffe0ad";}}
+function readLocal(){const out={};academyKeys.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)out[k]=JSON.parse(v)}catch(e){}});return out;}
+function writeLocal(data){academyKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(data,k)){try{localStorage.setItem(k,JSON.stringify(data[k]))}catch(e){}}});}
+function mergeData(cloud,local){
+ const out={...cloud,...local};
+ const pk="ssAcademyProgress_v1",qk="ssAcademyQuizPassed_v1",dk="ssAcademyProjectDone_v1",ck="ssAcademyCertificates_v1";
+ const p={...(cloud[pk]||{}),...(local[pk]||{})};Object.keys(p).forEach(k=>p[k]=Array.from(new Set([...(cloud[pk]?.[k]||[]),...(local[pk]?.[k]||[])])));if(Object.keys(p).length)out[pk]=p;
+ [qk,dk].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};Object.keys(m).forEach(id=>m[id]=!!((cloud[k]||{})[id]||(local[k]||{})[id]));if(Object.keys(m).length)out[k]=m;});
+ const certs=[...(Array.isArray(cloud[ck])?cloud[ck]:[]),...(Array.isArray(local[ck])?local[ck]:[])];const byCourse=new Map();certs.forEach(c=>{if(c&&c.courseId&&!byCourse.has(c.courseId))byCourse.set(c.courseId,c)});if(byCourse.size)out[ck]=Array.from(byCourse.values());
+ ["ssAcademyPractice_v1","ssAcademyProjects_v1","ssAcademyResume_v1"].forEach(k=>{const m={...(cloud[k]||{}),...(local[k]||{})};if(Object.keys(m).length)out[k]=m;});
+ return out;
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+async function upload(){if(!uid||!ready||writing)return;const data=readLocal();writing=true;try{await setDoc(ref,{academyData:data,academyUpdatedAt:serverTimestamp()},{merge:true});status("✓ Progress saved to your ScholarSphere cloud account.",true);}catch(e){console.error("Academy cloud save failed",e);status("Cloud save failed. Your progress is still saved on this device.",false);}finally{writing=false;}}
+function scheduleSave(){if(!uid||!ready)return;clearTimeout(saveTimer);status("Saving your learning progress to cloud…",true);saveTimer=setTimeout(upload,650);}
+window.academyCloudSave=scheduleSave;
+window.addEventListener("academy-data-changed",scheduleSave);
+onAuthStateChanged(auth,async user=>{
+ if(unsubscribe){unsubscribe();unsubscribe=null;}uid=user?.uid||null;ready=false;
+ if(!user){statusEl?.classList.remove("cloud-ok");status("Sign in to sync your learning across devices. Local saving remains available.",false);return;}
+ ref=doc(db,"users",user.uid);
+ try{
+  const snap=await getDoc(ref);const cloud=snap.exists()?(snap.data().academyData||{}):{};const merged=mergeData(cloud,readLocal());writeLocal(merged);
+  await setDoc(ref,{academyData:merged,academyUpdatedAt:serverTimestamp()},{merge:true});
+  ready=true;status("✓ Cloud sync is connected for this account.",true);
+  if(typeof render==="function")render();
+  if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  unsubscribe=onSnapshot(ref,s=>{
+   if(!s.exists())return;const remote=s.data().academyData||{},local=readLocal(),combined=mergeData(remote,local);
+   if(!same(combined,local))writeLocal(combined);
+   if(!same(combined,remote))scheduleSave();
+   if(typeof render==="function")render();
+   if(typeof renderCatalog==="function"){renderCatalog();if(typeof activeCourse!=="undefined"&&activeCourse){renderLesson();renderProject();}}
+  },err=>{console.error("Academy cloud listener failed",err);status("Cloud sync paused. Your local progress is safe.",false);});
+ }catch(e){console.error("Academy cloud setup failed",e);status("Could not connect to cloud storage. Your local progress is safe; check your account or try again.",false);}
+});
+</script>
+</body></html>
