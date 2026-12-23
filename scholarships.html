@@ -807,7 +807,7 @@ onAuthStateChanged(auth,async user=>{
  const counters={"UK-Europe":0,"Asia":0,"Middle-East":0,"Africa-Americas":0};
  function groupFor(country){
   if(["United Kingdom","Hungary","Romania","Slovakia"].includes(country))return "UK-Europe";
-  if(["Türkiye","Qatar","Saudi Arabia","Brunei","United Arab Emirates"].includes(country))return "Middle-East";
+  if(["Türkiye","Qatar","Saudi Arabia","United Arab Emirates"].includes(country))return "Middle-East";
   if(["South Korea","Japan","China","Malaysia","Brunei","Thailand","Indonesia","Vietnam"].includes(country))return "Asia";
   return "Africa-Americas";
  }
