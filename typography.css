@@ -1,0 +1,14 @@
+/* ScholarSphere readable typography layer — visual-only; no layout or behaviour changes */
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-size:16px}
+p,li,label,summary,.description,.card-description,.muted,.helper-text{font-size:1rem;line-height:1.7}
+button,input,select,textarea{font-size:15px}
+small,.small,.meta,.eyebrow,.kicker,.hint,.search-hint{font-size:13px;line-height:1.55}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.18}
+h2{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.25}
+h3{font-size:clamp(1.15rem,3vw,1.4rem);line-height:1.35}
+@media(max-width:600px){
+ html{font-size:16px}
+ p,li,label,summary,.description,.card-description,.muted,.helper-text{font-size:16px;line-height:1.7}
+ button,input,select,textarea{font-size:16px}
+}
