@@ -21,7 +21,15 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 <p>Join ScholarSphere - It's Free!</p>
 <input id="name" type="text" placeholder="Full Name - e.g. Abdulmajid Muazu">
 <input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password (6+ characters)">
+<input id="password" type="password" placeholder="Create a strong password" minlength="8" autocomplete="new-password" aria-describedby="passwordRules">
+<div id="passwordRules" style="margin:2px 0 12px;padding:12px;background:#f5f7fb;border:1px solid #e5eaf1;border-radius:11px;color:#68778e;font-size:12px;line-height:1.9">
+<strong style="display:block;color:#17263d;margin-bottom:3px">Password must contain:</strong>
+<div data-rule="length">○ At least 8 characters</div>
+<div data-rule="upper">○ One uppercase letter (A–Z)</div>
+<div data-rule="lower">○ One lowercase letter (a–z)</div>
+<div data-rule="number">○ One number (0–9)</div>
+<div data-rule="symbol">○ One special character (! @ # $ ...)</div>
+</div>
 <button id="createBtn">Create Account →</button>
 <p id="msg"></p>
 <p style="text-align:center">Already have account? <a href="login.html">Login</a></p>
@@ -31,13 +39,38 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 import { auth, db } from "./firebase.js";
 import { createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const passwordInput = document.getElementById("password");
+const passwordRules = {
+  length: value => value.length >= 8,
+  upper: value => /[A-Z]/.test(value),
+  lower: value => /[a-z]/.test(value),
+  number: value => /[0-9]/.test(value),
+  symbol: value => /[^A-Za-z0-9]/.test(value)
+};
+function validPassword(value) {
+  return Object.values(passwordRules).every(check => check(value));
+}
+passwordInput.addEventListener("input", () => {
+  const value = passwordInput.value;
+  document.querySelectorAll("[data-rule]").forEach(item => {
+    const passed = passwordRules[item.dataset.rule](value);
+    item.textContent = (passed ? "✓ " : "○ ") + ({
+      length:"At least 8 characters",
+      upper:"One uppercase letter (A–Z)",
+      lower:"One lowercase letter (a–z)",
+      number:"One number (0–9)",
+      symbol:"One special character (! @ # $ ...)"
+    })[item.dataset.rule];
+    item.style.color = passed ? "#16834a" : "#68778e";
+  });
+});
 document.getElementById("createBtn").onclick = async () => {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const pass = document.getElementById("password").value;
   const msg = document.getElementById("msg");
   if (!name) { msg.innerText = "Please enter your full name"; return; }
-  if (!email || !pass) { msg.innerText = "Please fill email and password"; return; }
+  if (!email || !pass) { msg.innerText = "Please fill email and password"; return; }\n  if (!validPassword(pass)) { msg.style.color = "red"; msg.innerText = "Password must meet all 5 requirements shown above."; passwordInput.focus(); return; }
   try {
     msg.style.color = "green"; msg.innerText = "Creating account...";
     const cred = await createUserWithEmailAndPassword(auth, email, pass);
