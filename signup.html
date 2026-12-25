@@ -36,16 +36,22 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 </div>
 
 <script type="module">
-import { auth, db } from "./firebase.js";
-import { createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const passwordInput = document.getElementById("password");
+const createBtn = document.getElementById("createBtn");
+const msg = document.getElementById("msg");
 const passwordRules = {
   length: value => value.length >= 8,
   upper: value => /[A-Z]/.test(value),
   lower: value => /[a-z]/.test(value),
   number: value => /[0-9]/.test(value),
   symbol: value => /[^A-Za-z0-9]/.test(value)
+};
+const ruleLabels = {
+  length:"At least 8 characters",
+  upper:"One uppercase letter (A–Z)",
+  lower:"One lowercase letter (a–z)",
+  number:"One number (0–9)",
+  symbol:"One special character (! @ # $ ...)"
 };
 function validPassword(value) {
   return Object.values(passwordRules).every(check => check(value));
@@ -54,37 +60,58 @@ passwordInput.addEventListener("input", () => {
   const value = passwordInput.value;
   document.querySelectorAll("[data-rule]").forEach(item => {
     const passed = passwordRules[item.dataset.rule](value);
-    item.textContent = (passed ? "✓ " : "○ ") + ({
-      length:"At least 8 characters",
-      upper:"One uppercase letter (A–Z)",
-      lower:"One lowercase letter (a–z)",
-      number:"One number (0–9)",
-      symbol:"One special character (! @ # $ ...)"
-    })[item.dataset.rule];
+    item.textContent = (passed ? "✓ " : "○ ") + ruleLabels[item.dataset.rule];
     item.style.color = passed ? "#16834a" : "#68778e";
   });
 });
-document.getElementById("createBtn").onclick = async () => {
+createBtn.addEventListener("click", async () => {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
-  const pass = document.getElementById("password").value;
-  const msg = document.getElementById("msg");
-  if (!name) { msg.innerText = "Please enter your full name"; return; }
-  if (!email || !pass) { msg.innerText = "Please fill email and password"; return; }
-  if (!validPassword(pass)) { msg.style.color = "red"; msg.innerText = "Password must meet all 5 requirements shown above."; passwordInput.focus(); return; }
+  const pass = passwordInput.value;
+  msg.style.color = "red";
+  if (!name) { msg.textContent = "Please enter your full name."; return; }
+  if (!email || !pass) { msg.textContent = "Please fill in your email and password."; return; }
+  if (!validPassword(pass)) {
+    msg.textContent = "Password must meet all 5 requirements shown above.";
+    passwordInput.focus();
+    return;
+  }
+  createBtn.disabled = true;
+  createBtn.textContent = "Creating account...";
+  msg.style.color = "#16834a";
+  msg.textContent = "Connecting securely...";
   try {
-    msg.style.color = "green"; msg.innerText = "Creating account...";
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    await updateProfile(cred.user, { displayName: name });
-    await setDoc(doc(db,"users",cred.user.uid),{
-      displayName:name,
-      email:cred.user.email || email,
-      createdAt:serverTimestamp(),
-      lastLoginAt:serverTimestamp()
-    },{merge:true});
+    const [{ auth, db }, authSdk, firestoreSdk] = await Promise.all([
+      import("./firebase.js"),
+      import("https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js")
+    ]);
+    const cred = await authSdk.createUserWithEmailAndPassword(auth, email, pass);
+    await authSdk.updateProfile(cred.user, { displayName: name });
+    await firestoreSdk.setDoc(firestoreSdk.doc(db, "users", cred.user.uid), {
+      displayName: name,
+      email: cred.user.email || email,
+      createdAt: firestoreSdk.serverTimestamp(),
+      lastLoginAt: firestoreSdk.serverTimestamp()
+    }, { merge: true });
     const requested = new URLSearchParams(window.location.search).get("returnUrl");
-    location.href = requested === "scholarships.html" ? "scholarships.html" : "dashboard.html";
-  } catch(e) { msg.style.color = "red"; msg.innerText = e.message; }
-};
+    window.location.href = requested === "scholarships.html" ? "scholarships.html" : "dashboard.html";
+  } catch (e) {
+    console.error("ScholarSphere signup error:", e);
+    const code = e?.code || "";
+    const messages = {
+      "auth/email-already-in-use": "This email already has an account. Please log in instead.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/operation-not-allowed": "Email/password registration is not enabled in Firebase Authentication.",
+      "auth/network-request-failed": "Network error. Check your internet connection and try again.",
+      "permission-denied": "Account was created, but saving the user profile was blocked by Firestore rules. Please contact support."
+    };
+    msg.style.color = "red";
+    msg.textContent = messages[code] || (e?.message || "Account creation failed. Please try again.");
+    createBtn.disabled = false;
+    createBtn.textContent = "Create Account →";
+  }
+});
 </script>
 </body></html>
