@@ -47,12 +47,12 @@ header{height:76px;background:#fff;border-bottom:1px solid var(--line);position:
 .section h2{margin:9px 0;font:800 clamp(26px,4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.8px;color:var(--navy)}
 .section-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
 .opportunity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.opportunity{display:block;min-height:190px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;box-shadow:0 8px 25px #10234208;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.opportunity:hover{transform:translateY(-3px);border-color:#d8c18e;box-shadow:0 14px 30px #10234212}
+.opportunity{display:block;min-height:190px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 25px #10234208}
+
 .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f8f1e3;font-size:21px}
 .opportunity h3{margin:17px 0 7px;font:800 16px Manrope,sans-serif;color:var(--navy)}
 .opportunity p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
-.card-link{display:inline-block;margin-top:15px;color:#9b6b1c;font-size:12px;font-weight:800}
+
 .how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .step{display:flex;gap:13px;align-items:flex-start}
@@ -94,9 +94,7 @@ footer p{margin:7px 0 0;color:#aeb9cf;font-size:11px;line-height:1.7}
 <header>
  <div class="container nav">
   <a class="brand" href="index.html">Scholar<span>Sphere</span></a>
-  <nav class="navlinks" aria-label="Main navigation">
-   <a href="login.html">Scholarships</a><a href="login.html">Jobs</a><a href="login.html">Internships</a><a href="login.html">Academy</a>
-  </nav>
+  
   <div class="nav-actions"><a class="login" href="login.html">Log in</a><a class="signup" href="signup.html">Create account</a></div>
  </div>
 </header>
@@ -108,7 +106,7 @@ footer p{margin:7px 0 0;color:#aeb9cf;font-size:11px;line-height:1.7}
    <p class="hero-copy">Explore scholarships, career opportunities, internships and practical learning from around the world. Compare the details, then continue through each provider's official website.</p>
    <div class="hero-actions">
     <a class="primary-cta" href="login.html">Explore opportunities <span aria-hidden="true">&nbsp;→</span></a>
-    <a class="secondary-cta" href="#how-it-works">How it works</a>
+    
    </div>
    <p class="hero-note">Create an account to access the opportunity dashboard and save useful listings.</p>
   </div>
@@ -121,10 +119,10 @@ footer p{margin:7px 0 0;color:#aeb9cf;font-size:11px;line-height:1.7}
     <p>Choose the area you want to explore. Each section has its own dedicated space inside ScholarSphere.</p>
    </div>
    <div class="opportunity-grid">
-    <a class="opportunity" href="login.html"><div class="icon">🎓</div><h3>Scholarships</h3><p>Explore funding opportunities, eligibility details and official application links.</p><span class="card-link">Explore scholarships →</span></a>
-    <a class="opportunity" href="login.html"><div class="icon">💼</div><h3>Global Jobs</h3><p>Find degree and non-degree roles across different countries and fields.</p><span class="card-link">Explore jobs →</span></a>
-    <a class="opportunity" href="login.html"><div class="icon">🌍</div><h3>Global Internships</h3><p>Discover internship programmes, requirements and programme details.</p><span class="card-link">Explore internships →</span></a>
-    <a class="opportunity" href="login.html"><div class="icon">📚</div><h3>ScholarSphere Academy</h3><p>Build practical knowledge through structured lessons and learning activities.</p><span class="card-link">Visit Academy →</span></a>
+    <article class="opportunity"><div class="icon">🎓</div><h3>Scholarships</h3><p>Explore funding opportunities, eligibility details and official application links.</p></article>
+    <article class="opportunity"><div class="icon">💼</div><h3>Global Jobs</h3><p>Find degree and non-degree roles across different countries and fields.</p></article>
+    <article class="opportunity"><div class="icon">🌍</div><h3>Global Internships</h3><p>Discover internship programmes, requirements and programme details.</p></article>
+    <article class="opportunity"><div class="icon">📚</div><h3>ScholarSphere Academy</h3><p>Build practical knowledge through structured lessons and learning activities.</p></article>
    </div>
   </div>
  </section>
