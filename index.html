@@ -3,172 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101d3a">
-<title>ScholarSphere | Discover Scholarship Opportunities Worldwide</title>
-<meta name="description" content="Discover scholarship opportunities around the world. Explore eligibility, funding details and deadlines, then apply through each provider's official website.">
-<meta name="keywords" content="scholarships, international scholarships, study abroad, scholarship directory, undergraduate scholarships, postgraduate scholarships">
+<meta name="theme-color" content="#102342">
+<title>ScholarSphere | Discover Opportunities Worldwide</title>
+<meta name="description" content="Discover scholarships, jobs, internships and learning opportunities worldwide. Review details and continue through official provider links.">
+<meta name="keywords" content="global scholarships, international scholarships, jobs, internships, online learning, study abroad">
 <meta name="author" content="ScholarSphere">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="typography.css">
 <style>
-:root{--navy:#101d3a;--navy2:#182b52;--gold:#f4bd4f;--ink:#172033;--muted:#657086;--paper:#f6f8fc;--line:#e6eaf1;--white:#fff}
+:root{--navy:#102342;--navy2:#1d416f;--gold:#e7bd69;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f6f8fc;--white:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .container{width:min(1120px,calc(100% - 40px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{text-decoration:none;font:800 23px Manrope,sans-serif;color:var(--navy);letter-spacing:-1px}
-.brand span{color:#d99b25}
-.navlinks{display:flex;align-items:center;gap:25px}
-.navlinks a{text-decoration:none;font-size:14px;font-weight:700;color:#46516a}
-.navlinks a:hover{color:#bd8116}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.login,.signup{padding:10px 17px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:800}
-.login{color:var(--navy);border:1px solid var(--line)}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:800 24px Manrope,sans-serif;letter-spacing:-1.1px;text-decoration:none;color:var(--navy)}
+.brand span{color:#c58e32}
+.navlinks,.nav-actions{display:flex;align-items:center;gap:24px}
+.navlinks a{text-decoration:none;color:#526078;font-size:14px;font-weight:700}
+.navlinks a:hover,.footer-links a:hover{color:#bd8116}
+.nav-actions{gap:9px}
+.login,.signup{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800}
+.login{border:1px solid var(--line);color:var(--navy)}
 .signup{background:var(--navy);color:#fff}
-.menu{display:none;border:0;background:#f0f3f8;border-radius:9px;padding:9px 12px;font-size:20px}
-.hero{background:linear-gradient(115deg,rgba(12,25,53,.98),rgba(24,43,82,.94)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1800") center/cover;color:#fff;overflow:hidden}
-.hero-inner{padding:82px 0 76px;max-width:850px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:8px 13px;border-radius:30px;color:#f8d998;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
-.hero h1{font:800 clamp(38px,6vw,66px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px;margin:22px 0 17px;max-width:790px}
+.hero{background:linear-gradient(115deg,rgba(10,26,52,.97),rgba(25,57,98,.92)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1800") center/cover;color:#fff}
+.hero-inner{padding:88px 0 82px;max-width:1120px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;color:#f4d99e;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hero h1{max-width:760px;margin:22px 0 16px;font:800 clamp(39px,6vw,66px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px}
 .hero h1 span{color:var(--gold)}
-.hero-copy{max-width:660px;color:#dce4f4;font-size:17px;line-height:1.75;margin:0 0 28px}
-.search-panel{display:flex;gap:10px;max-width:720px;background:#fff;padding:8px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.2)}
-.search-panel input{flex:1;min-width:0;border:0;outline:0;padding:12px 14px;font:500 15px "DM Sans",sans-serif;color:var(--ink)}
-.search-panel button{border:0;background:var(--gold);color:#1d2639;border-radius:10px;padding:0 22px;font:800 14px "DM Sans",sans-serif;cursor:pointer}
-.search-hint{color:#c5cee0;font-size:12px;margin:12px 3px 0}
-.section{padding:66px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 30px}
-.kicker{color:#b27a16;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}
-.section h2{font:800 clamp(27px,4vw,36px)/1.2 Manrope,sans-serif;color:var(--navy);letter-spacing:-1px;margin:10px 0}
-.section-head p{color:var(--muted);line-height:1.7;margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 8px 24px rgba(16,29,58,.035)}
-.feature-icon{width:46px;height:46px;border-radius:13px;background:#fff5df;display:grid;place-items:center;font-size:22px}
-.feature h3{font:800 17px Manrope,sans-serif;color:var(--navy);margin:17px 0 8px}
-.feature p{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
-.destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.destination{min-height:135px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(145deg,#233a65,#101d3a);display:flex;align-items:flex-end;padding:17px;color:#fff;text-decoration:none}
-.destination:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 75%)}
-.destination span{position:relative;font:800 16px Manrope,sans-serif}
-
-.how-section{background:#fff}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.step-no{font:800 13px Manrope;color:#a66e10;background:#fff3d8;border-radius:9px;padding:8px 11px;display:inline-block}
-.step h3{font:800 17px Manrope;color:var(--navy);margin:16px 0 8px}
-.step p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
-.notice{margin-top:26px;padding:17px 19px;border-radius:13px;background:#f2f5fb;border:1px solid #e2e8f2;color:#59657b;font-size:13px;line-height:1.7}
-.final-cta{background:var(--navy);color:#fff;padding:52px 20px;text-align:center}
-.final-cta h2{font:800 clamp(26px,4vw,35px) Manrope;margin:0 0 10px}
-.final-cta p{color:#cbd5e7;margin:0 0 23px;line-height:1.7}
-.final-cta a{display:inline-block;background:var(--gold);color:#1c263b;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:10px}
-footer{background:#0b1530;color:#c2cce0;padding:28px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-footer .brand{color:#fff}
-footer p{font-size:12px;line-height:1.7;margin:8px 0 0;color:#aeb9cf}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap}
-.footer-links a{font-size:12px;color:#d4dced;text-decoration:none}
-@media(max-width:760px){
- .container{width:min(100% - 30px,600px)}
- .nav{height:66px}
- .navlinks{display:none}
- .nav-actions .login{display:inline-block}.nav-actions{gap:7px}.login,.signup{padding:9px 12px;font-size:12px}
- .menu{display:block}
- .hero-inner{padding:64px 0 58px}
- .hero h1{letter-spacing:-1.5px}
- .hero-copy{font-size:15px}
- .search-panel{flex-direction:column}
- .search-panel button{padding:14px}
- .section{padding:50px 0}
- .features,.steps{grid-template-columns:1fr}
- .destinations{grid-template-columns:repeat(2,1fr)}
- .destination{min-height:115px}
+.hero-copy{max-width:650px;margin:0;color:#dce5f3;font-size:16px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.primary-cta,.secondary-cta{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:800}
+.primary-cta{background:var(--gold);color:#1c2a40}
+.secondary-cta{border:1px solid #ffffff55;color:#fff}
+.hero-note{margin:16px 0 0;color:#c5d1e2;font-size:12px}
+.section{padding:62px 0}
+.section-head{max-width:650px;margin:0 auto 26px;text-align:center}
+.kicker{color:#a97822;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.section h2{margin:9px 0;font:800 clamp(26px,4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.8px;color:var(--navy)}
+.section-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.opportunity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.opportunity{display:block;min-height:190px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;box-shadow:0 8px 25px #10234208;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.opportunity:hover{transform:translateY(-3px);border-color:#d8c18e;box-shadow:0 14px 30px #10234212}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f8f1e3;font-size:21px}
+.opportunity h3{margin:17px 0 7px;font:800 16px Manrope,sans-serif;color:var(--navy)}
+.opportunity p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.card-link{display:inline-block;margin-top:15px;color:#9b6b1c;font-size:12px;font-weight:800}
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step-no{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#fff2d7;color:#966719;font:800 12px Manrope,sans-serif}
+.step h3{margin:2px 0 6px;color:var(--navy);font:800 15px Manrope,sans-serif}
+.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.notice{margin-top:25px;padding:14px 16px;border-radius:11px;background:#f5f7fb;border:1px solid var(--line);color:#647188;font-size:12px;line-height:1.7}
+.final-cta{padding:48px 20px;background:linear-gradient(115deg,#102342,#1d416f);color:#fff;text-align:center}
+.final-cta h2{margin:0 0 9px;font:800 clamp(24px,4vw,32px) Manrope,sans-serif}
+.final-cta p{margin:0 0 20px;color:#d1dced;font-size:14px;line-height:1.7}
+.final-cta a{display:inline-flex;padding:12px 19px;border-radius:10px;background:var(--gold);color:#1c2a40;text-decoration:none;font-size:13px;font-weight:800}
+footer{padding:28px 0;background:#0b1530;color:#c2cce0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+footer .brand{color:#fff;font-size:21px}
+footer p{margin:7px 0 0;color:#aeb9cf;font-size:11px;line-height:1.7}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:#d4dced;text-decoration:none;font-size:11px}
+@media(max-width:850px){.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .container{width:min(100% - 30px,560px)}
+ header{height:66px}.brand{font-size:21px}
+ .navlinks{display:none}.nav-actions{gap:6px}
+ .login,.signup{padding:9px 11px;font-size:12px}
+ .hero-inner{padding:66px 0 60px}
+ .hero h1{letter-spacing:-1.6px}
+ .hero-copy{font-size:14px}
+ .section{padding:48px 0}
+ .opportunity-grid{gap:10px}
+ .opportunity{min-height:178px;padding:16px}
+ .opportunity h3{font-size:14px}
+ .opportunity p{font-size:12px}
+ .steps{grid-template-columns:1fr;gap:18px}
+ .footer-inner{align-items:flex-start;flex-direction:column}
 }
-
-/* ScholarSphere premium global polish */
-:root{--navy:#102342;--navy2:#1c3b67;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--paper:#f5f7fb}
-body{font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a,button,input,select{transition:all .18s ease}
-button,a{ -webkit-tap-highlight-color:transparent }
-::selection{background:#e8d5a8;color:#102342}
-
-.container{max-width:1180px}.nav{height:82px}.brand{font-size:25px;letter-spacing:-1.2px}.hero{background:linear-gradient(112deg,rgba(9,23,47,.97),rgba(23,52,91,.9)),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1800") center/cover}.hero-inner{padding:104px 0 92px}.hero h1{font-size:clamp(42px,6.4vw,72px);line-height:1.04;letter-spacing:-3px}.hero-copy{font-size:17px;max-width:690px}.eyebrow{letter-spacing:1px;border-color:#ffffff35;background:#ffffff12}.search-panel{border-radius:16px;padding:9px;box-shadow:0 22px 60px #0004}.search-panel button{background:#e7bd69}.section{padding:78px 0}.feature,.step{border-radius:19px;padding:27px;box-shadow:0 12px 35px #14294a08}.feature-icon{background:#f8f1e3}.destination{min-height:155px;border-radius:18px}.final-cta{padding:68px 20px;background:linear-gradient(120deg,#102342,#1d416f)}footer{padding:35px 0}
-@media(max-width:760px){.nav{height:68px}.hero-inner{padding:76px 0 68px}.hero h1{letter-spacing:-1.8px}.section{padding:56px 0}.destination{min-height:120px}}
-
+@media(max-width:360px){.nav-actions .login{display:none}.opportunity-grid{grid-template-columns:1fr}}
 </style>
-  <link rel="stylesheet" href="typography.css">
 </head>
 <body>
 <header>
  <div class="container nav">
   <a class="brand" href="index.html">Scholar<span>Sphere</span></a>
-  <nav class="navlinks" aria-label="Main navigation"><a href="login.html">Scholarships</a><a href="login.html">Jobs</a><a href="login.html">Internships</a></nav>
-  <div class="nav-actions" aria-label="Account navigation"><a class="login" href="login.html">Log in</a><a class="signup" href="signup.html">Create account</a></div>
+  <nav class="navlinks" aria-label="Main navigation">
+   <a href="login.html">Scholarships</a><a href="login.html">Jobs</a><a href="login.html">Internships</a><a href="login.html">Academy</a>
+  </nav>
+  <div class="nav-actions"><a class="login" href="login.html">Log in</a><a class="signup" href="signup.html">Create account</a></div>
  </div>
 </header>
 <main>
-<section class="hero">
- <div class="container hero-inner">
-  <div class="eyebrow">🎓 Your scholarship discovery hub</div>
-  <h1>Find opportunities.<br><span>Shape your future.</span></h1>
-  <p class="hero-copy">Explore scholarship opportunities from universities, governments and organisations around the world. Compare the details, check eligibility and continue to the provider's official website to apply.</p>
-  <div class="search-panel" style="display:block;padding:18px 20px;color:#46516a;font-weight:700;line-height:1.6"><a href="login.html" style="display:inline-block;background:#e7bd69;color:#172033;text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:800;margin:4px">Log in to explore →</a><span style="display:block;margin-top:10px">Explore scholarship opportunities, compare details and follow official application links.</span></div><p class="search-hint">Explore opportunities freely. Create an account when you want to save scholarships or manage your account.</p>
- </div>
-</section>
-<section class="section" style="padding-top:8px">
- <div class="container">
-  <div class="section-head"><div class="kicker">Explore opportunities</div><h2>More ways to build your future</h2><p>Explore scholarships, career opportunities and practical work experience through dedicated sections.</p></div>
-  <div class="features">
-   <article class="feature"><div class="feature-icon">🎓</div><h3>Scholarships</h3><p>Discover study funding, eligibility details and official application links.</p></article>
-   <article class="feature"><div class="feature-icon">💼</div><h3>Jobs</h3><p>Explore degree and non-degree job opportunities by country and role.</p></article>
-   <article class="feature"><div class="feature-icon">🌍</div><h3>Internships</h3><p>Find official internship programmes, requirements, duration and support details.</p></article>
-   <article class="feature"><div class="feature-icon">📚</div><h3>Courses & Training</h3><p>Discover trusted online learning, practical skills and certificate options.</p></article>
+ <section class="hero">
+  <div class="container hero-inner">
+   <div class="eyebrow">🎓 Discover opportunities worldwide</div>
+   <h1>Find opportunities.<br><span>Shape your future.</span></h1>
+   <p class="hero-copy">Explore scholarships, career opportunities, internships and practical learning from around the world. Compare the details, then continue through each provider's official website.</p>
+   <div class="hero-actions">
+    <a class="primary-cta" href="login.html">Explore opportunities <span aria-hidden="true">&nbsp;→</span></a>
+    <a class="secondary-cta" href="#how-it-works">How it works</a>
+   </div>
+   <p class="hero-note">Create an account to access the opportunity dashboard and save useful listings.</p>
   </div>
- </div>
-</section>
-<section class="section">
- <div class="container">
-  <div class="section-head"><div class="kicker">A clearer way to explore</div><h2>Scholarship discovery, made simpler</h2><p>ScholarSphere brings useful opportunity information together so you can research options and reach the original scholarship provider.</p></div>
-  <div class="features">
-   <article class="feature"><div class="feature-icon">🔎</div><h3>Discover opportunities</h3><p>Explore scholarship listings from different countries, institutions and funding organisations in one place.</p></article>
-   <article class="feature"><div class="feature-icon">📋</div><h3>Understand the details</h3><p>Review study levels, eligibility information, benefits, requirements and deadlines before taking the next step.</p></article>
-   <article class="feature"><div class="feature-icon">↗️</div><h3>Apply with the provider</h3><p>When you are ready, follow the official link to the scholarship provider's own website or application portal.</p></article>
+ </section>
+ <section class="section" id="opportunities">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Explore ScholarSphere</div>
+    <h2>Everything important, in one place</h2>
+    <p>Choose the area you want to explore. Each section has its own dedicated space inside ScholarSphere.</p>
+   </div>
+   <div class="opportunity-grid">
+    <a class="opportunity" href="login.html"><div class="icon">🎓</div><h3>Scholarships</h3><p>Explore funding opportunities, eligibility details and official application links.</p><span class="card-link">Explore scholarships →</span></a>
+    <a class="opportunity" href="login.html"><div class="icon">💼</div><h3>Global Jobs</h3><p>Find degree and non-degree roles across different countries and fields.</p><span class="card-link">Explore jobs →</span></a>
+    <a class="opportunity" href="login.html"><div class="icon">🌍</div><h3>Global Internships</h3><p>Discover internship programmes, requirements and programme details.</p><span class="card-link">Explore internships →</span></a>
+    <a class="opportunity" href="login.html"><div class="icon">📚</div><h3>ScholarSphere Academy</h3><p>Build practical knowledge through structured lessons and learning activities.</p><span class="card-link">Visit Academy →</span></a>
+   </div>
   </div>
- </div>
-</section>
-<section class="section" style="padding-top:8px">
- <div class="container">
-  <div class="section-head"><div class="kicker">Explore the world</div><h2>Popular study destinations</h2><p>Start exploring opportunities by destination. Availability and eligibility depend on each scholarship.</p></div>
-  <div class="destinations">
-   <div class="destination"><span>🇬🇧 United Kingdom</span></div>
-   <div class="destination"><span>🇩🇪 Germany</span></div>
-   <div class="destination"><span>🇯🇵 Japan</span></div>
-   <div class="destination"><span>🇹🇷 Türkiye</span></div>
+ </section>
+ <section class="section how" id="how-it-works">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Simple and clear</div>
+    <h2>How ScholarSphere works</h2>
+    <p>We help you discover and research opportunities. Providers handle applications and final decisions.</p>
+   </div>
+   <div class="steps">
+    <article class="step"><span class="step-no">01</span><div><h3>Discover</h3><p>Explore listings by opportunity type, country or study level.</p></div></article>
+    <article class="step"><span class="step-no">02</span><div><h3>Review</h3><p>Read the details and check current requirements with the provider.</p></div></article>
+    <article class="step"><span class="step-no">03</span><div><h3>Continue officially</h3><p>Use the official provider link for applications and further information.</p></div></article>
+   </div>
+   <div class="notice"><strong>Important:</strong> ScholarSphere is an independent opportunity information directory. It does not award scholarships, make admission decisions or submit applications on behalf of providers. Always confirm current details on the provider's official website.</div>
   </div>
- </div>
-</section>
-<section class="section how-section" id="how-it-works">
- <div class="container">
-  <div class="section-head"><div class="kicker">Simple three-step journey</div><h2>How ScholarSphere works</h2><p>ScholarSphere helps you discover and research opportunities. Scholarship providers handle the actual applications and decisions.</p></div>
-  <div class="steps">
-   <article class="step"><span class="step-no">STEP 01</span><h3>Discover</h3><p>Explore scholarship opportunities by country, study level or keyword.</p></article>
-   <article class="step"><span class="step-no">STEP 02</span><h3>Review details</h3><p>Read the available information and check the provider's official source for the latest requirements and dates.</p></article>
-   <article class="step"><span class="step-no">STEP 03</span><h3>Apply officially</h3><p>Use the external official link to continue on the scholarship provider's website or application portal.</p></article>
-  </div>
-  <div class="notice"><strong>Important:</strong> ScholarSphere is an independent scholarship discovery directory. It does not award scholarships, make admission decisions or collect applications on behalf of scholarship providers. Always confirm current information on the provider's official website.</div>
- </div>
-</section>
-<section class="final-cta">
- <div class="container"><h2>Your next opportunity starts here.</h2><p>Browse scholarship listings freely and follow official application links.</p><a href="login.html" class="signup" style="display:inline-block;background:#f4bd4f;color:#172033;margin:5px">Log in to explore</a></div></section>
+ </section>
+ <section class="final-cta">
+  <div class="container"><h2>Your next opportunity starts here.</h2><p>Sign in to explore the full ScholarSphere dashboard.</p><a href="login.html">Log in to ScholarSphere →</a></div>
+ </section>
 </main>
 <footer>
  <div class="container footer-inner">
-  <div><a class="brand" href="index.html">Scholar<span>Sphere</span></a><p>Discover scholarships. Explore study opportunities worldwide.<br>ScholarSphere is an independent information directory.</p></div>
-  <div class="footer-links"><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Disclaimer</a></div>
+  <div><a class="brand" href="index.html">Scholar<span>Sphere</span></a><p>Discover opportunities. Explore your future.<br>ScholarSphere is an independent information directory.</p></div>
+  <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Disclaimer</a></nav>
   <p>© 2026 ScholarSphere. All rights reserved.</p>
  </div>
 </footer>
