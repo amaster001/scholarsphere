@@ -70,7 +70,8 @@ document.getElementById("createBtn").onclick = async () => {
   const pass = document.getElementById("password").value;
   const msg = document.getElementById("msg");
   if (!name) { msg.innerText = "Please enter your full name"; return; }
-  if (!email || !pass) { msg.innerText = "Please fill email and password"; return; }\n  if (!validPassword(pass)) { msg.style.color = "red"; msg.innerText = "Password must meet all 5 requirements shown above."; passwordInput.focus(); return; }
+  if (!email || !pass) { msg.innerText = "Please fill email and password"; return; }
+  if (!validPassword(pass)) { msg.style.color = "red"; msg.innerText = "Password must meet all 5 requirements shown above."; passwordInput.focus(); return; }
   try {
     msg.style.color = "green"; msg.innerText = "Creating account...";
     const cred = await createUserWithEmailAndPassword(auth, email, pass);
