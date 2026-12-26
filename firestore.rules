@@ -59,7 +59,10 @@ service cloud.firestore {
         && request.resource.data.username.size() <= 24
         && request.resource.data.usernameLower is string
         && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() >= 2\n        && request.resource.data.displayName.size() <= 60\n        && request.resource.data.bio is string\n        && request.resource.data.bio.size() <= 160;
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 60
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 160;
       allow update: if signedIn()
         && request.auth.uid == userId
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
