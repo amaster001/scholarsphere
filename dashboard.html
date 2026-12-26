@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 <title>Dashboard - ScholarSphere</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+
 :root{--navy:#14264b;--gold:#eab64e;--ink:#17233d;--muted:#78849a;--line:#e8edf4;--bg:#f4f6fa}
 *{box-sizing:border-box}body{visibility:hidden;margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;padding-bottom:32px}a{text-decoration:none;color:inherit}
 .top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1220px)/2));position:sticky;top:0;z-index:20}.logo{font:800 23px Manrope;color:var(--navy);letter-spacing:-1px}.logo span{color:#c58b22}.top-right{display:flex;align-items:center;gap:15px}.user-chip{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#53617a}.user-dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e9eef8;color:var(--navy);font-weight:800}.logout{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 15px;color:#4e5a70;font-weight:700}
@@ -192,16 +196,24 @@ onAuthStateChanged(auth, async (user) => {
  put("profileAvatar", niceName.charAt(0).toUpperCase());
  put("profileEmail", user.email || "Not available");
  const prefsKey = "scholarSphereProfile_" + user.uid;
- try {
-   const localPrefs = JSON.parse(localStorage.getItem(prefsKey) || "{}");
-   const profileSnap = await getDoc(doc(db, "users", user.uid));
-   const prefs = profileSnap.exists() ? profileSnap.data() : localPrefs;
+ let localPrefs = {};
+ try { localPrefs = JSON.parse(localStorage.getItem(prefsKey) || "{}"); } catch(e) {}
+ // Reveal the dashboard immediately after authentication; profile sync continues in the background.
+ put("dreamCountry", localPrefs.dreamCountry || "Not added yet");
+ put("interestText", localPrefs.interest || "Not added yet");
+ document.getElementById("profileNameInput").value = user.displayName || localPrefs.displayName || "";
+ document.getElementById("dreamInput").value = localPrefs.dreamCountry || "";
+ document.getElementById("interestInput").value = localPrefs.interest || "";
+ document.body.style.visibility = "visible";
+ getDoc(doc(db, "users", user.uid)).then(profileSnap => {
+   if (!profileSnap.exists()) return;
+   const prefs = profileSnap.data();
    put("dreamCountry", prefs.dreamCountry || "Not added yet");
    put("interestText", prefs.interest || "Not added yet");
    document.getElementById("profileNameInput").value = user.displayName || prefs.displayName || "";
    document.getElementById("dreamInput").value = prefs.dreamCountry || "";
    document.getElementById("interestInput").value = prefs.interest || "";
- } catch(e) {}
+ }).catch(error => console.warn("Profile sync delayed:", error));
  // Show the admin entry only to the designated admin account.
  // admin.html and Firestore Security Rules still enforce authorization.
  if (user.uid === "SRdYpJrq5RaOe4N3qAEXrOoRXkm2") {
@@ -210,7 +222,6 @@ onAuthStateChanged(auth, async (user) => {
    if (side) { side.hidden = false; side.style.setProperty("display", "flex", "important"); }
    if (card) { card.hidden = false; card.style.setProperty("display", "flex", "important"); }
  }
- document.body.style.visibility = "visible";
 });
 </script>
 <script>
