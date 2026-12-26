@@ -843,7 +843,18 @@ onAuthStateChanged(auth,async user=>{
    card.appendChild(photo);card.appendChild(content);
   });
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addVisuals);else addVisuals();
+ function watchForNewCards(){
+  const root=document.getElementById("cards");
+  if(!root||typeof MutationObserver==="undefined")return;
+  new MutationObserver(function(records){
+   if(records.some(record=>record.addedNodes.length))addVisuals();
+  }).observe(root,{childList:true});
+ }
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",function(){addVisuals();watchForNewCards();},{once:true});
+ }else{
+  addVisuals();watchForNewCards();
+ }
 })();
 </script>
 </body>
