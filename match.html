@@ -34,15 +34,6 @@
 import { auth, db } from "./firebase.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
-// Expose a narrow data-loading function for the page's classic script.
-window.loadScholarshipControls = async () => {
- const snapshot = await getDocs(collection(db, 'scholarshipControls'));
- return snapshot.docs.map(item => ({ id: item.id, data: item.data() }));
-};
-onAuthStateChanged(auth,user=>{if(!user)location.replace("login.html?returnUrl="+encodeURIComponent("match.html"));});
-</script>
-<script>
 const form=document.getElementById('matchForm'),results=document.getElementById('results'),list=document.getElementById('resultList');
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function countryAppears(text,country){
@@ -60,7 +51,8 @@ form.addEventListener('submit',async e=>{
  try {
  const response=await fetch('scholarships.html',{cache:'no-store'});if(!response.ok)throw new Error('Could not load scholarship directory');
  const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');
- const controlRecords=await window.loadScholarshipControls();
+ const snapshot=await getDocs(collection(db,'scholarshipControls'));
+ const controlRecords=snapshot.docs.map(item=>({id:item.id,data:item.data()}));
  const controls=new Map(controlRecords.map(item=>[item.id,item.data]));
  const cards=[...doc.querySelectorAll('.card')].filter(card=>{
   const key=(card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -108,7 +100,17 @@ form.addEventListener('submit',async e=>{
   const h=document.createElement('h3');h.textContent=title;item.appendChild(h);
   const meta=document.createElement('div');meta.className='match-meta';meta.textContent=country+' · '+provider;item.appendChild(meta);
   const p=document.createElement('div');p.className='match-note';p.textContent=note;item.appendChild(p);
-  const a=document.createElement('a');a.href='scholarships.html';a.textContent='Review scholarship details →';item.appendChild(a);
+  const officialLink=card.querySelector('.links a[href]');
+  let target='scholarships.html';
+  if(officialLink){
+   try{
+    const parsed=new URL(officialLink.getAttribute('href'),location.href);
+    if(parsed.protocol==='https:'||parsed.origin===location.origin)target=parsed.href;
+   }catch(_){}
+  }
+  const a=document.createElement('a');a.href=target;a.textContent=target==='scholarships.html'?'Review scholarship details →':'Check official provider →';
+  if(target!=='scholarships.html'){a.target='_blank';a.rel='noopener noreferrer';}
+  item.appendChild(a);
   list.appendChild(item);
  });
  results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
@@ -126,5 +128,8 @@ form.addEventListener('submit',async e=>{
  } finally {submitButton.disabled=false;submitButton.textContent='Find my matches →';}
 });
 form.addEventListener('reset',()=>{results.style.display='none';});
+onAuthStateChanged(auth,user=>{
+ if(!user)location.replace("login.html?returnUrl="+encodeURIComponent("match.html"));
+});
 </script>
 </body></html>
