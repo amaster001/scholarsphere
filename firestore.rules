@@ -20,6 +20,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/conversations/$(conversationId)).data.status == "accepted";
     }
 
+    function isBlockedBetweenMembers(conversationId) {
+      let members = get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberIds;
+      return exists(/databases/$(database)/documents/blocks/$(members[0])/blocked/$(members[1]))
+        || exists(/databases/$(database)/documents/blocks/$(members[1])/blocked/$(members[0]));
+    }
+
     // Existing administration and user data
     match /admins/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
@@ -197,6 +203,7 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow get, list: if isConversationMember(conversationId) || isAdmin();
         allow create: if isConversationMember(conversationId)
+          && !isBlockedBetweenMembers(conversationId)
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
