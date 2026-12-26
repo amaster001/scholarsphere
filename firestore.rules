@@ -45,6 +45,30 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Online presence heartbeat and private notification inbox.
+    match /presence/{userId} {
+      allow get, list: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId;
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /memberNotifications/{userId}/items/{notificationId} {
+      allow get, list: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['type','actorId','text','read','createdAt','conversationId'])
+        && request.resource.data.actorId == request.auth.uid
+        && request.resource.data.read == false
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 180;
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read == true;
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
     // Public member directory: never store or expose email/phone here.
     match /publicProfiles/{userId} {
       allow get, list: if signedIn();
@@ -132,6 +156,8 @@ service cloud.firestore {
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.recipientId is string
         && request.resource.data.recipientId != request.auth.uid
+        && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.senderId)/blocked/$(request.resource.data.recipientId))
+        && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.recipientId)/blocked/$(request.resource.data.senderId))
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time;
 
