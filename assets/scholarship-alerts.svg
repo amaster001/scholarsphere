@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">Scholarship alerts</title>
+<desc id="desc">A student reviewing study opportunities with a notification bell and graduation cap.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102342"/><stop offset="1" stop-color="#315f91"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d48b"/><stop offset="1" stop-color="#d9a94c"/></linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eaf0f8"/></linearGradient>
+</defs>
+<rect width="1200" height="520" fill="url(#bg)"/>
+<circle cx="1000" cy="60" r="230" fill="#ffffff" opacity=".05"/>
+<circle cx="110" cy="470" r="210" fill="#ffffff" opacity=".045"/>
+<path d="M0 420 Q250 350 490 420 T1000 400 T1200 420 V520 H0Z" fill="#081a33" opacity=".28"/>
+<g transform="translate(170 72)">
+  <rect x="0" y="30" width="570" height="350" rx="28" fill="url(#paper)" opacity=".98"/>
+  <rect x="38" y="68" width="190" height="18" rx="9" fill="#dce5f1"/>
+  <rect x="38" y="112" width="365" height="13" rx="6" fill="#e4eaf2"/>
+  <rect x="38" y="140" width="300" height="13" rx="6" fill="#e4eaf2"/>
+  <rect x="38" y="192" width="494" height="112" rx="17" fill="#f1f5fa"/>
+  <circle cx="102" cy="248" r="31" fill="#dce8f6"/>
+  <path d="M88 249l10 10 20-24" fill="none" stroke="#315f91" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="154" y="220" width="235" height="13" rx="6" fill="#b9c9dc"/>
+  <rect x="154" y="246" width="180" height="11" rx="5" fill="#d5deea"/>
+  <rect x="154" y="269" width="125" height="11" rx="5" fill="#d5deea"/>
+  <rect x="38" y="327" width="145" height="30" rx="15" fill="#e6b95f"/>
+  <rect x="201" y="336" width="210" height="11" rx="5" fill="#dce5ef"/>
+</g>
+<g transform="translate(790 72)">
+  <circle cx="175" cy="175" r="150" fill="#ffffff" opacity=".09"/>
+  <path d="M70 192c0-69 37-116 105-116s105 47 105 116v38l25 35H45l25-35z" fill="url(#gold)"/>
+  <path d="M132 280c4 22 19 35 43 35s39-13 43-35" fill="none" stroke="#f7e4b8" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="282" cy="78" r="39" fill="#fff"/>
+  <circle cx="282" cy="78" r="29" fill="#d9a94c"/>
+  <path d="M282 59v21l14 9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 45l92-38 92 38-92 39z" fill="#fff"/>
+  <path d="M116 62v49c32 28 88 28 116 0V62l-58 25z" fill="#d9a94c"/>
+  <path d="M266 45v72" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="266" cy="124" r="9" fill="#fff"/>
+</g>
+<g fill="#fff" opacity=".78"><circle cx="100" cy="95" r="5"/><circle cx="1080" cy="350" r="7"/><circle cx="930" cy="440" r="4"/><path d="M1060 150l7 15 15 7-15 7-7 15-7-15-15-7 15-7z"/></g>
+</svg>
