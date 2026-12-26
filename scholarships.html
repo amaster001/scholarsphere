@@ -802,7 +802,7 @@ onAuthStateChanged(auth,async user=>{
 (function(){
  const photoSets={
   "UK-Europe":[
-   "https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82",
+   "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=82",
    "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1000&q=82",
    "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=82"
   ],
@@ -835,7 +835,19 @@ onAuthStateChanged(auth,async user=>{
    const choices=photoSets[group];
    const index=counters[group]++ % choices.length;
    const photo=document.createElement("div");photo.className="scholarship-photo";
-   const img=document.createElement("img");img.src=choices[index];img.alt="Illustrative photo of university study, students or campus; not an official image of this scholarship provider.";img.loading="lazy";img.decoding="async";img.onerror=function(){this.onerror=null;this.src="https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82";};
+   const img=document.createElement("img");img.src=choices[index];img.alt="Illustrative photo of university study, students or campus; not an official image of this scholarship provider.";img.loading="lazy";img.decoding="async";img.dataset.fallbackIndex="0";
+   img.onerror=function(){
+    const fallbacks=[
+     "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1000&q=82",
+     "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=82",
+     "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=82",
+     "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=82"
+    ];
+    const next=Number(this.dataset.fallbackIndex||0);
+    if(next<fallbacks.length){this.dataset.fallbackIndex=String(next+1);this.src=fallbacks[next];return;}
+    this.onerror=null;
+    this.src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23dbe7f2'/%3E%3Cstop offset='1' stop-color='%23a9bfd3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='500' fill='url(%23g)'/%3E%3Cpath d='M0 370h1200v130H0z' fill='%237c9a7d'/%3E%3Cpath d='M250 370V170h700v200M200 170h800L600 70z' fill='%23f7f8fa' stroke='%235d7187' stroke-width='12'/%3E%3Cpath d='M340 220h90v150h-90zm150 0h90v150h-90zm150 0h90v150h-90zm150 0h90v150h-90z' fill='%237d9bb5'/%3E%3C/svg%3E";
+   };
    const label=document.createElement("span");label.textContent="Illustrative image";
    photo.appendChild(img);photo.appendChild(label);
    const content=document.createElement("div");content.className="scholarship-content";
