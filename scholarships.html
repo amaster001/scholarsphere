@@ -681,9 +681,9 @@ function updateSaveButton(card){
 }
 function normalizeSearch(value){
  return String(value??'').toLocaleLowerCase()
-  .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .replace(/&amp;/g,' and ').replace(/['’]/g,'')
-  .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().replace(/\\s+/g,' ');
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 }
 function runFilter(){
  const query=normalizeSearch(search.value);
