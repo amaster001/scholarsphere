@@ -30,7 +30,7 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
 .panel-head{height:62px;display:flex;align-items:center;gap:12px;padding:0 19px;background:#fff;border-bottom:1px solid var(--line)}
 .panel-avatar{width:37px;height:37px;border-radius:50%;background:#edf2f8;display:grid;place-items:center;font-size:17px}
 .panel-head strong{display:block;font:800 13px Manrope;color:var(--navy)}.panel-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.welcome{margin:auto;text-align:center;max-width:420px;padding:28px}.messages-list[hidden],.composer[hidden]{display:none!important}.messages-list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}.message-bubble{max-width:min(78%,520px);align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:9px 12px;box-shadow:0 2px 8px #142b4908}.message-bubble.mine{align-self:flex-end;background:#eaf2ff;border-color:#d7e5fb;border-radius:12px 12px 3px 12px}.message-meta{font-size:9px;font-weight:800;color:var(--navy);margin-bottom:4px}.message-body{font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.message-time{font-size:8px;color:var(--muted);margin-top:5px;text-align:right}.composer{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #dfe5ee;border-radius:22px;padding:11px 14px;font:12px DM Sans,Arial;outline:none}.composer button{border:0;border-radius:22px;padding:0 18px;background:var(--navy);color:#fff;font-weight:800;font-size:11px}.composer button:disabled{opacity:.5}.chat-status{padding:7px 14px;font-size:10px;color:var(--muted);background:#fff}.welcome-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 17px;background:#eaf0f7;display:grid;place-items:center;font-size:32px}
+.welcome{margin:auto;text-align:center;max-width:420px;padding:28px}.profile-overlay{position:fixed;inset:0;background:#10234288;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.profile-overlay.open{display:flex}.profile-card{width:min(390px,100%);background:#fff;border-radius:18px;padding:22px}.profile-card h2{text-align:center;color:var(--navy);margin:8px 0}.profile-card p{text-align:center;color:var(--muted);font-size:12px}.profile-card button{border:0;border-radius:10px;padding:12px;background:var(--navy);color:white;font-weight:800}.profile-card .close{float:right;background:#edf2f9;color:var(--navy)}.message-meta button{border:0;background:transparent;color:var(--navy);font-weight:800;text-decoration:underline;padding:0;cursor:pointer}.messages-list[hidden],.composer[hidden]{display:none!important}.messages-list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}.message-bubble{max-width:min(78%,520px);align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:9px 12px;box-shadow:0 2px 8px #142b4908}.message-bubble.mine{align-self:flex-end;background:#eaf2ff;border-color:#d7e5fb;border-radius:12px 12px 3px 12px}.message-meta{font-size:9px;font-weight:800;color:var(--navy);margin-bottom:4px}.message-body{font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.message-time{font-size:8px;color:var(--muted);margin-top:5px;text-align:right}.composer{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #dfe5ee;border-radius:22px;padding:11px 14px;font:12px DM Sans,Arial;outline:none}.composer button{border:0;border-radius:22px;padding:0 18px;background:var(--navy);color:#fff;font-weight:800;font-size:11px}.composer button:disabled{opacity:.5}.chat-status{padding:7px 14px;font-size:10px;color:var(--muted);background:#fff}.welcome-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 17px;background:#eaf0f7;display:grid;place-items:center;font-size:32px}
 .welcome h2{font:800 20px Manrope;color:var(--navy);margin:0 0 9px}.welcome p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .preview-note{margin:0 20px 18px;padding:10px 13px;background:#fff8eb;border:1px solid #efdfbf;border-radius:9px;color:#806532;font-size:10px;line-height:1.6;text-align:center}
 .mobile-back{display:none}
@@ -65,7 +65,7 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
  <div class="messages-list" id="messagesList" hidden aria-live="polite"></div>
  <div class="chat-status" id="chatStatus">Choose a room to load its messages.</div>
  <form class="composer" id="messageForm" hidden><input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Write a respectful message..." aria-label="Write a message"><button id="sendBtn" type="submit">Send</button></form>
-</section></section></main>
+</section></section></main><div class="profile-overlay" id="profileOverlay"><div class="profile-card"><button class="close" id="profileClose">Close</button><h2 id="profileName">Member profile</h2><p id="profileHandle"></p><button id="addFriendBtn">Add Friend</button><p id="profileStatus"></p></div></div>
 <script>
 const shell=document.getElementById('shell'),roomButtons=[...document.querySelectorAll('.room')];let activeRoomId=null;let stopRoomListener=null;
 const panelTitle=document.getElementById('panelTitle'),panelSubtitle=document.getElementById('panelSubtitle'),panelAvatar=document.getElementById('panelAvatar'),welcomeIcon=document.getElementById('welcomeIcon'),welcomeTitle=document.getElementById('welcomeTitle'),welcomeText=document.getElementById('welcomeText');
@@ -86,7 +86,7 @@ document.getElementById('mobileBack').addEventListener('click',()=>shell.classLi
 <script type="module">
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, getDocs, setDoc, where } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const messagesList=document.getElementById("messagesList");
 const messageForm=document.getElementById("messageForm");
@@ -96,6 +96,7 @@ const chatStatus=document.getElementById("chatStatus");
 const welcome=document.getElementById("welcome");
 let currentUser=null;
 let activeRoom=null;
+let selectedProfile=null;
 
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function renderMessages(snapshot){
@@ -110,9 +111,10 @@ function renderMessages(snapshot){
     item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");
     const date=m.createdAt?.toDate?m.createdAt.toDate():null;
     const time=date?date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";
-    item.innerHTML='<div class="message-meta">'+safeText(m.senderName||"ScholarSphere member")+'</div><div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time)+'</div>';
+    item.innerHTML='<div class="message-meta"><button type="button" data-profile="'+safeText(m.senderId)+'">'+safeText(m.senderName||"ScholarSphere member")+'</button></div><div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time)+'</div>';
     messagesList.appendChild(item);
   });
+  messagesList.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>showProfile(b.dataset.profile)));
   messagesList.scrollTop=messagesList.scrollHeight;
 }
 function openRoom(name,icon){
@@ -131,6 +133,34 @@ function openRoom(name,icon){
   chatStatus.textContent="Messages update automatically.";
 }
 window.openCommunityRoom=openRoom;
+
+async function showProfile(uid){
+ if(!uid || uid===currentUser?.uid)return;
+ selectedProfile=uid;
+ const overlay=document.getElementById("profileOverlay");
+ const name=document.getElementById("profileName"),handle=document.getElementById("profileHandle");
+ const button=document.getElementById("addFriendBtn"),status=document.getElementById("profileStatus");
+ overlay.classList.add("open");name.textContent="Loading profile…";handle.textContent="";status.textContent="";button.disabled=true;
+ try{
+  const snap=await getDoc(doc(db,"publicProfiles",uid));
+  if(!snap.exists()){name.textContent="Profile unavailable";status.textContent="This member has not set up a public profile yet.";button.textContent="Unavailable";return;}
+  const p=snap.data();name.textContent=p.displayName||"ScholarSphere member";handle.textContent="@"+(p.username||"member");
+  const q=query(collection(db,"messageRequests"),where("senderId","==",currentUser.uid),where("recipientId","==",uid),limit(1));
+  const existing=await getDocs(q);
+  if(existing.docs[0]?.data().status==="pending"){button.textContent="Request Sent";status.textContent="Waiting for their response.";return;}
+  button.textContent="Add Friend";button.disabled=false;
+ }catch(e){console.error(e);name.textContent="Could not load profile";status.textContent="Please try again.";}
+}
+document.getElementById("profileClose").addEventListener("click",()=>document.getElementById("profileOverlay").classList.remove("open"));
+document.getElementById("profileOverlay").addEventListener("click",e=>{if(e.target.id==="profileOverlay")e.currentTarget.classList.remove("open");});
+document.getElementById("addFriendBtn").addEventListener("click",async()=>{
+ if(!selectedProfile||!currentUser)return;
+ const b=document.getElementById("addFriendBtn"),s=document.getElementById("profileStatus");
+ b.disabled=true;b.textContent="Sending…";
+ try{await addDoc(collection(db,"messageRequests"),{senderId:currentUser.uid,recipientId:selectedProfile,status:"pending",createdAt:serverTimestamp()});b.textContent="Request Sent";s.textContent="They can accept or decline in Private Messages → Requests.";}
+ catch(e){console.error(e);b.disabled=false;b.textContent="Add Friend";s.textContent="Could not send request. Please try again.";}
+});
+
 messageForm.addEventListener("submit",async event=>{
   event.preventDefault();
   const text=messageInput.value.trim();
