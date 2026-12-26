@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarship Alerts | ScholarSphere</title>
+<link rel="stylesheet" href="typography.css">
+<style>
+:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:25px max(18px,calc((100% - 1080px)/2)) 40px}
+.back{display:inline-flex;padding:9px 13px;border:1px solid #ffffff45;border-radius:10px;color:#f6dfaa;text-decoration:none;font-size:13px;font-weight:700}
+.hero h1{font:800 clamp(30px,5vw,43px) Manrope,Arial,sans-serif;margin:25px 0 8px;letter-spacing:-1px}
+.hero p{max-width:720px;color:#dce5f3;line-height:1.7;margin:0;font-size:14px}
+.wrap{max-width:1080px;margin:26px auto;padding:0 18px 45px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 9px 28px #14294a08}
+.panel h2{font:800 19px Manrope,Arial,sans-serif;color:var(--navy);margin:0 0 7px}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 19px}
+.field{margin:0 0 15px}.field label{display:block;font-size:12px;font-weight:800;color:#344866;margin-bottom:7px}
+.field select{width:100%;height:48px;border:1px solid #dfe6ef;border-radius:11px;padding:0 13px;font:14px 'DM Sans',Arial,sans-serif;background:#fff;color:var(--ink)}
+.field select:focus{outline:3px solid #1d416f14;border-color:#8ba3c4}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+button{border:0;border-radius:10px;padding:13px 18px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{font-size:12px;line-height:1.6;margin-top:13px;color:var(--muted);min-height:20px}
+.info{background:#f5f8fc;border:1px solid #e8edf4;border-radius:13px;padding:16px;margin-top:15px}
+.info b{display:block;color:var(--navy);font-size:13px;margin-bottom:6px}
+.info p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.notice{background:#fff8e9;border-left:3px solid var(--gold);border-radius:9px;padding:13px 14px;font-size:12px;line-height:1.7;color:#705a2d;margin-top:15px}
+.saved{font-size:13px;line-height:1.8;color:#52617a}
+.saved strong{color:var(--navy)}
+@media(max-width:700px){.hero{padding:20px 16px 30px}.wrap{grid-template-columns:1fr;padding:0 13px 30px;margin:18px auto}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+<h1>Scholarship Alerts</h1>
+<p>Save the countries, study level and funding opportunities you want ScholarSphere to help you keep track of.</p>
+</header>
+<main class="wrap">
+<section class="panel">
+<h2>Your alert preferences</h2>
+<p class="sub">Choose what matters to you. You can change these preferences whenever your plans change.</p>
+<form id="alertForm">
+<div class="field"><label for="country">Preferred destination</label><select id="country"><option value="Any country">Any country</option><option>Nigeria</option><option>Türkiye</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>China</option><option>Japan</option><option>South Korea</option><option>Saudi Arabia</option><option>Qatar</option><option>Brunei</option><option>Hungary</option><option>Other / Not decided</option></select></div>
+<div class="field"><label for="level">Study level</label><select id="level"><option value="Any level">Any level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Diploma</option><option>Short course</option></select></div>
+<div class="field"><label for="funding">Funding preference</label><select id="funding"><option value="Any funding">Any funding</option><option value="full">Fully funded</option><option value="support">Tuition + living support</option><option value="partial">Partial funding</option></select></div>
+<div class="actions"><button id="saveBtn" type="submit">Save my preferences</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<aside class="panel">
+<h2>How Scholarship Alerts work</h2>
+<p class="sub">Your preferences are saved securely in your ScholarSphere account.</p>
+<div class="info"><b>1. Choose your interests</b><p>Select your preferred destination, study level and funding type.</p></div>
+<div class="info"><b>2. Save to your account</b><p>Your choices stay with your profile, so you can review or update them when you return.</p></div>
+<div class="info"><b>3. Check the directory</b><p>Use your saved preferences as a guide when browsing the latest scholarship listings.</p></div>
+<div class="notice"><b>Important:</b> This first version saves your preferences only. It does not yet send automatic email, SMS or push notifications. Always check the official scholarship provider for eligibility and deadlines.</div>
+<div class="info" id="savedBox" hidden><b>Currently saved</b><p class="saved" id="savedText"></p></div>
+</aside>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const form=document.getElementById("alertForm");
+const country=document.getElementById("country"),level=document.getElementById("level"),funding=document.getElementById("funding");
+const status=document.getElementById("status"),saveBtn=document.getElementById("saveBtn");
+let currentUser=null;
+const showSaved=prefs=>{
+ country.value=prefs?.country||"Any country";
+ level.value=prefs?.level||"Any level";
+ funding.value=prefs?.funding||"Any funding";
+ if(prefs){
+  document.getElementById("savedBox").hidden=false;
+  document.getElementById("savedText").textContent="Destination: "+country.value+" · Study level: "+level.value+" · Funding: "+(funding.options[funding.selectedIndex]?.text||funding.value);
+ }
+};
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html?returnUrl="+encodeURIComponent("alerts.html"));return;}
+ currentUser=user;
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(snap.exists()&&snap.data().scholarshipAlerts)showSaved(snap.data().scholarshipAlerts);
+ }catch(error){
+  console.error("Could not load scholarship alert preferences:",error);
+  status.textContent="We could not load your saved preferences. You can still try saving them.";
+ }
+});
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser)return;
+ saveBtn.disabled=true;saveBtn.textContent="Saving…";status.textContent="";
+ const preferences={country:country.value,level:level.value,funding:funding.value,updatedAt:serverTimestamp()};
+ try{
+  await setDoc(doc(db,"users",currentUser.uid),{scholarshipAlerts:preferences},{merge:true});
+  showSaved(preferences);
+  status.textContent="Your scholarship alert preferences have been saved to your account.";
+ }catch(error){
+  console.error("Saving scholarship alert preferences failed:",error);
+  status.textContent="We could not save your preferences. Please check your connection and try again.";
+ }finally{saveBtn.disabled=false;saveBtn.textContent="Save my preferences";}
+});
+</script>
+</body>
+</html>
