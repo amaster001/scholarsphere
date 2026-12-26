@@ -11,6 +11,11 @@ button,a{ -webkit-tap-highlight-color:transparent }
 ::selection{background:#e8d5a8;color:#102342}
 
 body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at 15% 15%,#294a77 0,#172f54 34%,#0d1d37 75%);padding:22px;min-height:100vh;align-items:center}.box{max-width:430px;border:1px solid #ffffff50;border-radius:24px;padding:38px 32px;margin:auto;box-shadow:0 28px 80px #07132666}.box:before{content:'ScholarSphere';display:block;color:#17345c;font:800 17px Manrope,sans-serif;letter-spacing:-.5px;margin-bottom:27px}.box h2{font:800 29px Manrope,sans-serif;letter-spacing:-.8px}.box p{line-height:1.6}.box input{border:1px solid #dfe5ee;border-radius:11px;padding:15px;margin:7px 0 12px;font:14px 'DM Sans',sans-serif}.box input:focus{outline:none;border-color:#234b7d;box-shadow:0 0 0 3px #234b7d14}.box button{background:#e7bd69;color:#17263d;border-radius:11px;padding:15px;font:800 14px 'DM Sans',sans-serif;cursor:pointer}.box button:hover{background:#f0cb7f;transform:translateY(-1px)}.box a{color:#234b7d}
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap input{width:100%;padding-right:58px!important}
+.password-wrap .toggle-password{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:42px;height:40px;margin:0;padding:0;background:transparent!important;color:#234b7d!important;border:0;box-shadow:none;font-size:19px;cursor:pointer}
+.password-wrap .toggle-password:hover{transform:translateY(-50%);background:#f1f4f9!important}
+#msg[aria-live]{min-height:0}
 @media(max-width:480px){body{padding:14px}.box{padding:30px 22px;border-radius:20px}}
 
 </style>
@@ -21,7 +26,14 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 <p>Join ScholarSphere - It's Free!</p>
 <input id="name" type="text" placeholder="Full Name - e.g. Abdulmajid Muazu">
 <input id="email" type="email" placeholder="Email Address">
+<div class="password-wrap">
 <input id="password" type="password" placeholder="Create a strong password" minlength="8" autocomplete="new-password" aria-describedby="passwordRules">
+<button class="toggle-password" type="button" data-toggle="password" aria-label="Show password" aria-pressed="false">👁</button>
+</div>
+<div class="password-wrap">
+<input id="confirmPassword" type="password" placeholder="Confirm password" minlength="8" autocomplete="new-password" aria-label="Confirm password">
+<button class="toggle-password" type="button" data-toggle="confirmPassword" aria-label="Show confirmation password" aria-pressed="false">👁</button>
+</div>
 <div id="passwordRules" style="margin:2px 0 12px;padding:12px;background:#f5f7fb;border:1px solid #e5eaf1;border-radius:11px;color:#68778e;font-size:12px;line-height:1.9">
 <strong style="display:block;color:#17263d;margin-bottom:3px">Password must contain:</strong>
 <div data-rule="length">○ At least 8 characters</div>
@@ -31,7 +43,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 <div data-rule="symbol">○ One special character (! @ # $ ...)</div>
 </div>
 <button id="createBtn">Create Account →</button>
-<p id="msg"></p>
+<p id="msg" aria-live="polite"></p>
 <p style="text-align:center">Already have account? <a href="login.html">Login</a></p>
 </div>
 
@@ -39,6 +51,17 @@ body{font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at
 const passwordInput = document.getElementById("password");
 const createBtn = document.getElementById("createBtn");
 const msg = document.getElementById("msg");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+document.querySelectorAll("[data-toggle]").forEach(toggle => {
+  toggle.addEventListener("click", () => {
+    const field = document.getElementById(toggle.dataset.toggle);
+    const showing = field.type === "password";
+    field.type = showing ? "text" : "password";
+    toggle.textContent = showing ? "◉" : "👁";
+    toggle.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    toggle.setAttribute("aria-pressed", String(showing));
+  });
+});
 const passwordRules = {
   length: value => value.length >= 8,
   upper: value => /[A-Z]/.test(value),
@@ -71,6 +94,11 @@ createBtn.addEventListener("click", async () => {
   msg.style.color = "red";
   if (!name) { msg.textContent = "Please enter your full name."; return; }
   if (!email || !pass) { msg.textContent = "Please fill in your email and password."; return; }
+  if (pass !== confirmPasswordInput.value) {
+    msg.textContent = "Passwords do not match. Please check both fields.";
+    confirmPasswordInput.focus();
+    return;
+  }
   if (!validPassword(pass)) {
     msg.textContent = "Password must meet all 5 requirements shown above.";
     passwordInput.focus();
@@ -79,7 +107,7 @@ createBtn.addEventListener("click", async () => {
   createBtn.disabled = true;
   createBtn.textContent = "Creating account...";
   msg.style.color = "#16834a";
-  msg.textContent = "Connecting securely...";
+  msg.textContent = "";
   try {
     const [{ auth, db }, authSdk, firestoreSdk] = await Promise.all([
       import("./firebase.js"),
