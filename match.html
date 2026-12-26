@@ -21,7 +21,7 @@
 <div class="field"><label for="level">Study level *</label><select id="level" required><option value="">Choose study level</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>Diploma</option></select></div>
 <div class="field"><label for="subject">Intended subject / field</label><input id="subject" placeholder="e.g. Computer Science, Medicine"></div>
 <div class="field"><label for="destination">Preferred destination (optional)</label><input id="destination" placeholder="e.g. Türkiye, Qatar, Any country"></div>
-<div class="field"><label for="funding">Funding preference</label><select id="funding"><option value="">Any funding type</option><option value="support">Tuition + living support</option><option value="partial">Partial / tuition discount</option></select></div>
+<div class="field"><label for="funding">Funding preference</label><select id="funding"><option value="">Any funding type</option><option value="full">Fully funded</option><option value="support">Tuition + living support</option><option value="partial">Partial / tuition discount</option></select></div>
 </div>
 <div class="actions"><button class="primary" type="submit">Find my matches →</button><button class="secondary" type="reset">Clear form</button></div>
 </form>
@@ -31,7 +31,8 @@
 </main>
 <footer class="footer">ScholarSphere is an independent scholarship information directory. We do not award scholarships or submit applications. Confirm every requirement and deadline with the official provider.</footer>
 <script type="module">
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 onAuthStateChanged(auth,user=>{if(!user)location.replace("login.html?returnUrl="+encodeURIComponent("match.html"));});
 </script>
@@ -48,8 +49,30 @@ function countryAppears(text,country){
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const home=document.getElementById('home').value.trim(),level=document.getElementById('level').value,subject=document.getElementById('subject').value.trim(),destination=document.getElementById('destination').value.trim(),funding=document.getElementById('funding').value;
- const response=await fetch('scholarships.html');const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');
- const cards=[...doc.querySelectorAll('.card')];let matches=[];
+ const submitButton=form.querySelector('button[type="submit"]');
+ submitButton.disabled=true;submitButton.textContent='Finding matches…';
+ try {
+ const response=await fetch('scholarships.html',{cache:'no-store'});if(!response.ok)throw new Error('Could not load scholarship directory');
+ const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');
+ const controlSnapshot=await getDocs(collection(db,'scholarshipControls'));
+ const controls=new Map(controlSnapshot.docs.map(item=>[item.id,item.data()]));
+ const cards=[...doc.querySelectorAll('.card')].filter(card=>{
+  const key=(card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const control=controls.get(key)||{};
+  return control.published!==false&&control.deleted!==true;
+ });
+ // Include administrator-added scholarships, which are loaded from Firestore on the directory page.
+ controlSnapshot.docs.forEach(item=>{
+  const data=item.data();if(data.custom!==true||data.published===false||data.deleted===true)return;
+  const card=doc.createElement('article');card.className='card';
+  card.dataset.name=data.title||item.id;card.dataset.country=data.country||'';
+  card.dataset.level=data.level||"Bachelor's";card.dataset.funding=['full','partial'].includes(data.funding)?data.funding:'support';
+  const title=doc.createElement('h2');title.textContent=data.title||'Scholarship';card.appendChild(title);
+  const provider=doc.createElement('p');provider.className='provider';provider.textContent=data.provider||'Official provider';card.appendChild(provider);
+  const detail=doc.createElement('p');detail.textContent=[data.eligibility,data.benefits,data.level,data.country].filter(Boolean).join(' ');card.appendChild(detail);
+  cards.push(card);
+ });
+ let matches=[];
  cards.forEach(card=>{
   const text=card.innerText||'',t=norm(text),lev=card.dataset.level||'',country=card.dataset.country||'';
   if(!lev.includes(level))return;
@@ -57,7 +80,7 @@ form.addEventListener('submit',async e=>{
   if(destination&&norm(destination)!=='any country'&&!norm(country).includes(norm(destination)))return;
   const explicitlyNigerian=/nigerian citizens|domiciled nigeria|nigeria-specific|nigerian applicants/.test(t);
   if(explicitlyNigerian&&!countryAppears(text,home))return;
-  const broad=/international applicants|international students|all nationalities|international fee status|international applicants from|open to international|students from outside|international student quota/.test(t);
+  const broad=/international applicants|international students|all nationalities|any nationality|international fee status|open to international|students from outside|international student quota|foreign students|foreign nationals|eligible foreign|non-citizens|non-citizen|non-domestic students|citizens of any country/.test(t);
   const named=countryAppears(text,home);
   if(!broad&&!named)return;
   let score=2,notes=[];
@@ -83,6 +106,12 @@ form.addEventListener('submit',async e=>{
   list.appendChild(item);
  });
  results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
+ } catch(error) {
+  console.error('Scholarship matching failed:',error);
+  document.getElementById('resultSummary').textContent='We could not load the latest scholarship list. Please try again.';
+  list.innerHTML='<div class="empty">Scholarship matching is temporarily unavailable. Please refresh and try again.</div>';
+  results.style.display='block';
+ } finally {submitButton.disabled=false;submitButton.textContent='Find my matches →';}
 });
 form.addEventListener('reset',()=>{results.style.display='none';});
 </script>
