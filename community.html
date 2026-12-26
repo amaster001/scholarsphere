@@ -30,7 +30,7 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
 .panel-head{height:62px;display:flex;align-items:center;gap:12px;padding:0 19px;background:#fff;border-bottom:1px solid var(--line)}
 .panel-avatar{width:37px;height:37px;border-radius:50%;background:#edf2f8;display:grid;place-items:center;font-size:17px}
 .panel-head strong{display:block;font:800 13px Manrope;color:var(--navy)}.panel-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.welcome{margin:auto;text-align:center;max-width:420px;padding:28px}.welcome-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 17px;background:#eaf0f7;display:grid;place-items:center;font-size:32px}
+.welcome{margin:auto;text-align:center;max-width:420px;padding:28px}.messages-list{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}.message-bubble{max-width:min(78%,520px);align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:9px 12px;box-shadow:0 2px 8px #142b4908}.message-bubble.mine{align-self:flex-end;background:#eaf2ff;border-color:#d7e5fb;border-radius:12px 12px 3px 12px}.message-meta{font-size:9px;font-weight:800;color:var(--navy);margin-bottom:4px}.message-body{font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.message-time{font-size:8px;color:var(--muted);margin-top:5px;text-align:right}.composer{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #dfe5ee;border-radius:22px;padding:11px 14px;font:12px DM Sans,Arial;outline:none}.composer button{border:0;border-radius:22px;padding:0 18px;background:var(--navy);color:#fff;font-weight:800;font-size:11px}.composer button:disabled{opacity:.5}.chat-status{padding:7px 14px;font-size:10px;color:var(--muted);background:#fff}.welcome-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 17px;background:#eaf0f7;display:grid;place-items:center;font-size:32px}
 .welcome h2{font:800 20px Manrope;color:var(--navy);margin:0 0 9px}.welcome p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .preview-note{margin:0 20px 18px;padding:10px 13px;background:#fff8eb;border:1px solid #efdfbf;border-radius:9px;color:#806532;font-size:10px;line-height:1.6;text-align:center}
 .mobile-back{display:none}
@@ -75,7 +75,7 @@ roomButtons.forEach(btn=>btn.addEventListener('click',()=>{
  panelTitle.textContent=name;panelSubtitle.textContent='Public discussion room · Preview';panelAvatar.textContent=icon;welcomeIcon.textContent=icon;welcomeTitle.textContent=name;
  welcomeText.textContent=desc+'. This room will allow members to exchange ideas respectfully when secure messaging and moderation are ready.';
  shell.classList.add('show-panel');
- openRoom(name,icon);
+ window.openCommunityRoom?.(name,icon);
 }));
 document.getElementById('roomSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();roomButtons.forEach(btn=>btn.hidden=!(btn.dataset.name.toLowerCase().includes(q)||btn.dataset.desc.toLowerCase().includes(q)));
@@ -130,6 +130,7 @@ function openRoom(name,icon){
   });
   chatStatus.textContent="Messages update automatically.";
 }
+window.openCommunityRoom=openRoom;
 messageForm.addEventListener("submit",async event=>{
   event.preventDefault();
   const text=messageInput.value.trim();
