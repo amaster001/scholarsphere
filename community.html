@@ -61,11 +61,13 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
 </aside>
 <section class="panel" id="panel">
  <div class="panel-head"><button class="mobile-back" id="mobileBack" type="button" aria-label="Back to rooms">←</button><div class="panel-avatar" id="panelAvatar">🌐</div><div><strong id="panelTitle">ScholarSphere Community</strong><small id="panelSubtitle">Select a discussion room to view its space</small></div></div>
- <div class="welcome"><div class="welcome-icon" id="welcomeIcon">🌍</div><h2 id="welcomeTitle">Welcome to the community</h2><p id="welcomeText">Choose a discussion room from the list to see its details. ScholarSphere brings learners together to share knowledge and opportunities.</p></div>
- <div class="preview-note">PREVIEW MODE · Room conversations are not live yet. Messages are not being sent or stored.</div>
+ <div class="welcome" id="welcome"><div class="welcome-icon" id="welcomeIcon">🌍</div><h2 id="welcomeTitle">Welcome to the community</h2><p id="welcomeText">Choose a discussion room from the list to see its conversations.</p></div>
+ <div class="messages-list" id="messagesList" hidden aria-live="polite"></div>
+ <div class="chat-status" id="chatStatus">Choose a room to load its messages.</div>
+ <form class="composer" id="messageForm" hidden><input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Write a respectful message..." aria-label="Write a message"><button id="sendBtn" type="submit">Send</button></form>
 </section></section></main>
 <script>
-const shell=document.getElementById('shell'),roomButtons=[...document.querySelectorAll('.room')];
+const shell=document.getElementById('shell'),roomButtons=[...document.querySelectorAll('.room')];let activeRoomId=null;let stopRoomListener=null;
 const panelTitle=document.getElementById('panelTitle'),panelSubtitle=document.getElementById('panelSubtitle'),panelAvatar=document.getElementById('panelAvatar'),welcomeIcon=document.getElementById('welcomeIcon'),welcomeTitle=document.getElementById('welcomeTitle'),welcomeText=document.getElementById('welcomeText');
 roomButtons.forEach(btn=>btn.addEventListener('click',()=>{
  roomButtons.forEach(x=>x.classList.remove('active'));btn.classList.add('active');
@@ -73,6 +75,7 @@ roomButtons.forEach(btn=>btn.addEventListener('click',()=>{
  panelTitle.textContent=name;panelSubtitle.textContent='Public discussion room · Preview';panelAvatar.textContent=icon;welcomeIcon.textContent=icon;welcomeTitle.textContent=name;
  welcomeText.textContent=desc+'. This room will allow members to exchange ideas respectfully when secure messaging and moderation are ready.';
  shell.classList.add('show-panel');
+ openRoom(name,icon);
 }));
 document.getElementById('roomSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();roomButtons.forEach(btn=>btn.hidden=!(btn.dataset.name.toLowerCase().includes(q)||btn.dataset.desc.toLowerCase().includes(q)));
@@ -81,9 +84,75 @@ document.getElementById('messagesTab').addEventListener('click',()=>window.locat
 document.getElementById('mobileBack').addEventListener('click',()=>shell.classList.remove('show-panel'));
 </script>
 <script type="module">
-import { auth } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-onAuthStateChanged(auth,user=>{if(!user){window.location.replace("login.html");return;}document.body.style.visibility="visible";});
+import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const messagesList=document.getElementById("messagesList");
+const messageForm=document.getElementById("messageForm");
+const messageInput=document.getElementById("messageInput");
+const sendBtn=document.getElementById("sendBtn");
+const chatStatus=document.getElementById("chatStatus");
+const welcome=document.getElementById("welcome");
+let currentUser=null;
+let activeRoom=null;
+
+function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderMessages(snapshot){
+  messagesList.innerHTML="";
+  if(snapshot.empty){
+    messagesList.innerHTML='<div class="welcome"><div class="welcome-icon">💬</div><h2>No messages yet</h2><p>Be respectful and start the discussion.</p></div>';
+    return;
+  }
+  snapshot.forEach(docSnap=>{
+    const m=docSnap.data();
+    const item=document.createElement("article");
+    item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");
+    const date=m.createdAt?.toDate?m.createdAt.toDate():null;
+    const time=date?date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";
+    item.innerHTML='<div class="message-meta">'+safeText(m.senderName||"ScholarSphere member")+'</div><div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time)+'</div>';
+    messagesList.appendChild(item);
+  });
+  messagesList.scrollTop=messagesList.scrollHeight;
+}
+function openRoom(name,icon){
+  activeRoom=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(stopRoomListener){stopRoomListener();stopRoomListener=null;}
+  welcome.hidden=true;
+  messagesList.hidden=false;
+  messageForm.hidden=false;
+  messagesList.innerHTML="";
+  chatStatus.textContent="Loading room messages…";
+  const q=query(collection(db,"communityRooms",activeRoom,"messages"),orderBy("createdAt","asc"),limit(100));
+  stopRoomListener=onSnapshot(q,renderMessages,error=>{
+    console.error("Community room load error:",error);
+    chatStatus.textContent="Could not load messages. Please refresh and try again.";
+  });
+  chatStatus.textContent="Messages update automatically.";
+}
+messageForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const text=messageInput.value.trim();
+  if(!text||!activeRoom||!currentUser)return;
+  sendBtn.disabled=true;
+  try{
+    await addDoc(collection(db,"communityRooms",activeRoom,"messages"),{
+      senderId:currentUser.uid,
+      senderName:currentUser.displayName||"ScholarSphere member",
+      text,
+      createdAt:serverTimestamp()
+    });
+    messageInput.value="";
+  }catch(error){
+    console.error("Community send error:",error);
+    chatStatus.textContent="Message could not be sent. Check your connection or permissions.";
+  }finally{sendBtn.disabled=false;}
+});
+onAuthStateChanged(auth,user=>{
+  if(!user){window.location.replace("login.html");return;}
+  currentUser=user;
+  document.body.style.visibility="visible";
+});
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);window.location.replace("login.html");});
 </script>
 </body></html>
