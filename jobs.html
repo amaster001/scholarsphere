@@ -46,6 +46,78 @@ footer{background:#0b1530;color:#c2cce0;padding:28px 0}.foot{display:flex;justif
 .jobcategory{padding:0 0 16px!important}.category-photo{height:116px;background-size:cover;background-position:center}.jobcategory .emoji{margin-top:13px!important}@media(max-width:700px){.category-photo{height:100px}}
 /* Keep filtered cards hidden even when card CSS defines display:flex/grid. */
 [hidden]{display:none!important}
+ 
+/* ScholarSphere Jobs — refined global career marketplace */
+:root{--navy:#0b1933;--navy2:#183b68;--gold:#e2b75e;--paper:#f3f6fb;--ink:#15243c;--muted:#65748b;--line:#e2e8f1}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 4px 18px #0b19330a}
+.brand{font-size:25px;letter-spacing:-1.1px}
+.navlinks a{transition:color .18s ease}
+.navlinks a:hover,.navlinks a.active{color:#a47727}
+.hero{padding:70px 0 88px;background-image:linear-gradient(105deg,rgba(7,20,43,.97),rgba(20,57,101,.82)),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85');background-position:center 42%;background-size:cover}
+.hero .container{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ffffff30;border-radius:30px;background:#ffffff12}
+.hero h1{max-width:760px;font-size:clamp(38px,5.4vw,61px);line-height:1.08;letter-spacing:-2px;margin:19px 0 15px}
+.hero p{font-size:16px;max-width:680px;color:#e0e8f5}
+.search-panel{border:1px solid #dce4ef;border-radius:20px;padding:24px;box-shadow:0 22px 55px #0b19331a}
+.search-title{font-size:18px;margin-bottom:18px}
+.field label{font-size:11px;letter-spacing:.025em}
+.field input,.field select{height:49px;border-radius:11px;background:#fbfcfe;border-color:#d9e1ec;font-size:13px}
+.field input:focus,.field select:focus{background:#fff;border-color:#7895bd;box-shadow:0 0 0 4px #1d416f16}
+.searchbtn{height:49px;border-radius:11px;background:linear-gradient(135deg,#f0cf83,#d9ad55);box-shadow:0 6px 15px #a77a291f;transition:transform .18s,box-shadow .18s}
+.searchbtn:hover{transform:translateY(-1px);box-shadow:0 9px 20px #a77a2930}
+.stats{gap:14px;margin:26px 0 42px}
+.stat{padding:18px 20px;border-radius:16px;box-shadow:0 5px 18px #10234206}
+.stat b{font-size:22px;letter-spacing:-.5px}
+.stat span{display:block;margin-top:4px;font-size:12px}
+.sectionhead{margin:42px 0 17px}
+.sectionhead h2{font-size:25px;letter-spacing:-.7px}
+.sectionhead p{font-size:13px}
+.path{padding:23px;border-radius:18px;box-shadow:0 7px 24px #10234208}
+.pathicon{width:56px;height:56px;flex-basis:56px;border-radius:17px;background:linear-gradient(145deg,#edf3fb,#e2eaf5)}
+.path h3{font-size:18px}
+.path a{background:#f7efdF;border:1px solid #eee1c5;transition:background .18s}
+.path a:hover{background:#f1e2bf}
+.jobcategory{border-radius:16px;box-shadow:0 6px 20px #10234208}
+.jobcategory h3{font-size:14px}
+.jobcategory small{background:#f0f4f9;color:#3e5576}
+.countrychip{padding:10px 15px;transition:all .18s}
+.countrychip:hover,.countrychip.active{background:#e8eef7;border-color:#aebfd7;transform:translateY(-1px)}
+.note{border-radius:14px;padding:16px 18px;line-height:1.75}
+#vacancy-results{scroll-margin-top:92px}
+.cards{gap:18px}
+.jobcard{border-radius:18px!important;padding:17px!important;box-shadow:0 8px 25px #1023420a!important}
+.jobcard:hover{box-shadow:0 17px 38px #10234216!important}
+.jobcard .jobphoto{height:174px!important;margin:-17px -17px 17px!important;width:calc(100% + 34px)!important;border-radius:17px 17px 0 0!important;position:relative}
+.jobphoto span{position:absolute;left:13px;bottom:12px;padding:7px 10px;border-radius:7px;background:#0b1933d9;color:#fff;font-size:9px;font-weight:800;letter-spacing:.07em}
+.jobtop h3{font-size:17px;line-height:1.35}
+.company{font-size:12px}
+.companymark{width:40px;height:40px;flex:0 0 40px;border:1px solid #e5eaf1;border-radius:11px;background:#fff;display:grid;place-items:center}
+.companymark img{width:26px;height:26px;object-fit:contain}
+.tag{border-radius:30px;padding:6px 9px;background:#f0f4f9;color:#52647f;font-size:10px}
+.jobdesc{font-size:12px;line-height:1.75;color:#53637a}
+.jobmeta{gap:9px}
+.jobmeta div{padding:11px;border-radius:10px}
+.supportbox{border-radius:12px;background:#fbf8f0;border-color:#eee2c7}
+.details-toggle{border-radius:9px;padding:10px 13px;background:#f3f6fa;border:1px solid #e1e7f0;color:#344b6c;font-weight:800;cursor:pointer}
+.details-toggle:hover{background:#eaf0f7}
+.apply{border-radius:10px;background:linear-gradient(135deg,#183b68,#0b1933);padding:11px 15px;transition:transform .18s,box-shadow .18s}
+.apply:hover{transform:translateY(-1px);box-shadow:0 7px 17px #0b193333}
+.employer{background:#fff;border:1px solid #e5eaf2;border-radius:16px;padding:18px;box-shadow:0 7px 22px #10234208;transition:transform .18s,box-shadow .18s}
+.employer:hover{transform:translateY(-2px);box-shadow:0 13px 28px #10234212}
+.employer-head{display:flex;align-items:center;gap:11px}
+.employer-logo{width:34px;height:34px;object-fit:contain;border:1px solid #e8edf4;border-radius:9px;padding:4px}
+.employer h3{font:800 15px Manrope;color:var(--navy);margin:0}
+.employer p{min-height:0}
+.employer a{background:#f3f6fa;border:1px solid #e4eaf2;color:#304967}
+.empty{border-radius:15px;padding:32px}
+footer{margin-top:20px}
+:focus-visible{outline:3px solid #d9ad55!important;outline-offset:3px}
+@media(max-width:900px){.hero{padding:58px 0 76px}.searchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.field:first-child{grid-column:1/-1}.searchbtn{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.hero{padding:43px 0 64px}.hero h1{font-size:37px;letter-spacing:-1.2px}.hero p{font-size:13px}.search-panel{padding:16px;border-radius:16px}.stats{margin:18px 0 32px}.stat{padding:13px}.stat b{font-size:18px}.stat span{font-size:10px}.sectionhead h2{font-size:21px}.cards{grid-template-columns:1fr}.jobcard .jobphoto{height:150px!important}.jobmeta{grid-template-columns:1fr 1fr}.navlinks{flex-wrap:wrap}.pathgrid{grid-template-columns:1fr}}
+@media(max-width:380px){.hero h1{font-size:32px}.searchgrid{grid-template-columns:1fr}.field:first-child,.searchbtn{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
 </style>
   <link rel="stylesheet" href="typography.css">
 </head>
