@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102342"><title>Create your Community profile | ScholarSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102342;--gold:#d9ad55;--muted:#748096;--line:#e5eaf0;--bg:#eef2f6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);font-family:'DM Sans',Arial,sans-serif;color:#17263d;display:grid;place-items:center;padding:18px}
+.card{width:min(480px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 36px #152b4710}
+.brand{font:800 22px Manrope;color:var(--navy);text-decoration:none;letter-spacing:-.7px}.brand span{color:#c58b32}
+h1{font:800 23px Manrope;color:var(--navy);margin:25px 0 8px}p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:15px 0 7px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px 'DM Sans',Arial;outline:none;background:#fff}
+input:focus,textarea:focus{border-color:#9aafc8}textarea{min-height:85px;resize:vertical}
+.hint{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.handle{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding-left:12px;color:var(--muted);font-size:14px}.handle input{border:0}
+button{width:100%;border:0;border-radius:10px;padding:13px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.error{min-height:18px;color:#b42318;font-size:11px;margin-top:12px}.privacy{margin-top:17px;padding:12px;background:#f5f8fb;border-radius:10px;font-size:10px;line-height:1.6;color:#68778b}
+@media(max-width:480px){.card{padding:22px}}
+</style></head>
+<body>
+<main class="card">
+<a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a>
+<h1>Create your Community profile</h1>
+<p>Before joining discussions or sending friend requests, choose the username and profile other members will see.</p>
+<form id="profileForm">
+<label for="displayName">Display name</label>
+<input id="displayName" maxlength="60" required autocomplete="name" placeholder="Your name">
+<label for="username">Choose your username</label>
+<div class="handle"><span>@</span><input id="username" maxlength="20" minlength="3" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="your_username"></div>
+<div class="hint">3–20 characters. Use lowercase letters, numbers or underscore. This must be unique.</div>
+<label for="bio">Short bio (optional)</label>
+<textarea id="bio" maxlength="160" placeholder="A little about your interests..."></textarea>
+<div class="privacy">Your public profile shows only your display name, username and optional bio. Your email address and phone number are not displayed.</div>
+<button id="createBtn" type="submit">Create my profile</button>
+<div class="error" id="formError" role="alert"></div>
+</form>
+</main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {doc,getDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+let currentUser=null;
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return;}
+ currentUser=user;
+ $("displayName").value=user.displayName||"";
+ try{
+  const existing=await getDoc(doc(db,"publicProfiles",user.uid));
+  if(existing.exists()){location.replace("community.html");return;}
+ }catch(error){$("formError").textContent="Could not check your profile. Please refresh and try again.";}
+});
+$("username").addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);});
+$("profileForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser)return;
+ const displayName=$("displayName").value.trim();
+ const username=$("username").value.trim().toLowerCase();
+ const bio=$("bio").value.trim();
+ const error=$("formError"),button=$("createBtn");
+ error.textContent="";
+ if(displayName.length<2||displayName.length>60){error.textContent="Display name must be between 2 and 60 characters.";return;}
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){error.textContent="Username must be 3–20 characters using lowercase letters, numbers or underscore.";return;}
+ button.disabled=true;button.textContent="Creating profile…";
+ try{
+  const profileRef=doc(db,"publicProfiles",currentUser.uid);
+  const claimRef=doc(db,"usernameClaims",username);
+  await runTransaction(db,async tx=>{
+   const [profileSnap,claimSnap]=await Promise.all([tx.get(profileRef),tx.get(claimRef)]);
+   if(profileSnap.exists())throw new Error("Your Community profile already exists. Refresh this page.");
+   if(claimSnap.exists())throw new Error("That username is already taken. Please choose another.");
+   tx.set(claimRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
+   tx.set(profileRef,{
+    uid:currentUser.uid,username,usernameLower:username,displayName,bio,
+    createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+   });
+  });
+  location.replace("community.html");
+ }catch(e){
+  console.error("Create Community profile:",e);
+  error.textContent=e.code==="permission-denied"?"Profile setup is not enabled in the current Firebase security rules yet. The site owner must publish the updated Community rules.":(e.message||"Could not create your profile. Please try again.");
+  button.disabled=false;button.textContent="Create my profile";
+ }
+});
+</script>
+</body></html>
