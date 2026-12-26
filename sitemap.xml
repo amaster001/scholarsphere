@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://amaster001.github.io/scholarsphere/</loc><priority>1.0</priority></url>
   <url><loc>https://amaster001.github.io/scholarsphere/scholarships.html</loc><priority>0.9</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/jobs.html</loc><priority>0.8</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/non-degree-jobs.html</loc><priority>0.7</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/job-category.html</loc><priority>0.6</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/internships.html</loc><priority>0.8</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/courses.html</loc><priority>0.8</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/academy.html</loc><priority>0.8</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/fellowships.html</loc><priority>0.7</priority></url>
+  <url><loc>https://amaster001.github.io/scholarsphere/grants.html</loc><priority>0.7</priority></url>
   <url><loc>https://amaster001.github.io/scholarsphere/about.html</loc><priority>0.6</priority></url>
   <url><loc>https://amaster001.github.io/scholarsphere/contact.html</loc><priority>0.6</priority></url>
   <url><loc>https://amaster001.github.io/scholarsphere/privacy.html</loc><priority>0.5</priority></url>
