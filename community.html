@@ -44,11 +44,11 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
 }
 </style></head>
 <body>
-<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><span id="communityNotice" style="font-size:10px;font-weight:800;color:#9a6b22"></span><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
 <main><section class="shell" id="shell">
 <aside class="sidebar">
  <div class="side-head"><div class="side-title"><h1>Community</h1><span class="online-label">GLOBAL COMMUNITY</span></div>
- <input id="roomSearch" class="search" type="search" placeholder="Search discussion rooms..." aria-label="Search discussion rooms">
+ <input id="roomSearch" class="search" type="search" placeholder="Search discussion rooms..." aria-label="Search discussion rooms"><input id="messageSearch" class="search" type="search" placeholder="Search messages in this room..." aria-label="Search messages" style="margin-top:8px">
  <div class="tabs"><button class="tab active" id="roomsTab" type="button">DISCUSSION ROOMS</button><button class="tab" id="messagesTab" type="button">PRIVATE MESSAGES ↗</button></div></div>
  <div class="room-list" id="roomList">
   <button class="room" data-name="International Students" data-icon="🌍" data-desc="Study abroad, student life and experiences"><span class="room-icon">🌍</span><span class="room-copy"><span class="room-name">International Students</span><span class="room-desc">Study abroad, student life and experiences</span></span><span class="room-state">ROOM</span></button>
@@ -65,7 +65,7 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
  <div class="messages-list" id="messagesList" hidden aria-live="polite"></div>
  <div class="chat-status" id="chatStatus">Choose a room to load its messages.</div>
  <div class="reply-preview" id="replyPreview"><span id="replyPreviewText"></span><button type="button" id="cancelReply" aria-label="Cancel reply">×</button></div><form class="composer" id="messageForm" hidden><input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Write a respectful message..." aria-label="Write a message"><button id="sendBtn" type="submit">Send</button></form>
-</section></section></main><div class="profile-overlay" id="profileOverlay"><div class="profile-card"><button class="close" id="profileClose">Close</button><h2 id="profileName">Member profile</h2><p id="profileHandle"></p><button id="addFriendBtn">Add Friend</button><p id="profileStatus"></p></div></div>
+</section></section></main><div class="profile-overlay" id="profileOverlay"><div class="profile-card"><button class="close" id="profileClose">Close</button><h2 id="profileName">Member profile</h2><p id="profileHandle"></p><button id="addFriendBtn">Add Friend</button><button id="blockMemberBtn" style="margin:8px 0;background:#edf2f9;color:#102342">Block member</button><button id="reportMemberBtn" style="margin:8px 0;background:#fff3e8;color:#8a4b16">Report member</button><p id="profileStatus"></p></div></div>
 <script>
 const shell=document.getElementById('shell'),roomButtons=[...document.querySelectorAll('.room')];let activeRoomId=null;let stopRoomListener=null;
 const panelTitle=document.getElementById('panelTitle'),panelSubtitle=document.getElementById('panelSubtitle'),panelAvatar=document.getElementById('panelAvatar'),welcomeIcon=document.getElementById('welcomeIcon'),welcomeTitle=document.getElementById('welcomeTitle'),welcomeText=document.getElementById('welcomeText');
@@ -98,15 +98,21 @@ let currentUser=null;
 let activeRoom=null;
 let selectedProfile=null;
 let replyTarget=null;
+let presenceTimer=null;
+let roomMessagesCache=[];
+let stopNoticeListener=null;
 
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function renderMessages(snapshot){
+  roomMessagesCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  const term=(document.getElementById("messageSearch").value||"").trim().toLowerCase();
+  const visibleDocs=snapshot.docs.filter(d=>!term||String(d.data().text||"").toLowerCase().includes(term));
   messagesList.innerHTML="";
   if(snapshot.empty){
     messagesList.innerHTML='<div class="welcome"><div class="welcome-icon">💬</div><h2>No messages yet</h2><p>Be respectful and start the discussion.</p></div>';
     return;
   }
-  snapshot.forEach(docSnap=>{
+  visibleDocs.forEach(docSnap=>{
     const m=docSnap.data();
     const own=m.senderId===currentUser?.uid;
     const item=document.createElement("article");
@@ -121,6 +127,7 @@ function renderMessages(snapshot){
   });
   messagesList.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>showProfile(b.dataset.profile)));
   messagesList.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>handleMessageAction(b.dataset.action,b.dataset.id)));
+  if(!visibleDocs.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2><p>Try another search.</p></div>';
   messagesList.scrollTop=messagesList.scrollHeight;
 }
 async function handleMessageAction(action,id){
@@ -155,6 +162,7 @@ function clearReply(){
   document.getElementById("replyPreviewText").textContent="";
 }
 document.getElementById("cancelReply").addEventListener("click",clearReply);
+document.getElementById("messageSearch").addEventListener("input",()=>{if(!activeRoom)return;const term=document.getElementById("messageSearch").value.trim().toLowerCase();messagesList.innerHTML="";const matches=roomMessagesCache.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));matches.forEach(m=>{const item=document.createElement("article");item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");item.innerHTML='<div class="message-meta">' + safeText(m.senderName||"Member") + '</div><div class="message-body">' + safeText(m.text) + '</div>';messagesList.append(item);});if(!matches.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2></div>';});
 function openRoom(name,icon){
   activeRoom=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   if(stopRoomListener){stopRoomListener();stopRoomListener=null;}
@@ -184,6 +192,7 @@ async function showProfile(uid){
   const snap=await getDoc(doc(db,"publicProfiles",uid));
   if(!snap.exists()){name.textContent="Profile unavailable";status.textContent="This member has not set up a public profile yet.";button.textContent="Unavailable";return;}
   const p=snap.data();name.textContent=p.displayName||"ScholarSphere member";handle.textContent="@"+(p.username||"member");
+  const presence=await getDoc(doc(db,"presence",uid));const online=presence.exists()&&presence.data().lastSeen?.toDate&&((Date.now()-presence.data().lastSeen.toDate().getTime())<120000);status.textContent=online?"● Online":"○ Offline";
   const q=query(collection(db,"messageRequests"),where("senderId","==",currentUser.uid),where("recipientId","==",uid),limit(1));
   const existing=await getDocs(q);
   if(existing.docs[0]?.data().status==="pending"){button.textContent="Request Sent";status.textContent="Waiting for their response.";return;}
@@ -192,11 +201,13 @@ async function showProfile(uid){
 }
 document.getElementById("profileClose").addEventListener("click",()=>document.getElementById("profileOverlay").classList.remove("open"));
 document.getElementById("profileOverlay").addEventListener("click",e=>{if(e.target.id==="profileOverlay")e.currentTarget.classList.remove("open");});
+document.getElementById("blockMemberBtn").addEventListener("click",async()=>{if(!selectedProfile||!currentUser)return;if(!confirm("Block this member? You will not be able to send them friend requests or private messages."))return;try{await setDoc(doc(db,"blocks",currentUser.uid,"blocked",selectedProfile),{blockedUserId:selectedProfile,createdAt:serverTimestamp()});document.getElementById("profileStatus").textContent="Member blocked.";document.getElementById("addFriendBtn").disabled=true;}catch(e){alert("Could not block member: "+e.message);}});
+document.getElementById("reportMemberBtn").addEventListener("click",async()=>{if(!selectedProfile||!currentUser)return;const reason=prompt("Why are you reporting this member?");if(!reason)return;const details=prompt("Add details (optional):")||"";try{await addDoc(collection(db,"communityReports"),{reporterId:currentUser.uid,reportedUserId:selectedProfile,reason:reason.slice(0,80),details:details.slice(0,1000),status:"open",createdAt:serverTimestamp()});document.getElementById("profileStatus").textContent="Report submitted for admin review.";}catch(e){alert("Could not submit report: "+e.message);}});
 document.getElementById("addFriendBtn").addEventListener("click",async()=>{
  if(!selectedProfile||!currentUser)return;
  const b=document.getElementById("addFriendBtn"),s=document.getElementById("profileStatus");
  b.disabled=true;b.textContent="Sending…";
- try{await addDoc(collection(db,"messageRequests"),{senderId:currentUser.uid,recipientId:selectedProfile,status:"pending",createdAt:serverTimestamp()});b.textContent="Request Sent";s.textContent="They can accept or decline in Private Messages → Requests.";}
+ try{const blocked=await getDoc(doc(db,"blocks",selectedProfile,"blocked",currentUser.uid));const iBlocked=await getDoc(doc(db,"blocks",currentUser.uid,"blocked",selectedProfile));if(blocked.exists()||iBlocked.exists())throw new Error("Friend request unavailable.");await addDoc(collection(db,"messageRequests"),{senderId:currentUser.uid,recipientId:selectedProfile,status:"pending",createdAt:serverTimestamp()});await addDoc(collection(db,"memberNotifications",selectedProfile,"items"),{type:"friend_request",actorId:currentUser.uid,text:"You received a friend request.",read:false,createdAt:serverTimestamp()});b.textContent="Request Sent";s.textContent="They can accept or decline in Private Messages → Requests.";}
  catch(e){console.error(e);b.disabled=false;b.textContent="Add Friend";s.textContent="Could not send request. Please try again.";}
 });
 
@@ -218,6 +229,7 @@ messageForm.addEventListener("submit",async event=>{
       payload.replyToText=replyTarget.text;
     }
     await addDoc(collection(db,"communityRooms",activeRoom,"messages"),payload);
+    if(replyTarget){const original=await getDoc(doc(db,"communityRooms",activeRoom,"messages",replyTarget.id));if(original.exists()&&original.data().senderId!==currentUser.uid)await addDoc(collection(db,"memberNotifications",original.data().senderId,"items"),{type:"room_reply",actorId:currentUser.uid,text:"Someone replied to your Community message.",read:false,createdAt:serverTimestamp()});}
     messageInput.value="";
     clearReply();
   }catch(error){
@@ -235,6 +247,8 @@ onAuthStateChanged(auth,async user=>{
       return;
     }
     document.body.style.visibility="visible";
+    const presenceRef=doc(db,"presence",user.uid);const updatePresence=()=>setDoc(presenceRef,{uid:user.uid,lastSeen:serverTimestamp()},{merge:true}).catch(e=>console.warn("Presence update:",e));updatePresence();presenceTimer=setInterval(updatePresence,60000);
+    const notices=query(collection(db,"memberNotifications",user.uid,"items"),where("read","==",false),limit(30));stopNoticeListener=onSnapshot(notices,snap=>{document.getElementById("communityNotice").textContent=snap.size?("🔔 "+snap.size+" new"):"";});
   }catch(error){
     console.error("Community profile check:",error);
     chatStatus.textContent="Could not verify your Community profile. Please refresh or try again.";
