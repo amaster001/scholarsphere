@@ -135,18 +135,6 @@ function openRoom(name,icon){
 window.openCommunityRoom=openRoom;
 
 
-async function ensurePublicProfile(user){
- const ref=doc(db,"publicProfiles",user.uid);
- const existing=await getDoc(ref);
- if(existing.exists())return;
- const base=(user.displayName||"member").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,14)||"member";
- const username=base+"_"+user.uid.slice(-6).toLowerCase();
- const batch=writeBatch(db);
- batch.set(doc(db,"usernameClaims",username),{uid:user.uid,createdAt:serverTimestamp()});
- batch.set(ref,{uid:user.uid,username,usernameLower:username,displayName:user.displayName||"ScholarSphere member",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
- await batch.commit();
-}
-
 async function showProfile(uid){
  if(!uid || uid===currentUser?.uid)return;
  selectedProfile=uid;
@@ -192,11 +180,21 @@ messageForm.addEventListener("submit",async event=>{
     chatStatus.textContent="Message could not be sent. Check your connection or permissions.";
   }finally{sendBtn.disabled=false;}
 });
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,async user=>{
   if(!user){window.location.replace("login.html");return;}
   currentUser=user;
-  ensurePublicProfile(user).catch(e=>console.error("Public profile setup:",e));
-  document.body.style.visibility="visible";
+  try{
+    const profileSnap=await getDoc(doc(db,"publicProfiles",user.uid));
+    if(!profileSnap.exists()){
+      window.location.replace("community-profile.html");
+      return;
+    }
+    document.body.style.visibility="visible";
+  }catch(error){
+    console.error("Community profile check:",error);
+    chatStatus.textContent="Could not verify your Community profile. Please refresh or try again.";
+    document.body.style.visibility="visible";
+  }
 });
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);window.location.replace("login.html");});
 </script>
