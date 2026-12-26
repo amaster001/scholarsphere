@@ -44,7 +44,7 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
 }
 </style></head>
 <body>
-<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><span id="communityNotice" style="font-size:10px;font-weight:800;color:#9a6b22"></span><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="notifications.html" id="communityNotice" style="font-size:10px;font-weight:800;color:#9a6b22;text-decoration:none">🔔 Notifications</a><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
 <main><section class="shell" id="shell">
 <aside class="sidebar">
  <div class="side-head"><div class="side-title"><h1>Community</h1><span class="online-label">GLOBAL COMMUNITY</span></div>
@@ -248,7 +248,7 @@ onAuthStateChanged(auth,async user=>{
     }
     document.body.style.visibility="visible";
     const presenceRef=doc(db,"presence",user.uid);const updatePresence=()=>setDoc(presenceRef,{uid:user.uid,lastSeen:serverTimestamp()},{merge:true}).catch(e=>console.warn("Presence update:",e));updatePresence();presenceTimer=setInterval(updatePresence,60000);
-    const notices=query(collection(db,"memberNotifications",user.uid,"items"),where("read","==",false),limit(30));stopNoticeListener=onSnapshot(notices,snap=>{document.getElementById("communityNotice").textContent=snap.size?("🔔 "+snap.size+" new"):"";});
+    const notices=query(collection(db,"memberNotifications",user.uid,"items"),where("read","==",false),limit(30));stopNoticeListener=onSnapshot(notices,snap=>{document.getElementById("communityNotice").textContent=snap.size?("🔔 Notifications ("+snap.size+")"):"🔔 Notifications";});
   }catch(error){
     console.error("Community profile check:",error);
     chatStatus.textContent="Could not verify your Community profile. Please refresh or try again.";
