@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community Moderation - ScholarSphere</title><link rel="stylesheet" href="typography.css"><style>
+body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}header a{color:#fff;text-decoration:none}main{max-width:900px;margin:24px auto;padding:0 14px}.card{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:12px 0}.card h3{margin:0 0 8px;color:#102342}.meta{font-size:11px;color:#68778e;margin-bottom:10px}.card p{white-space:pre-wrap;overflow-wrap:anywhere}.card button{border:0;border-radius:8px;padding:9px 12px;margin:5px 6px 0 0;background:#102342;color:white;font-weight:700}.card button.secondary{background:#edf2f9;color:#102342}.status{font-size:12px;color:#68778e}
+</style></head><body><header><b>ScholarSphere · Community Moderation</b><a href="dashboard.html">Dashboard</a></header><main><h1>Community Reports</h1><p class="status" id="status">Checking administrator access…</p><section id="reports"></section></main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {collection,query,orderBy,onSnapshot,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const status=document.getElementById("status"),root=document.getElementById("reports");
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return;}
+ try{
+  const {getDoc}=await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js");
+  const admin=await getDoc(doc(db,"admins",user.uid));
+  if(!admin.exists()||admin.data().role!=="admin"){status.textContent="Access denied. Administrators only.";return;}
+  status.textContent="Review reports and resolve issues.";
+  onSnapshot(query(collection(db,"communityReports"),orderBy("createdAt","desc")),snap=>{
+   root.innerHTML="";
+   if(snap.empty){root.innerHTML='<div class="card">No reports submitted.</div>';return;}
+   snap.forEach(d=>{
+    const x=d.data(),card=document.createElement("article");card.className="card";
+    card.innerHTML='<h3>'+esc(x.reason||"Community report")+'</h3><div class="meta">Status: '+esc(x.status||"open")+' · Reporter: '+esc(x.reporterId)+' · Reported member: '+esc(x.reportedUserId)+'</div><p>'+esc(x.details||"No additional details.")+'</p><button data-resolve="'+d.id+'">Mark reviewed</button><button class="secondary" data-delete="'+d.id+'">Delete report</button>';
+    root.append(card);
+   });
+   root.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"communityReports",b.dataset.resolve),{status:"reviewed"});}catch(e){alert(e.message);}});
+   root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this report?"))return;try{await deleteDoc(doc(db,"communityReports",b.dataset.delete));}catch(e){alert(e.message);}});
+  },e=>{status.textContent="Could not load reports: "+e.message;});
+ }catch(e){status.textContent="Could not verify administrator access: "+e.message;}
+});
+</script></body></html>
