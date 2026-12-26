@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications - ScholarSphere</title><link rel="stylesheet" href="typography.css"><style>
+body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between}header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;padding:0 14px}.item{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px;margin:10px 0}.item.unread{border-left:4px solid #d9ad55}.item small{display:block;color:#68778e;margin-top:7px}.item button{border:0;border-radius:8px;padding:8px 11px;background:#102342;color:#fff;margin-top:9px}.empty{background:#fff;padding:20px;border-radius:12px;color:#68778e}
+</style></head><body><header><b>ScholarSphere · Notifications</b><a href="dashboard.html">Dashboard</a></header><main><h1>Notifications</h1><div id="status">Loading…</div><section id="items"></section></main>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {collection,query,orderBy,onSnapshot,doc,updateDoc,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const root=document.getElementById("items"),status=document.getElementById("status");
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return;}
+ onSnapshot(query(collection(db,"memberNotifications",user.uid,"items"),orderBy("createdAt","desc"),limit(100)),snap=>{
+  status.textContent=snap.size+" notifications";
+  root.innerHTML="";
+  if(snap.empty){root.innerHTML='<div class="empty">You have no notifications yet.</div>';return;}
+  snap.forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item"+(!x.read?" unread":"");el.innerHTML='<b>'+esc(x.text||"New activity")+'</b><small>'+esc(x.type||"Update")+' · '+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Just now")+'</small>'+(!x.read?'<button data-read="'+d.id+'">Mark as read</button>':"");root.append(el);});
+  root.querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"memberNotifications",user.uid,"items",b.dataset.read),{read:true});}catch(e){alert(e.message);}});
+ },e=>{status.textContent="Could not load notifications: "+e.message;});
+});
+</script></body></html>
