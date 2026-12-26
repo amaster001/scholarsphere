@@ -118,6 +118,11 @@ footer{margin-top:20px}
 @media(max-width:380px){.hero h1{font-size:32px}.searchgrid{grid-template-columns:1fr}.field:first-child,.searchbtn{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+
+/* Clear employer and vacancy verification labels */
+.note .status-key{display:inline-block;margin:4px 5px 0 0;padding:4px 8px;border-radius:6px;background:#fff;border:1px solid #d8e1ed;color:#344b6c;font-size:11px}
+.listing-status{display:inline-flex;align-items:center;margin:0 0 10px;padding:6px 9px;border:1px solid #dce5f0;border-radius:7px;background:#f2f6fb;color:#344b6c;font-size:10px;font-weight:800;letter-spacing:.01em}
+.listing-status.portal{background:#fff8e9;border-color:#efdfb9;color:#78581f}
 </style>
   <link rel="stylesheet" href="typography.css">
 </head>
@@ -154,7 +159,7 @@ footer{margin-top:20px}
 <div class="countrygrid" id="countrychips">
 <button class="countrychip" type="button" data-country="Spain">Spain</button><button class="countrychip" type="button" data-country="Germany">Germany</button><button class="countrychip" type="button" data-country="United Kingdom">United Kingdom</button><button class="countrychip" type="button" data-country="France">France</button><button class="countrychip" type="button" data-country="Italy">Italy</button><button class="countrychip" type="button" data-country="Netherlands">Netherlands</button><button class="countrychip" type="button" data-country="Portugal">Portugal</button><button class="countrychip" type="button" data-country="Ireland">Ireland</button><button class="countrychip" type="button" data-country="Poland">Poland</button><button class="countrychip" type="button" data-country="Sweden">Sweden</button><button class="countrychip" type="button" data-country="Canada">Canada</button><button class="countrychip" type="button" data-country="United Arab Emirates">United Arab Emirates</button><button class="countrychip" type="button" data-country="Türkiye">Türkiye</button><button class="countrychip" type="button" data-country="Nigeria">Nigeria</button><button class="countrychip" type="button" data-country="Singapore">Singapore</button><button class="countrychip" type="button" data-country="Japan">Japan</button>
 </div>
-<div class="note"><strong>Before applying:</strong> A remote job is not automatically open worldwide. Check the exact work location, nationality and work-authorisation rules, experience requirements and visa sponsorship terms on the employer's official vacancy page. “Not stated” means the advert has not confirmed the benefit; it does not prove the employer will refuse it. Never pay anyone for a job offer or interview.<br><strong>Support labels:</strong> Visa sponsorship/assistance, travel-cost support, first-month accommodation and relocation support are shown separately. Travel-cost support does not automatically mean a guaranteed paid flight ticket.</div>
+<div class="note"><strong>Before applying:</strong> Use the employer's live vacancies search to confirm that the role is still open. A career portal is not a confirmed vacancy. Check the minimum age, exact work location, nationality rules and legal work authorisation before applying. Visa sponsorship is not assumed unless the employer explicitly confirms it. “Not stated” means the employer has not published that detail; confirm it directly. Salary, accommodation, travel, relocation and deadlines are never assumed. This directory does not issue visas, offer jobs or guarantee recruitment. Never pay anyone for a job offer or interview.<br><strong>How listing status works:</strong> <span class="status-key"><b>Verified employer</b> = employer identity/site checked;</span> <span class="status-key"><b>Official career page</b> = employer's vacancy portal, not proof of an open role;</span> <span class="status-key"><b>Confirmed vacancy</b> = a specific role checked on the employer's live vacancy page and still accepting applications. Listings below are not labelled “confirmed” unless that live check has been completed.</span><br><strong>Support labels:</strong> Visa sponsorship/assistance, travel-cost support, accommodation and relocation are shown only when the employer explicitly states them.</div>
 <div class="sectionhead" id="vacancy-results"><div><h2>Job opportunities</h2><p>Individual vacancies and employer career pages. Open the official source to confirm the vacancy is still accepting applications.</p></div><span class="small-link" id="result-count" aria-live="polite">Listings</span></div>
 <section class="cards" id="job-listings">
 <article class="jobcard" data-name="Software Engineer II Microsoft" data-country="Czech Republic" data-education="degree" data-worktype="Remote" data-support="unconfirmed"><div class="jobphoto" role="img" aria-label="Software development workspace" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80')"><span>TECHNOLOGY & SOFTWARE</span></div>
@@ -292,6 +297,19 @@ footer{margin-top:20px}
 <footer><div class="container foot"><div><a class="brand" href="index.html" style="color:white">Scholar<span>Sphere</span></a><p>Scholarship and global career opportunity directory.</p></div><div class="footlinks"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p>© 2026 ScholarSphere</p></div></footer>
 <script>
 const keyword=document.getElementById('keyword'),country=document.getElementById('country'),education=document.getElementById('education'),worktype=document.getElementById('worktype'),support=document.getElementById('support');
+// Distinguish individual vacancy links from general employer career portals.
+document.querySelectorAll('.jobcard').forEach(card=>{
+ const badge=document.createElement('div');
+ badge.className='listing-status';
+ badge.textContent='Specific vacancy link · check live status with employer';
+ card.insertBefore(badge,card.firstChild);
+});
+document.querySelectorAll('.employer').forEach(card=>{
+ const badge=document.createElement('div');
+ badge.className='listing-status portal';
+ badge.textContent='Official career portal · no specific vacancy confirmed';
+ card.insertBefore(badge,card.firstChild);
+});
 function toggleDetails(button){const panel=button.nextElementSibling;const opening=panel.hidden;panel.hidden=!opening;button.textContent=opening?'Hide Full Details −':'View Full Details +'}
 function normalizeJobSearch(value){
  return String(value??'').toLocaleLowerCase().normalize('NFD')
