@@ -1,62 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102342">
-<title>ScholarSphere Community</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102342"><title>ScholarSphere Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="typography.css">
 <style>
-:root{--navy:#102342;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+:root{--navy:#102342;--gold:#d9ad55;--ink:#17263d;--muted:#748096;--line:#e7ebf1;--bg:#eef2f6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;visibility:hidden}
-header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:3}
-.brand{font:800 23px Manrope;color:var(--navy);text-decoration:none;letter-spacing:-1px}.brand span{color:#c58b32}
-.header-actions{display:flex;gap:10px;align-items:center}.back,.logout{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 13px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer}
-main{width:min(1080px,calc(100% - 32px));margin:28px auto 60px}
-.hero{padding:34px;border-radius:22px;background:linear-gradient(115deg,#102342,#285486);color:#fff;position:relative;overflow:hidden}
-.eyebrow{font-size:10px;letter-spacing:1.7px;color:#f0cf8c;font-weight:800}.hero h1{font:800 clamp(28px,4vw,40px) Manrope;margin:12px 0 9px;letter-spacing:-1px}.hero p{max-width:690px;color:#dce5f4;font-size:14px;line-height:1.8;margin:0}
-.status{display:inline-flex;margin-top:18px;padding:8px 12px;border-radius:30px;background:#ffffff16;border:1px solid #ffffff35;color:#ffe4a9;font-size:11px;font-weight:800}
-.section-title{font:800 19px Manrope;color:var(--navy);margin:28px 0 7px}.intro{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 16px}
-.grid{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.room{background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 17px;display:flex;gap:13px;align-items:center;box-shadow:none}
-.room:last-child{border-bottom:0}
-.room-icon{width:39px;height:39px;border-radius:11px;background:#edf2f9;display:grid;place-items:center;font-size:18px;flex:0 0 39px}
-.room h3{font:800 13px Manrope;color:var(--navy);margin:0 0 4px}.room p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
-.room-tag{display:inline-block;margin-top:6px;font-size:9px;font-weight:800;letter-spacing:.45px;color:#7b8492;background:#f1f4f8;padding:4px 7px;border-radius:20px}
-.safety{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
-.safety h2{font:800 16px Manrope;color:var(--navy);margin:0 0 10px}.safety ul{margin:0;padding-left:19px;color:var(--muted);font-size:12px;line-height:1.9}
-.notice{margin-top:16px;border:1px solid #eadbb9;background:#fffaf0;border-radius:13px;padding:14px;color:#765b2b;font-size:12px;line-height:1.7}
-@media(max-width:620px){header{height:64px;padding:0 13px}.brand{font-size:20px}.header-actions{gap:6px}.back,.logout{padding:9px;font-size:11px}main{margin-top:17px}.hero{padding:24px 20px}.room{padding:13px 12px}}
-</style>
-</head>
+header{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(14px,calc((100% - 1180px)/2))}
+.brand{font:800 21px Manrope;color:var(--navy);text-decoration:none;letter-spacing:-.7px}.brand span{color:#c58b32}
+.actions{display:flex;gap:7px}.actions a,.actions button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 11px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:800;cursor:pointer}
+main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
+.shell{height:calc(100dvh - 94px);min-height:490px;display:grid;grid-template-columns:340px minmax(0,1fr);background:#fff;border:1px solid #dfe5ec;border-radius:13px;overflow:hidden;box-shadow:0 8px 28px #152b470a}
+.sidebar{display:flex;flex-direction:column;border-right:1px solid var(--line);min-width:0;background:#fff}
+.side-head{padding:17px 16px 12px;border-bottom:1px solid var(--line)}
+.side-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.side-title h1{font:800 19px Manrope;color:var(--navy);margin:0}.online-label{font-size:9px;color:#8b6b2e;background:#fbf4e7;padding:5px 8px;border-radius:20px;font-weight:800}
+.search{width:100%;border:1px solid #e5eaf0;background:#f5f7fa;border-radius:9px;padding:11px 12px;font:12px 'DM Sans',sans-serif;outline:none}.search:focus{border-color:#9aafc8;background:#fff}
+.tabs{display:flex;gap:17px;margin-top:13px;border-bottom:1px solid var(--line)}
+.tab{border:0;background:transparent;color:#7b8798;padding:0 1px 10px;font-size:11px;font-weight:800;cursor:pointer;border-bottom:2px solid transparent}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold)}
+.room-list{overflow:auto;flex:1}.room{width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;border:0;border-bottom:1px solid #f0f2f5;background:#fff;text-align:left;cursor:pointer;color:inherit}
+.room:hover,.room.active{background:#f4f7fb}.room-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;background:#edf2f8;border-radius:50%;font-size:19px}
+.room-copy{min-width:0;flex:1}.room-name{font-size:12px;font-weight:800;color:var(--navy);display:block;margin-bottom:4px}.room-desc{font-size:10px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-state{font-size:8px;color:#9a7b43;font-weight:800;letter-spacing:.3px}
+.side-foot{padding:11px 14px;border-top:1px solid var(--line);font-size:10px;line-height:1.6;color:var(--muted);background:#fcfdfe}
+.panel{display:flex;flex-direction:column;min-width:0;background:#f7f9fb}
+.panel-head{height:62px;display:flex;align-items:center;gap:12px;padding:0 19px;background:#fff;border-bottom:1px solid var(--line)}
+.panel-avatar{width:37px;height:37px;border-radius:50%;background:#edf2f8;display:grid;place-items:center;font-size:17px}
+.panel-head strong{display:block;font:800 13px Manrope;color:var(--navy)}.panel-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.welcome{margin:auto;text-align:center;max-width:420px;padding:28px}.welcome-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 17px;background:#eaf0f7;display:grid;place-items:center;font-size:32px}
+.welcome h2{font:800 20px Manrope;color:var(--navy);margin:0 0 9px}.welcome p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.preview-note{margin:0 20px 18px;padding:10px 13px;background:#fff8eb;border:1px solid #efdfbf;border-radius:9px;color:#806532;font-size:10px;line-height:1.6;text-align:center}
+.mobile-back{display:none}
+@media(max-width:700px){
+ header{height:57px;padding:0 10px}.brand{font-size:19px}.actions{gap:4px}.actions a,.actions button{padding:8px;font-size:10px}
+ main{width:calc(100% - 12px);margin:7px auto}.shell{height:calc(100dvh - 70px);min-height:460px;grid-template-columns:1fr;border-radius:10px}
+ .panel{display:none}.shell.show-panel .sidebar{display:none}.shell.show-panel .panel{display:flex}
+ .side-head{padding:14px 12px 10px}.room{padding:12px}.room-icon{width:40px;height:40px;flex-basis:40px}
+ .panel-head{height:57px;padding:0 12px}.mobile-back{display:inline-flex;border:0;background:transparent;color:var(--navy);font-size:20px;padding:5px}
+ .welcome{padding:22px}.preview-note{margin:0 10px 12px}
+}
+</style></head>
 <body>
-<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="header-actions"><a class="back" href="dashboard.html">← Dashboard</a><button class="logout" id="logoutBtn" type="button">Log out</button></div></header>
-<main>
-<section class="hero"><div class="eyebrow">CONNECT • LEARN • SHARE</div><h1>ScholarSphere Community</h1><p>A place for learners from different countries to exchange knowledge, discuss opportunities and learn from one another in a respectful environment.</p><span class="status">Community preview · Chat is not active yet</span></section>
-<h2 class="section-title">Discussion rooms</h2><p class="intro">Choose a topic to connect with members. Rooms will open when secure chat and moderation are ready.</p>
-<section class="grid">
-<article class="room"><div class="room-icon">🌍</div><div><h3>International Students</h3><p>Discuss studying abroad, adapting to new environments and student experiences.</p><span class="room-tag">PLANNED ROOM</span></div></article>
-<article class="room"><div class="room-icon">🎓</div><div><h3>Scholarships &amp; Education</h3><p>Share verified scholarship information, application guidance and learning resources.</p><span class="room-tag">PLANNED ROOM</span></div></article>
-<article class="room"><div class="room-icon">💻</div><div><h3>Technology &amp; Programming</h3><p>Talk about software, web development, digital skills and learning projects.</p><span class="room-tag">PLANNED ROOM</span></div></article>
-<article class="room"><div class="room-icon">💼</div><div><h3>Jobs &amp; Careers</h3><p>Exchange career advice, workplace skills and information about opportunities.</p><span class="room-tag">PLANNED ROOM</span></div></article>
-<article class="room"><div class="room-icon">🤝</div><div><h3>General Discussion</h3><p>Meet fellow members and discuss helpful topics in a friendly, moderated space.</p><span class="room-tag">PLANNED ROOM</span></div></article>
-</section>
-
-<section class="safety" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
-<div><h2 style="margin:0 0 5px">Private Messages</h2><p style="font-size:11px;line-height:1.6;color:var(--muted);margin:0">Message requests and accepted conversations.</p></div>
-<a href="messages.html" style="display:inline-flex;align-items:center;background:#102342;color:#fff;padding:10px 13px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:800">Open Messages →</a>
-</section>
-<section class="safety"><h2>Community safety comes first</h2><ul><li>Members will use a unique public username; email addresses and phone numbers will not be shown publicly.</li><li>Private conversations will require a message request and recipient approval.</li><li>Members will be able to block and report accounts or messages.</li><li>Harassment, scams, threats and requests for sensitive personal information will not be allowed.</li><li>Moderation and reporting controls must be in place before live posting is enabled.</li></ul></section>
-<div class="notice"><strong>Why can’t I post yet?</strong> This first version is a safe preview, not a live chat. Live rooms, username registration and private message requests need secure Firestore rules and moderation workflows. No messages are being sent or stored from this page.</div>
-</main>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
+<main><section class="shell" id="shell">
+<aside class="sidebar">
+ <div class="side-head"><div class="side-title"><h1>Community</h1><span class="online-label">GLOBAL COMMUNITY</span></div>
+ <input id="roomSearch" class="search" type="search" placeholder="Search discussion rooms..." aria-label="Search discussion rooms">
+ <div class="tabs"><button class="tab active" id="roomsTab" type="button">DISCUSSION ROOMS</button><button class="tab" id="messagesTab" type="button">PRIVATE MESSAGES ↗</button></div></div>
+ <div class="room-list" id="roomList">
+  <button class="room" data-name="International Students" data-icon="🌍" data-desc="Study abroad, student life and experiences"><span class="room-icon">🌍</span><span class="room-copy"><span class="room-name">International Students</span><span class="room-desc">Study abroad, student life and experiences</span></span><span class="room-state">ROOM</span></button>
+  <button class="room" data-name="Scholarships &amp; Education" data-icon="🎓" data-desc="Scholarships, applications and learning"><span class="room-icon">🎓</span><span class="room-copy"><span class="room-name">Scholarships &amp; Education</span><span class="room-desc">Scholarships, applications and learning</span></span><span class="room-state">ROOM</span></button>
+  <button class="room" data-name="Technology &amp; Programming" data-icon="💻" data-desc="Software, coding and digital skills"><span class="room-icon">💻</span><span class="room-copy"><span class="room-name">Technology &amp; Programming</span><span class="room-desc">Software, coding and digital skills</span></span><span class="room-state">ROOM</span></button>
+  <button class="room" data-name="Jobs &amp; Careers" data-icon="💼" data-desc="Career advice and opportunities"><span class="room-icon">💼</span><span class="room-copy"><span class="room-name">Jobs &amp; Careers</span><span class="room-desc">Career advice and opportunities</span></span><span class="room-state">ROOM</span></button>
+  <button class="room" data-name="General Discussion" data-icon="🤝" data-desc="Meet members and share helpful ideas"><span class="room-icon">🤝</span><span class="room-copy"><span class="room-name">General Discussion</span><span class="room-desc">Meet members and share helpful ideas</span></span><span class="room-state">ROOM</span></button>
+ </div>
+ <div class="side-foot">Be respectful. Never share passwords, private contact details or sensitive personal information.</div>
+</aside>
+<section class="panel" id="panel">
+ <div class="panel-head"><button class="mobile-back" id="mobileBack" type="button" aria-label="Back to rooms">←</button><div class="panel-avatar" id="panelAvatar">🌐</div><div><strong id="panelTitle">ScholarSphere Community</strong><small id="panelSubtitle">Select a discussion room to view its space</small></div></div>
+ <div class="welcome"><div class="welcome-icon" id="welcomeIcon">🌍</div><h2 id="welcomeTitle">Welcome to the community</h2><p id="welcomeText">Choose a discussion room from the list to see its details. ScholarSphere brings learners together to share knowledge and opportunities.</p></div>
+ <div class="preview-note">PREVIEW MODE · Room conversations are not live yet. Messages are not being sent or stored.</div>
+</section></section></main>
+<script>
+const shell=document.getElementById('shell'),roomButtons=[...document.querySelectorAll('.room')];
+const panelTitle=document.getElementById('panelTitle'),panelSubtitle=document.getElementById('panelSubtitle'),panelAvatar=document.getElementById('panelAvatar'),welcomeIcon=document.getElementById('welcomeIcon'),welcomeTitle=document.getElementById('welcomeTitle'),welcomeText=document.getElementById('welcomeText');
+roomButtons.forEach(btn=>btn.addEventListener('click',()=>{
+ roomButtons.forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ const name=btn.dataset.name,icon=btn.dataset.icon,desc=btn.dataset.desc;
+ panelTitle.textContent=name;panelSubtitle.textContent='Public discussion room · Preview';panelAvatar.textContent=icon;welcomeIcon.textContent=icon;welcomeTitle.textContent=name;
+ welcomeText.textContent=desc+'. This room will allow members to exchange ideas respectfully when secure messaging and moderation are ready.';
+ shell.classList.add('show-panel');
+}));
+document.getElementById('roomSearch').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();roomButtons.forEach(btn=>btn.hidden=!(btn.dataset.name.toLowerCase().includes(q)||btn.dataset.desc.toLowerCase().includes(q)));
+});
+document.getElementById('messagesTab').addEventListener('click',()=>window.location.href='messages.html');
+document.getElementById('mobileBack').addEventListener('click',()=>shell.classList.remove('show-panel'));
+</script>
 <script type="module">
 import { auth } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 onAuthStateChanged(auth,user=>{if(!user){window.location.replace("login.html");return;}document.body.style.visibility="visible";});
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);window.location.replace("login.html");});
 </script>
-</body>
-</html>
+</body></html>
