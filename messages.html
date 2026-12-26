@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102342">
+<title>Private Messages - ScholarSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="typography.css">
+<style>
+:root{--navy:#102342;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;visibility:hidden}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1080px)/2));position:sticky;top:0}
+.brand{font:800 22px Manrope;color:var(--navy);text-decoration:none}.brand span{color:#c58b32}
+.actions{display:flex;gap:8px}.actions a,.actions button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 12px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;cursor:pointer}
+main{width:min(1000px,calc(100% - 30px));margin:26px auto 55px}
+.hero{padding:28px;border-radius:20px;background:linear-gradient(115deg,#102342,#285486);color:#fff}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:#f0cf8c;font-weight:800}.hero h1{font:800 clamp(27px,4vw,36px) Manrope;margin:10px 0}.hero p{font-size:13px;line-height:1.8;color:#dce5f4;margin:0;max-width:680px}
+.status{display:inline-block;margin-top:15px;padding:7px 11px;border:1px solid #ffffff40;border-radius:30px;color:#ffe4a9;font-size:10px;font-weight:800}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-height:205px}
+.panel h2{font:800 16px Manrope;color:var(--navy);margin:0 0 7px}.sub{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.empty{margin-top:18px;padding:17px;border-radius:12px;background:#f6f8fc;text-align:center}
+.empty .symbol{font-size:25px}.empty b{display:block;color:var(--navy);font-size:12px;margin:8px 0 5px}.empty span{font-size:11px;line-height:1.6;color:var(--muted)}
+.safety{margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.safety h2{font:800 15px Manrope;margin:0 0 8px;color:var(--navy)}.safety ul{padding-left:18px;margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.notice{margin-top:15px;padding:13px 15px;border:1px solid #eadbb9;background:#fffaf0;border-radius:12px;color:#765b2b;font-size:11px;line-height:1.7}
+@media(max-width:620px){header{height:62px;padding:0 12px}.brand{font-size:19px}.actions{gap:5px}.actions a,.actions button{padding:9px;font-size:10px}.columns{grid-template-columns:1fr}.hero{padding:23px 19px}main{margin-top:17px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="community.html">← Community</a><a href="dashboard.html">Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">MEMBER CONNECTIONS</div><h1>Private Messages</h1><p>A safer way for members to communicate privately, with message requests, recipient approval and controls to block or report unwanted contact.</p><span class="status">Preview only · Private messaging is not active</span></section>
+<section class="columns">
+<article class="panel"><h2>Message requests</h2><p class="sub">Requests from other members will appear here. You will be able to review a request before deciding whether to accept or decline.</p><div class="empty"><div class="symbol">📥</div><b>No message requests</b><span>Your request inbox is empty in this preview.</span></div></article>
+<article class="panel"><h2>Your conversations</h2><p class="sub">Only conversations you have accepted will appear here. Unaccepted requests will not open a private conversation.</p><div class="empty"><div class="symbol">💬</div><b>No conversations yet</b><span>Accepted conversations will be listed here when secure messaging is enabled.</span></div></article>
+</section>
+<section class="safety"><h2>Privacy and safety controls</h2><ul><li>Use a public username; never display your email address, phone number or home address.</li><li>Only accept requests from people you are comfortable communicating with.</li><li>Block accounts that make you uncomfortable and report suspicious or harmful behaviour.</li><li>Do not share passwords, verification codes, financial details or sensitive personal information.</li><li>Reports must be reviewable by authorised moderators before private messaging goes live.</li></ul></section>
+<div class="notice"><strong>Why can’t I send a message?</strong> This page is the private-messaging preview only. Sending, receiving and storing messages remain disabled until Firestore security rules, member permissions, blocking, reporting and moderation are checked. No private messages are being sent or stored here.</div>
+</main>
+<script type="module">
+import { auth } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+onAuthStateChanged(auth,user=>{if(!user){window.location.replace("login.html");return;}document.body.style.visibility="visible";});
+document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);window.location.replace("login.html");});
+</script>
+</body>
+</html>
