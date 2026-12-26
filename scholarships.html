@@ -679,20 +679,33 @@ function updateSaveButton(card){
  btn.classList.toggle('is-saved',isSaved);btn.setAttribute('aria-pressed',String(isSaved));
  btn.innerHTML=isSaved?'♥ Saved':'♡ Save scholarship';
 }
+function normalizeSearch(value){
+ return String(value??'').toLocaleLowerCase()
+  .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
+  .replace(/&amp;/g,' and ').replace(/['’]/g,'')
+  .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().replace(/\\s+/g,' ');
+}
 function runFilter(){
- const q=search.value.trim().toLocaleLowerCase();let n=0;
+ const query=normalizeSearch(search.value);
+ const terms=query.split(' ').filter(Boolean);let n=0;
  cards.forEach(card=>{
-  const searchText=[card.textContent,card.dataset.name,card.dataset.country,card.dataset.level,card.dataset.funding,...Array.from(card.querySelectorAll('a[href]'),a=>a.href)].filter(Boolean).join(' ').toLocaleLowerCase();
+  const searchText=normalizeSearch([
+   card.textContent,card.dataset.name,card.dataset.country,
+   card.dataset.level,card.dataset.funding,
+   ...Array.from(card.querySelectorAll('a[href]'),a=>a.href),
+   ...Array.from(card.querySelectorAll('[title],img[alt]'),el=>(el.title||'')+' '+(el.alt||''))
+  ].filter(Boolean).join(' '));
   const key=keyFor(card);
   const control=scholarshipControls.get(key)||{};
   const published=control.published!==false&&control.deleted!==true;
-  const ok=published&&(!q||searchText.includes(q))&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='full')&&(mode!=='partial'||card.dataset.funding==='partial')&&(mode!=='support'||card.dataset.funding==='support')&&(savedMode!=='saved'||saved.has(key));
+  const matchesSearch=terms.every(term=>searchText.includes(term));
+  const ok=published&&matchesSearch&&(!country.value||card.dataset.country===country.value)&&(!level.value||card.dataset.level.includes(level.value))&&(!funding.value||card.dataset.funding===funding.value)&&(mode!=='full'||card.dataset.funding==='full')&&(mode!=='partial'||card.dataset.funding==='partial')&&(mode!=='support'||card.dataset.funding==='support')&&(savedMode!=='saved'||saved.has(key));
   card.hidden=!ok;if(ok)n++;
  });
  document.getElementById('count').textContent=n+' '+(savedMode==='saved'?'saved opportunities':'scholarship opportunities');
  document.getElementById('empty').hidden=n!==0;
  document.getElementById('heading').textContent=savedMode==='saved'?'Your Saved Scholarships':mode==='full'?'Fully Funded Scholarships':mode==='partial'?'Partial Funding Scholarships':mode==='support'?'Other Scholarship Support':'Explore Scholarships';
-} 
+}
 search.addEventListener('input',runFilter);
 country.addEventListener('change',runFilter);
 level.addEventListener('change',runFilter);
