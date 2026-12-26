@@ -42,7 +42,7 @@ main{width:min(1120px,calc(100% - 28px));margin:22px auto 40px}
 <div class="tabs"><button class="tab active" id="chatsTab" type="button">Chats</button><button class="tab" id="requestsTab" type="button">Requests</button></div>
 </div>
 <div class="list-area">
-<div class="list-empty"><div class="emoji" id="listEmoji">💬</div><b id="listTitle">No conversations yet</b><p id="listText">When you accept a message request, that person's conversation will appear here.</p></div>
+<div id="friendRequests"></div><div class="list-empty"><div class="emoji" id="listEmoji">💬</div><b id="listTitle">No conversations yet</b><p id="listText">When you accept a message request, that person's conversation will appear here.</p></div>
 <p class="search-hint" id="searchHint">Find members using their public username or full name. You must send a request first; chatting opens only after they accept.</p>
 </div>
 </aside>
@@ -75,6 +75,52 @@ import { auth } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 onAuthStateChanged(auth,user=>{if(!user){window.location.replace("login.html");return;}document.body.style.visibility="visible";});
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);window.location.replace("login.html");});
+</script>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {collection,query,where,onSnapshot,doc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const host=document.getElementById("friendRequests");
+const reqTab=document.getElementById("requestsTab");
+let stop=null;
+function showRequests(user){
+ if(stop)stop();
+ const q=query(collection(db,"messageRequests"),where("recipientId","==",user.uid));
+ stop=onSnapshot(q,snap=>{
+  host.innerHTML="";
+  const pending=snap.docs.filter(d=>d.data().status==="pending");
+  if(!pending.length)return;
+  document.getElementById("listTitle").textContent="Friend requests";
+  document.getElementById("listText").textContent="Review requests before connecting.";
+  pending.forEach(d=>{
+   const data=d.data(),card=document.createElement("div");
+   card.style.cssText="padding:12px;margin:8px 0;border:1px solid #e5eaf1;border-radius:11px;background:white";
+   const label=document.createElement("b");label.textContent="New friend request";label.style.cssText="display:block;color:#102342;font-size:12px;margin-bottom:8px";card.appendChild(label);
+   const accept=document.createElement("button");accept.textContent="Accept";accept.style.cssText="padding:8px 12px;margin-right:6px;border:0;border-radius:8px;background:#102342;color:white;font-weight:bold";
+   const decline=document.createElement("button");decline.textContent="Decline";decline.style.cssText="padding:8px 12px;border:0;border-radius:8px;background:#edf2f9;color:#102342;font-weight:bold";
+   accept.onclick=async()=>{
+    accept.disabled=true;
+    try{
+     const batch=writeBatch(db),requestRef=doc(db,"messageRequests",d.id),chatRef=doc(collection(db,"conversations"));
+     batch.update(requestRef,{status:"accepted",respondedAt:serverTimestamp()});
+     batch.set(chatRef,{memberIds:[data.senderId,data.recipientId],requestId:d.id,status:"accepted",createdAt:serverTimestamp()});
+     await batch.commit();card.remove();
+    }catch(e){console.error(e);accept.disabled=false;alert("Could not accept request. Please try again.");}
+   };
+   decline.onclick=async()=>{
+    decline.disabled=true;
+    try{
+     const {updateDoc}=await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js");
+     await updateDoc(doc(db,"messageRequests",d.id),{status:"declined",respondedAt:serverTimestamp()});card.remove();
+    }catch(e){console.error(e);decline.disabled=false;alert("Could not decline request.");}
+   };
+   card.append(accept,decline);host.appendChild(card);
+  });
+ },err=>console.error("Friend request listener:",err));
+}
+onAuthStateChanged(auth,user=>{if(user)showRequests(user);});
+reqTab.addEventListener("click",()=>{document.getElementById("listTitle").textContent="Friend requests";});
 </script>
 </body>
 </html>
