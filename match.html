@@ -108,8 +108,14 @@ form.addEventListener('submit',async e=>{
  results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
  } catch(error) {
   console.error('Scholarship matching failed:',error);
-  document.getElementById('resultSummary').textContent='We could not load the latest scholarship list. Please try again.';
-  list.innerHTML='<div class="empty">Scholarship matching is temporarily unavailable. Please refresh and try again.</div>';
+  const diagnostic = error?.code || error?.name || 'Unknown error';
+  const detail = String(error?.message || 'No additional details').slice(0, 240);
+  document.getElementById('resultSummary').textContent='We could not load the latest scholarship list. Please try again. ('+diagnostic+')';
+  list.innerHTML='';
+  const message=document.createElement('div');
+  message.className='empty';
+  message.textContent='Scholarship matching is temporarily unavailable. Technical detail: '+diagnostic+' — '+detail;
+  list.appendChild(message);
   results.style.display='block';
  } finally {submitButton.disabled=false;submitButton.textContent='Find my matches →';}
 });
