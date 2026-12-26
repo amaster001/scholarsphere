@@ -34,6 +34,12 @@
 import { auth, db } from "./firebase.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+// Expose a narrow data-loading function for the page's classic script.
+window.loadScholarshipControls = async () => {
+ const snapshot = await getDocs(collection(db, 'scholarshipControls'));
+ return snapshot.docs.map(item => ({ id: item.id, data: item.data() }));
+};
 onAuthStateChanged(auth,user=>{if(!user)location.replace("login.html?returnUrl="+encodeURIComponent("match.html"));});
 </script>
 <script>
@@ -54,16 +60,16 @@ form.addEventListener('submit',async e=>{
  try {
  const response=await fetch('scholarships.html',{cache:'no-store'});if(!response.ok)throw new Error('Could not load scholarship directory');
  const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');
- const controlSnapshot=await getDocs(collection(db,'scholarshipControls'));
- const controls=new Map(controlSnapshot.docs.map(item=>[item.id,item.data()]));
+ const controlRecords=await window.loadScholarshipControls();
+ const controls=new Map(controlRecords.map(item=>[item.id,item.data]));
  const cards=[...doc.querySelectorAll('.card')].filter(card=>{
   const key=(card.dataset.name||card.querySelector('h2')?.textContent||'scholarship').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const control=controls.get(key)||{};
   return control.published!==false&&control.deleted!==true;
  });
  // Include administrator-added scholarships, which are loaded from Firestore on the directory page.
- controlSnapshot.docs.forEach(item=>{
-  const data=item.data();if(data.custom!==true||data.published===false||data.deleted===true)return;
+ controlRecords.forEach(item=>{
+  const data=item.data;if(data.custom!==true||data.published===false||data.deleted===true)return;
   const card=doc.createElement('article');card.className='card';
   card.dataset.name=data.title||item.id;card.dataset.country=data.country||'';
   card.dataset.level=data.level||"Bachelor's";card.dataset.funding=['full','partial'].includes(data.funding)?data.funding:'support';
