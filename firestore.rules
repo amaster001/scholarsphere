@@ -92,14 +92,28 @@ service cloud.firestore {
         allow get, list: if signedIn();
         allow create: if signedIn()
           && request.resource.data.keys().hasOnly([
-            'senderId', 'senderName', 'senderUsername', 'text', 'createdAt'
+            'senderId', 'senderName', 'senderUsername', 'text', 'createdAt',
+            'replyToId', 'replyToName', 'replyToText'
           ])
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
-          && request.resource.data.createdAt == request.time;
-        allow update, delete: if isAdmin()
+          && request.resource.data.createdAt == request.time
+          && (!('replyToId' in request.resource.data)
+            || (request.resource.data.replyToId is string
+              && request.resource.data.replyToName is string
+              && request.resource.data.replyToText is string
+              && request.resource.data.replyToText.size() <= 180));
+        allow update: if isAdmin()
+          || (signedIn()
+            && resource.data.senderId == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 2000
+            && request.resource.data.editedAt == request.time);
+        allow delete: if isAdmin()
           || (signedIn() && resource.data.senderId == request.auth.uid);
       }
     }
