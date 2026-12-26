@@ -76,15 +76,15 @@ btn.disabled=true;
 btn.innerText="Logging in...";
 try{
 const credential = await signInWithEmailAndPassword(auth,email,pass);
-await setDoc(doc(db,"users",credential.user.uid),{
+// Update the last-login timestamp without blocking navigation.
+setDoc(doc(db,"users",credential.user.uid),{
  displayName: credential.user.displayName || email.split("@")[0],
  email: credential.user.email || email,
  lastLoginAt: serverTimestamp()
-},{merge:true});
-showOk("✅ Login successful! Redirecting...");
+},{merge:true}).catch(error => console.warn("Login profile sync delayed:", error));
 const requested = new URLSearchParams(window.location.search).get("returnUrl");
 const destination = requested === "admin.html" ? "admin.html" : (requested === "scholarships.html" ? "scholarships.html" : "dashboard.html");
-setTimeout(()=>{ window.location.href=destination; },800);
+window.location.replace(destination);
 }catch(error){
 btn.disabled=false;
 btn.innerText="Login →";
