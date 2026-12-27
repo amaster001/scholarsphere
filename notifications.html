@@ -5,7 +5,7 @@ body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}head
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,query,where,onSnapshot,doc,getDoc,updateDoc,writeBatch,serverTimestamp,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {collection,query,where,onSnapshot,doc,getDoc,getDocs,updateDoc,writeBatch,serverTimestamp,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const root=document.getElementById("items"),status=document.getElementById("status");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 onAuthStateChanged(auth,user=>{
@@ -24,30 +24,33 @@ onAuthStateChanged(auth,user=>{
    el.append(title,small);
    const accept=document.createElement("button");accept.textContent="Accept";
    const decline=document.createElement("button");decline.textContent="Decline";decline.className="secondary";
-   accept.onclick=()=>respond(d.id,x.requestId,"accepted",user.uid,accept,decline);
-   decline.onclick=()=>respond(d.id,x.requestId,"declined",user.uid,accept,decline);
+   accept.onclick=()=>respond(d.id,x.actorId,x.requestId,"accepted",user.uid,accept,decline);
+   decline.onclick=()=>respond(d.id,x.actorId,x.requestId,"declined",user.uid,accept,decline);
    el.append(accept,decline);root.append(el);
   }
  },e=>{status.textContent="Could not load friend requests: "+e.message;});
 });
-async function respond(notificationId,requestId,decision,uid,accept,decline){
+async function respond(notificationId,senderId,requestId,decision,uid,accept,decline){
  accept.disabled=true;decline.disabled=true;
  try{
   const noticeRef=doc(db,"memberNotifications",uid,"items",notificationId);
-  if(requestId){
-   const reqRef=doc(db,"messageRequests",requestId),req=await getDoc(reqRef);
-   if(req.exists()&&req.data().recipientId===uid&&req.data().status==="pending"){
-    if(decision==="accepted"){
-     const batch=writeBatch(db),chatRef=doc(collection(db,"conversations")),x=req.data();
-     batch.update(reqRef,{status:"accepted",respondedAt:serverTimestamp()});
-     batch.set(chatRef,{memberIds:[x.senderId,x.recipientId],requestId,status:"accepted",createdAt:serverTimestamp()});
-     batch.update(noticeRef,{read:true});await batch.commit();
-    }else{
-     await updateDoc(reqRef,{status:"declined",respondedAt:serverTimestamp()});
-     await updateDoc(noticeRef,{read:true});
-    }
-   }else{await updateDoc(noticeRef,{read:true});}
+  let reqRef=requestId?doc(db,"messageRequests",requestId):null;
+  let req=reqRef?await getDoc(reqRef):null;
+  if(!req||!req.exists()||req.data().recipientId!==uid||req.data().senderId!==senderId||req.data().status!=="pending"){
+   const matches=await getDocs(query(collection(db,"messageRequests"),where("senderId","==",senderId),where("recipientId","==",uid),limit(10)));
+   const pending=matches.docs.find(item=>item.data().status==="pending");
+   reqRef=pending?pending.ref:null;req=pending||null;
+  }
+  if(reqRef&&req&&req.exists()&&req.data().recipientId===uid&&req.data().status==="pending"){
+   if(decision==="accepted"){
+    const batch=writeBatch(db),chatRef=doc(collection(db,"conversations")),x=req.data();
+    batch.update(reqRef,{status:"accepted",respondedAt:serverTimestamp()});
+    batch.set(chatRef,{memberIds:[x.senderId,x.recipientId],requestId:req.id,status:"accepted",createdAt:serverTimestamp()});
+    batch.update(noticeRef,{read:true});await batch.commit();
+   }else{
+    await updateDoc(reqRef,{status:"declined",respondedAt:serverTimestamp()});
+    await updateDoc(noticeRef,{read:true});
+   }
   }else{await updateDoc(noticeRef,{read:true});}
  }catch(e){accept.disabled=false;decline.disabled=false;alert("Could not "+decision+" request: "+e.message);}
 }
-</script></body></html>
