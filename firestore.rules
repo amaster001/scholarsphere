@@ -75,7 +75,7 @@ function isActiveMember() {
     match /memberNotifications/{userId}/items/{notificationId} {
       allow get, list: if signedIn() && request.auth.uid == userId;
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['type','actorId','text','read','createdAt','conversationId'])
+        && request.resource.data.keys().hasOnly(['type','actorId','text','read','createdAt','conversationId','requestId'])
         && request.resource.data.actorId == request.auth.uid
         && request.resource.data.read == false
         && request.resource.data.text is string
