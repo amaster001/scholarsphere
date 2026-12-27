@@ -131,7 +131,7 @@ body{background:#f4f7fb}.top{height:78px;padding-left:max(24px,calc((100% - 1280
 <a class="side-link" href="fellowships.html"><span class="side-icon">🌐</span>Fellowships &amp; Exchange</a>
 <a class="side-link" href="grants.html"><span class="side-icon">💰</span>Grants &amp; Funding</a>
 <a class="side-link" href="community.html"><span class="side-icon">💬</span>ScholarSphere Community</a>
-<a class="side-link" href="messages.html"><span class="side-icon">✉</span>Private Messages <span id="dashboardMessageCount" class="nav-count" hidden></span></a>
+<a class="side-link" href="messages.html"><span class="side-icon">✉</span>Private Messages</a>
 <a class="side-link" href="notifications.html"><span class="side-icon">🔔</span>Friend Requests <span id="dashboardRequestCount" class="nav-count" hidden></span></a>
 <a class="side-link" href="scholarships.html?filter=saved"><span class="side-icon">♡</span>Saved opportunities</a>
 <a class="side-link" id="adminSideLink" href="admin.html" hidden style="display:none!important"><span class="side-icon">⚙</span>Admin Dashboard</a>
@@ -195,11 +195,8 @@ onAuthStateChanged(auth, async (user) => {
  // Live unread counters for private messages and friend requests.
  const inboxQuery = query(collection(db, "memberNotifications", user.uid, "items"), where("read", "==", false), limit(100));
  onSnapshot(inboxQuery, snap => {
-   const messages = snap.docs.filter(x => x.data().type === "private_message").length;
    const requests = snap.docs.filter(x => x.data().type === "friend_request").length;
-   const messageBadge = document.getElementById("dashboardMessageCount");
    const requestBadge = document.getElementById("dashboardRequestCount");
-   if (messageBadge) { messageBadge.textContent = messages > 99 ? "99+" : String(messages); messageBadge.hidden = messages === 0; }
    if (requestBadge) { requestBadge.textContent = requests > 99 ? "99+" : String(requests); requestBadge.hidden = requests === 0; }
  }, error => console.warn("Inbox count listener failed:", error));
  const name = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
