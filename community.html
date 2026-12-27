@@ -42,9 +42,41 @@ main{width:min(1180px,calc(100% - 24px));margin:16px auto 24px}
  .panel-head{height:57px;padding:0 12px}.mobile-back{display:inline-flex;border:0;background:transparent;color:var(--navy);font-size:20px;padding:5px}
  .welcome{padding:22px}.preview-note{margin:0 10px 12px}
 }
+/* Premium Community refresh */
+:root{--community-accent:#c99b49;--community-ink:#132844}
+body{background:radial-gradient(circle at 12% 0%,#e8eef7 0,transparent 32%),#f2f5f9}
+header{height:68px;box-shadow:0 5px 24px #10234208;padding-left:max(18px,calc((100% - 1320px)/2));padding-right:max(18px,calc((100% - 1320px)/2))}
+.brand{font-size:23px;letter-spacing:-1px}.actions{align-items:center;gap:8px}
+.actions a,.actions button{padding:9px 13px;border-radius:11px;font-size:11px;transition:.18s}
+.actions a:hover,.actions button:hover{background:#f2f5f9;border-color:#d6deea;transform:translateY(-1px)}
+main{width:min(1320px,calc(100% - 36px));margin:22px auto}
+.shell{height:calc(100dvh - 112px);min-height:540px;grid-template-columns:355px minmax(0,1fr);border:1px solid #dce4ee;border-radius:20px;box-shadow:0 18px 55px #10234212}
+.sidebar{background:linear-gradient(180deg,#fff,#fbfcfe)}.side-head{padding:21px 19px 14px}
+.side-title h1{font-size:21px;letter-spacing:-.6px}.online-label{background:#f7f1e5;color:#8c682c;letter-spacing:.7px}
+.search{border-radius:12px;padding:12px 14px;background:#f6f8fb;border-color:#e8edf3;font-size:12px}.search:focus{box-shadow:0 0 0 3px #d9ad5526;border-color:#c99b49}
+.tabs{gap:18px;margin-top:17px}.tab{font-size:10px;letter-spacing:.55px;padding-bottom:12px}
+.room{padding:14px 17px;gap:13px;border-bottom-color:#f1f3f7;transition:background .16s}.room:hover{background:#f6f8fb}
+.room.active{background:linear-gradient(90deg,#f1f5fb,#fbfcfe);box-shadow:inset 3px 0 #c99b49}.room-icon{width:46px;height:46px;flex-basis:46px;border-radius:15px;background:#edf2f8}
+.room-name{font-size:12px}.room-state{background:#f4f6f9;padding:5px 7px;border-radius:7px;letter-spacing:.6px}
+.side-foot{padding:13px 17px;background:#fafbfd}.panel{background:#f5f7fa}
+.panel-head{height:72px;flex:0 0 72px;padding:0 23px;gap:14px;box-shadow:0 3px 12px #10234205;z-index:1}
+.panel-avatar{width:43px;height:43px;border-radius:14px;background:#edf2f8}.panel-head strong{font-size:14px}
+.messages-list{padding:22px clamp(16px,3vw,38px);gap:12px;scroll-behavior:smooth;overscroll-behavior:contain}
+.message-bubble{max-width:min(76%,620px);padding:12px 15px;border-radius:15px 15px 15px 5px;box-shadow:0 4px 14px #12284408;border-color:#e9edf3}
+.message-bubble.mine{background:#eaf1fb;border-color:#dce7f6;border-radius:15px 15px 5px 15px}
+.message-meta{font-size:10px;margin-bottom:6px;color:#536782}.message-meta button{font-size:10px;text-decoration:none;color:#29496f}
+.message-body{font-size:13px;line-height:1.7;color:#25364d}.message-time{font-size:9px;color:#8491a3;margin-top:7px}
+.message-actions{opacity:.8;gap:13px}.message-actions button{font-size:10px}.message-actions button:hover{color:#a2752d}
+.chat-status{padding:8px 18px;font-size:10px;background:#fbfcfe;border-top:1px solid #edf0f4}
+.reply-preview{padding:10px 18px;background:#f8f5ee;border-top-color:#eee4d2}
+.composer{padding:14px 18px;background:#fff;gap:10px}.composer input{border-radius:14px;padding:13px 16px;font-size:13px;background:#f8fafc;border-color:#e4eaf1}
+.composer input:focus{border-color:#c99b49;box-shadow:0 0 0 3px #d9ad5520}.composer button{min-width:82px;border-radius:12px;background:linear-gradient(135deg,#17365c,#102342);font-size:12px}
+.welcome-icon{border-radius:22px;background:linear-gradient(145deg,#eaf0f8,#f6f8fb);color:#24466f}.welcome h2{font-size:22px;letter-spacing:-.4px}.welcome p{font-size:13px}
+.profile-card{box-shadow:0 24px 80px #10234230;border:1px solid #e6ebf2}
+@media(max-width:700px){header{height:58px;padding:0 10px}.brand{font-size:19px}main{width:calc(100% - 12px);margin:8px auto}.shell{height:calc(100dvh - 72px);min-height:460px;border-radius:14px}.side-head{padding:15px 13px 10px}.room{padding:13px 12px}.panel-head{height:62px;flex-basis:62px;padding:0 12px}.messages-list{padding:15px 11px;gap:10px}.message-bubble{max-width:88%;padding:11px 12px}.composer{padding:10px;gap:7px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.composer input{padding:12px;font-size:13px}.composer button{min-width:66px;padding:0 12px}.actions a,.actions button{padding:7px 8px;font-size:9px}}
 </style></head>
 <body>
-<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="notifications.html" id="communityNotice" style="font-size:10px;font-weight:800;color:#9a6b22;text-decoration:none">🔔 Notifications</a><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="actions"><a href="notifications.html" id="communityNotice" style="font-size:10px;font-weight:800;color:#9a6b22;text-decoration:none">🔔 Notifications</a><a href="admin-center.html" id="moderationLink" hidden>Admin Centre</a><a href="dashboard.html">← Dashboard</a><button id="logoutBtn" type="button">Log out</button></div></header>
 <main><section class="shell" id="shell">
 <aside class="sidebar">
  <div class="side-head"><div class="side-title"><h1>Community</h1><span class="online-label">GLOBAL COMMUNITY</span></div>
@@ -103,9 +135,12 @@ let roomMessagesCache=[];
 const usernameCache={};
 async function getMemberUsername(uid){if(!uid)return 'member';if(usernameCache[uid])return usernameCache[uid];try{const s=await getDoc(doc(db,'publicProfiles',uid));const u=s.exists()?String(s.data().username||'member'):'member';usernameCache[uid]='@'+u;return usernameCache[uid];}catch(e){console.warn('Could not load username:',e);return '@member';}}
 let stopNoticeListener=null;
+let latestRoomSnapshot=null;
 
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function renderMessages(snapshot){
+  latestRoomSnapshot=snapshot;
+  const wasNearBottom=messagesList.scrollHeight-messagesList.scrollTop-messagesList.clientHeight<110;
   roomMessagesCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
   await Promise.all([...new Set(roomMessagesCache.map(m=>m.senderId).filter(Boolean))].map(getMemberUsername));
   const term=(document.getElementById("messageSearch").value||"").trim().toLowerCase();
@@ -131,7 +166,7 @@ async function renderMessages(snapshot){
   messagesList.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>showProfile(b.dataset.profile)));
   messagesList.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>handleMessageAction(b.dataset.action,b.dataset.id)));
   if(!visibleDocs.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2><p>Try another search.</p></div>';
-  messagesList.scrollTop=messagesList.scrollHeight;
+  if(wasNearBottom)messagesList.scrollTop=messagesList.scrollHeight;
 }
 async function handleMessageAction(action,id){
   if(!activeRoom||!currentUser)return;
@@ -165,7 +200,8 @@ function clearReply(){
   document.getElementById("replyPreviewText").textContent="";
 }
 document.getElementById("cancelReply").addEventListener("click",clearReply);
-document.getElementById("messageSearch").addEventListener("input",()=>{if(!activeRoom)return;const term=document.getElementById("messageSearch").value.trim().toLowerCase();messagesList.innerHTML="";const matches=roomMessagesCache.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));matches.forEach(m=>{const item=document.createElement("article");item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");item.innerHTML='<div class="message-meta">' + safeText(usernameCache[m.senderId]||'@member') + '</div><div class="message-body">' + safeText(m.text) + '</div>';messagesList.append(item);});if(!matches.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2></div>';});
+document.getElementById("messageSearch").addEventListener("input",()=>{if(latestRoomSnapshot)renderMessages(latestRoomSnapshot);});
+
 function openRoom(name,icon){
   activeRoom=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   if(stopRoomListener){stopRoomListener();stopRoomListener=null;}
