@@ -12,7 +12,7 @@ import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://w
 const storage=getStorage();
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {collection,query,where,onSnapshot,doc,getDoc,getDocs,addDoc,updateDoc,writeBatch,serverTimestamp,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const $=id=>document.getElementById(id);let me=null,tab="chats",activeConversation=null,stopList=null,stopFeed=null,peopleCache=[],noticeStop=null,loadedChatMessages=[],mediaRecorder=null,voiceChunks=[],voiceBlob=null,voicePreviewUrl=null,recordStartedAt=0;
+const $=id=>document.getElementById(id);let me=null,tab="chats",activeConversation=null,stopList=null,stopFeed=null,peopleCache=[],noticeStop=null,loadedChatMessages=[],mediaRecorder=null,voiceChunks=[],voiceBlob=null,voicePreviewUrl=null,recordStartedAt=0,voiceDurationMs=0,recordingRequested=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setTab(next){tab=next;$("chatsTab").classList.toggle("active",tab==="chats");$("requestsTab").classList.toggle("active",tab==="requests");activeConversation=null;if(stopFeed){stopFeed();stopFeed=null;}$("composer").hidden=true;$("voiceTools").hidden=true;$("chatTitle").textContent=tab==="chats"?"Your accepted friends":"Friend requests";$("feed").innerHTML='<div class="empty">'+(tab==="chats"?"Choose an accepted friend to open your private chat.":"Accept a request to become friends and start a private chat.")+'</div>';$("shell").classList.remove("show-chat");watchList();}
 $("chatsTab").onclick=()=>setTab("chats");$("requestsTab").onclick=()=>setTab("requests");$("back").onclick=()=>$("shell").classList.remove("show-chat");
@@ -72,22 +72,25 @@ async function loadVoiceUrl(message){
 }
 function resetVoicePreview(){
  if(voicePreviewUrl){URL.revokeObjectURL(voicePreviewUrl);voicePreviewUrl=null;}
- voiceBlob=null;$("voicePreview").hidden=true;$("voicePreviewAudio").removeAttribute("src");$("voicePreviewAudio").load();$("voiceStatus").textContent="Voice message";
+ voiceBlob=null;voiceDurationMs=0;$("voicePreview").hidden=true;$("voicePreviewAudio").removeAttribute("src");$("voicePreviewAudio").load();$("voiceStatus").textContent="Voice message";
 }
 async function startVoiceRecording(){
+ recordingRequested=true;
  if(!activeConversation){$("status").textContent="Open an accepted private chat first.";return;}
  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){ $("status").textContent="Voice recording is not supported by this browser. Try an updated browser.";return;}
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(!recordingRequested){stream.getTracks().forEach(t=>t.stop());return;}
   const mime=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));
   mediaRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
   voiceChunks=[];recordStartedAt=Date.now();
   mediaRecorder.ondataavailable=e=>{if(e.data?.size)voiceChunks.push(e.data);};
-  mediaRecorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceBlob=new Blob(voiceChunks,{type:mediaRecorder.mimeType||"audio/webm"});voicePreviewUrl=URL.createObjectURL(voiceBlob);$("voicePreviewAudio").src=voicePreviewUrl;$("voicePreview").hidden=false;$("voiceStatus").textContent="Preview your voice message before sending.";};
-  mediaRecorder.start();$("recordVoice").classList.add("recording");$("recordVoice").textContent="Recording… release to finish";$("voiceStatus").textContent="Recording voice…";
+  mediaRecorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceDurationMs=Math.min(120000,Date.now()-recordStartedAt);voiceBlob=new Blob(voiceChunks,{type:mediaRecorder.mimeType||"audio/webm"});voicePreviewUrl=URL.createObjectURL(voiceBlob);$("voicePreviewAudio").src=voicePreviewUrl;$("voicePreview").hidden=false;$("voiceStatus").textContent="Preview your voice message before sending.";};
+  mediaRecorder.start();if(!recordingRequested){mediaRecorder.stop();return;}$("recordVoice").classList.add("recording");$("recordVoice").textContent="Recording… release to finish";$("voiceStatus").textContent="Recording voice…";
  }catch(err){$("status").textContent="Microphone unavailable: "+err.message;}
 }
 function stopVoiceRecording(){
+ recordingRequested=false;
  if(mediaRecorder&&mediaRecorder.state==="recording"){mediaRecorder.stop();$("recordVoice").classList.remove("recording");$("recordVoice").textContent="🎙 Hold to record";}
 }
 $("recordVoice").addEventListener("pointerdown",e=>{e.preventDefault();startVoiceRecording();});
@@ -102,7 +105,7 @@ $("sendVoice").onclick=async()=>{
   const fileRef=storageRef(storage,path);
   await uploadBytes(fileRef,voiceBlob,{contentType:voiceBlob.type});
   const audioUrl=await getDownloadURL(fileRef);
-  await addDoc(collection(db,"conversations",cid,"messages"),{senderId:me.uid,type:"voice",audioUrl,storagePath:path,durationMs:Math.max(0,Date.now()-recordStartedAt),createdAt:serverTimestamp()});
+  await addDoc(collection(db,"conversations",cid,"messages"),{senderId:me.uid,type:"voice",audioUrl,storagePath:path,durationMs:voiceDurationMs,createdAt:serverTimestamp()});
   resetVoicePreview();$("status").textContent="Voice message sent.";
  }catch(err){$("status").textContent="Voice message failed: "+err.message;console.error(err);}
  finally{$("sendVoice").disabled=false;}
