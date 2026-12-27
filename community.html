@@ -160,7 +160,7 @@ async function renderMessages(snapshot){
     const time=date?date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";
     const quote=m.replyToId?'<div class="message-quote"><strong>Replying to '+safeText(m.replyToName||"member")+'</strong><br>'+safeText(m.replyToText||"Original message")+'</div>':"";
     const edited=m.editedAt?' · edited':"";
-    item.innerHTML='<div class="message-meta"><button type="button" data-profile="'+safeText(m.senderId)+'">'+safeText(usernameCache[m.senderId]||'@member')+'</button></div>'+quote+'<div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time+edited)+'</div><div class="message-actions"><button type="button" data-action="reply" data-id="'+safeText(docSnap.id)+'">Reply</button>'+(own?'<button type="button" data-action="edit" data-id="'+safeText(docSnap.id)+'">Edit</button><button type="button" data-action="delete" data-id="'+safeText(docSnap.id)+'">Delete</button>':"")+'</div>';
+    item.innerHTML='<div class="message-meta"><button type="button" data-profile="'+safeText(m.senderId)+'">'+safeText(usernameCache[m.senderId]||'@member')+'</button></div>'+quote+'<div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time+edited)+'</div><div class="message-actions"><button type="button" data-action="reply" data-id="'+safeText(docSnap.id)+'">Reply</button>'+(own?'<button type="button" data-action="edit" data-id="'+safeText(docSnap.id)+'">Edit</button><button type="button" data-action="delete" data-id="'+safeText(docSnap.id)+'">Delete</button>':'<button type="button" data-action="report" data-id="'+safeText(docSnap.id)+'">Report</button>')+'</div>';
     messagesList.appendChild(item);
   });
   messagesList.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>showProfile(b.dataset.profile)));
@@ -187,6 +187,12 @@ async function handleMessageAction(action,id){
     if(!text||text.length>2000){alert("Message must be between 1 and 2000 characters.");return;}
     try{await updateDoc(ref,{text,editedAt:serverTimestamp()});}
     catch(e){console.error(e);alert("Could not edit this message: "+e.message);}
+  }else if(action==="report"){
+    if(m.senderId===currentUser.uid)return;
+    const reason=prompt("Why are you reporting this message?");
+    if(!reason||!reason.trim())return;
+    const details=("Room: "+activeRoom+" | Message ID: "+id+" | Message: "+String(m.text||"")).slice(0,1000);
+    try{await addDoc(collection(db,"communityReports"),{reporterId:currentUser.uid,reportedUserId:m.senderId,reason:reason.trim().slice(0,80),details,status:"open",createdAt:serverTimestamp()});chatStatus.textContent="Report submitted for Admin review.";}catch(e){console.error(e);alert("Could not submit report: "+e.message);}
   }else if(action==="delete"){
     if(m.senderId!==currentUser.uid)return;
     if(!confirm("Delete this message? This cannot be undone."))return;
