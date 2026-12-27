@@ -89,6 +89,13 @@ onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return;}
  me=user;
  try{
+  const memberStatus=await getDoc(doc(db,"users",user.uid));
+  if(memberStatus.exists()&&memberStatus.data().suspended===true){
+   document.body.style.visibility="visible";
+   $("list").innerHTML='<div class="empty">Your Private Messages access is suspended. Reason: '+esc(memberStatus.data().suspensionReason||"Please contact ScholarSphere support.")+'</div>';
+   $("composer").querySelectorAll("input,button").forEach(el=>el.disabled=true);
+   return;
+  }
   const profileSnap=await getDoc(doc(db,"publicProfiles",user.uid));
   if(!profileSnap.exists()){location.replace("community-profile.html");return;}
   document.body.style.visibility="visible";startPresence();watchList();
