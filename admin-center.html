@@ -107,7 +107,8 @@ $("resetContent").onclick=clearContentForm;$("reloadContent").onclick=loadConten
 document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener("click",()=>{$("contentKind").value=a.dataset.kind;loadContent();}));
 async function loadAudit(){const box=$("auditList");box.innerHTML='<div class="empty">Loading…</div>';try{const snap=await getDocs(query(collection(db,"adminAuditLogs"),orderBy("createdAt","desc")));box.innerHTML="";if(snap.empty){box.innerHTML='<div class="empty">No administrative actions recorded yet.</div>';return;}snap.docs.slice(0,80).forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="report";el.innerHTML='<div class="report-top"><div><h3>'+esc(x.action||"Action")+' · '+esc(x.title||"")+'</h3><div class="meta">'+esc(kinds[x.kind]||x.kind||"")+' · Admin UID: '+esc(x.actorId||"")+' · '+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Date unavailable")+'</div></div></div>';box.append(el);});}catch(e){box.innerHTML='<div class="empty">Could not load audit log: '+esc(e.message)+'</div>';}}
 $("reloadAudit").onclick=loadAudit;
-\nfunction startReports(){
+
+function startReports(){
  onSnapshot(query(collection(db,"communityReports"),orderBy("createdAt","desc")),snap=>{
   list.innerHTML="";
   if(snap.empty){list.innerHTML='<div class="empty">No community reports have been submitted.</div>';status.textContent="All clear.";return;}
