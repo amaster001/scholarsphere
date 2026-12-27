@@ -204,12 +204,25 @@ service cloud.firestore {
         allow get, list: if isConversationMember(conversationId) || isAdmin();
         allow create: if isConversationMember(conversationId)
           && !isBlockedBetweenMembers(conversationId)
-          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
-          && request.resource.data.text is string
-          && request.resource.data.text.size() > 0
-          && request.resource.data.text.size() <= 2000
-          && request.resource.data.createdAt == request.time;
+          && request.resource.data.createdAt == request.time
+          && (
+            (request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+              && request.resource.data.text is string
+              && request.resource.data.text.size() > 0
+              && request.resource.data.text.size() <= 2000)
+            ||
+            (request.resource.data.keys().hasOnly([
+                'senderId', 'type', 'audioUrl', 'storagePath', 'durationMs', 'createdAt'
+              ])
+              && request.resource.data.type == 'voice'
+              && request.resource.data.audioUrl is string
+              && request.resource.data.storagePath is string
+              && request.resource.data.storagePath.matches('privateMessages/' + conversationId + '/' + request.auth.uid + '/.*')
+              && request.resource.data.durationMs is int
+              && request.resource.data.durationMs > 0
+              && request.resource.data.durationMs <= 120000)
+          );
         allow update, delete: if isAdmin()
           || (isConversationMember(conversationId)
             && resource.data.senderId == request.auth.uid);
