@@ -236,6 +236,34 @@ service cloud.firestore {
       allow update, delete: if signedIn() && request.auth.uid == userId;
     }
 
+    // Admin-managed platform content. Only verified administrators can read or change these records.
+    match /jobs/{recordId} {
+      allow read, write: if isAdmin();
+    }
+    match /academyCourses/{recordId} {
+      allow read, write: if isAdmin();
+    }
+    match /grants/{recordId} {
+      allow read, write: if isAdmin();
+    }
+    match /announcements/{recordId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Append-only administrative audit trail.
+    match /adminAuditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['action','kind','title','recordId','actorId','createdAt'])
+        && request.resource.data.actorId == request.auth.uid
+        && request.resource.data.action is string
+        && request.resource.data.kind is string
+        && request.resource.data.title is string
+        && request.resource.data.recordId is string
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
     // Reports are private to the reporter and administrators.
     match /communityReports/{reportId} {
       allow create: if signedIn()
