@@ -1,21 +1,53 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications - ScholarSphere</title><link rel="stylesheet" href="typography.css"><style>
-body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between}header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;padding:0 14px}.item{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px;margin:10px 0}.item.unread{border-left:4px solid #d9ad55}.item small{display:block;color:#68778e;margin-top:7px}.item button{border:0;border-radius:8px;padding:8px 11px;background:#102342;color:#fff;margin-top:9px}.empty{background:#fff;padding:20px;border-radius:12px;color:#68778e}
-</style></head><body><header><b>ScholarSphere · Notifications</b><nav style="display:flex;gap:14px;align-items:center"><a href="community.html">Community</a><a href="messages.html">Messages</a><a href="dashboard.html">Dashboard</a></nav></header><main><h1>Notifications</h1><div id="status">Loading…</div><section id="items"></section></main>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Friend Requests - ScholarSphere</title><link rel="stylesheet" href="typography.css"><style>
+body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;padding:0 14px}.item{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px;margin:10px 0}.item.unread{border-left:4px solid #d9ad55}.item small{display:block;color:#68778e;margin-top:7px}.item button{border:0;border-radius:8px;padding:9px 13px;background:#102342;color:#fff;margin:10px 7px 0 0;font-weight:700}.item button.secondary{background:#edf1f6;color:#263b5c}.empty{background:#fff;padding:20px;border-radius:12px;color:#68778e}
+</style></head><body><header><b>ScholarSphere · Friend Requests</b><nav style="display:flex;gap:14px;align-items:center"><a href="community.html">Community</a><a href="messages.html">Messages</a><a href="dashboard.html">Dashboard</a></nav></header><main><h1>Friend Requests</h1><p id="status">Loading…</p><section id="items"></section></main>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,query,orderBy,onSnapshot,doc,updateDoc,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {collection,query,where,onSnapshot,doc,getDoc,updateDoc,writeBatch,serverTimestamp,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const root=document.getElementById("items"),status=document.getElementById("status");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 onAuthStateChanged(auth,user=>{
  if(!user){location.replace("login.html");return;}
- onSnapshot(query(collection(db,"memberNotifications",user.uid,"items"),orderBy("createdAt","desc"),limit(100)),snap=>{
-  status.textContent=snap.size+" notifications";
+ onSnapshot(query(collection(db,"memberNotifications",user.uid,"items"),where("read","==",false),limit(100)),async snap=>{
+  const requests=snap.docs.filter(d=>d.data().type==="friend_request");
+  status.textContent=requests.length+" pending friend request notification(s)";
   root.innerHTML="";
-  if(snap.empty){root.innerHTML='<div class="empty">You have no notifications yet.</div>';return;}
-  snap.docs.filter(d=>d.data().type==="friend_request").forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item"+(!x.read?" unread":"");el.innerHTML='<b>'+esc(x.text||"New friend request")+'</b><small>Friend request · '+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Just now")+'</small>'+(!x.read?'<button data-read="'+d.id+'">Mark as read</button>':"");root.append(el);});if(!root.children.length){root.innerHTML='<div class="empty">No friend request notifications yet.</div>';}
-  root.querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"memberNotifications",user.uid,"items",b.dataset.read),{read:true});}catch(e){alert(e.message);}});
- },e=>{status.textContent="Could not load notifications: "+e.message;});
+  if(!requests.length){root.innerHTML='<div class="empty">You have no new friend requests.</div>';return;}
+  for(const d of requests){
+   const x=d.data();let display="A ScholarSphere member";
+   try{const p=await getDoc(doc(db,"publicProfiles",x.actorId));if(p.exists())display="@"+(p.data().username||p.data().displayName||"member");}catch(e){console.warn(e);}
+   const el=document.createElement("article");el.className="item unread";
+   const title=document.createElement("b");title.textContent=display+" sent you a friend request.";
+   const small=document.createElement("small");small.textContent=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Just now";
+   el.append(title,small);
+   const accept=document.createElement("button");accept.textContent="Accept";
+   const decline=document.createElement("button");decline.textContent="Decline";decline.className="secondary";
+   accept.onclick=()=>respond(d.id,x.requestId,"accepted",user.uid,accept,decline);
+   decline.onclick=()=>respond(d.id,x.requestId,"declined",user.uid,accept,decline);
+   el.append(accept,decline);root.append(el);
+  }
+ },e=>{status.textContent="Could not load friend requests: "+e.message;});
 });
+async function respond(notificationId,requestId,decision,uid,accept,decline){
+ accept.disabled=true;decline.disabled=true;
+ try{
+  const noticeRef=doc(db,"memberNotifications",uid,"items",notificationId);
+  if(requestId){
+   const reqRef=doc(db,"messageRequests",requestId),req=await getDoc(reqRef);
+   if(req.exists()&&req.data().recipientId===uid&&req.data().status==="pending"){
+    if(decision==="accepted"){
+     const batch=writeBatch(db),chatRef=doc(collection(db,"conversations")),x=req.data();
+     batch.update(reqRef,{status:"accepted",respondedAt:serverTimestamp()});
+     batch.set(chatRef,{memberIds:[x.senderId,x.recipientId],requestId,status:"accepted",createdAt:serverTimestamp()});
+     batch.update(noticeRef,{read:true});await batch.commit();
+    }else{
+     await updateDoc(reqRef,{status:"declined",respondedAt:serverTimestamp()});
+     await updateDoc(noticeRef,{read:true});
+    }
+   }else{await updateDoc(noticeRef,{read:true});}
+  }else{await updateDoc(noticeRef,{read:true});}
+ }catch(e){accept.disabled=false;decline.disabled=false;alert("Could not "+decision+" request: "+e.message);}
+}
 </script></body></html>
