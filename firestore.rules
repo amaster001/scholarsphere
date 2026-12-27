@@ -204,13 +204,23 @@ service cloud.firestore {
         allow get, list: if isConversationMember(conversationId) || isAdmin();
         allow create: if isConversationMember(conversationId)
           && !isBlockedBetweenMembers(conversationId)
-          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'seenBy', 'createdAt'])
           && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.seenBy is list
+          && request.resource.data.seenBy.size() == 0
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
           && request.resource.data.createdAt == request.time;
-        allow update, delete: if isAdmin()
+        allow update: if isAdmin()
+          || (isConversationMember(conversationId)
+            && resource.data.senderId != request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seenBy', 'seenAt'])
+            && request.resource.data.seenBy is list
+            && request.resource.data.seenBy.hasAll(resource.data.get('seenBy', []))
+            && request.auth.uid in request.resource.data.seenBy
+            && request.resource.data.seenAt == request.time);
+        allow delete: if isAdmin()
           || (isConversationMember(conversationId)
             && resource.data.senderId == request.auth.uid);
       }
