@@ -14,7 +14,7 @@ onAuthStateChanged(auth,user=>{
   status.textContent=snap.size+" notifications";
   root.innerHTML="";
   if(snap.empty){root.innerHTML='<div class="empty">You have no notifications yet.</div>';return;}
-  snap.forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item"+(!x.read?" unread":"");el.innerHTML='<b>'+esc(x.text||"New activity")+'</b><small>'+esc(x.type||"Update")+' · '+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Just now")+'</small>'+(!x.read?'<button data-read="'+d.id+'">Mark as read</button>':"");root.append(el);});
+  snap.docs.filter(d=>d.data().type==="friend_request").forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item"+(!x.read?" unread":"");el.innerHTML='<b>'+esc(x.text||"New friend request")+'</b><small>Friend request · '+esc(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Just now")+'</small>'+(!x.read?'<button data-read="'+d.id+'">Mark as read</button>':"");root.append(el);});if(!root.children.length){root.innerHTML='<div class="empty">No friend request notifications yet.</div>';}
   root.querySelectorAll("[data-read]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"memberNotifications",user.uid,"items",b.dataset.read),{read:true});}catch(e){alert(e.message);}});
  },e=>{status.textContent="Could not load notifications: "+e.message;});
 });
