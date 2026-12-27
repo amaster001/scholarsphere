@@ -214,7 +214,8 @@ function isActiveMember() {
 
       match /messages/{messageId} {
         allow get, list: if isConversationMember(conversationId) || isAdmin();
-        allow create: if isActiveMember()
+        allow create: if (
+          isActiveMember()
           && isConversationMember(conversationId)
           && !isBlockedBetweenMembers(conversationId)
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'seenBy', 'createdAt'])
@@ -224,7 +225,17 @@ function isActiveMember() {
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
-          && request.resource.data.createdAt == request.time;
+          && request.resource.data.createdAt == request.time
+        ) || (
+          isAdmin()
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'seenBy', 'createdAt', 'seenAt'])
+          && request.resource.data.senderId in get(/databases/$(database)/documents/conversations/$(conversationId)).data.memberIds
+          && request.resource.data.seenBy is list
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.createdAt is timestamp
+        );
         allow update: if isAdmin()
           || (isConversationMember(conversationId)
             && resource.data.senderId != request.auth.uid
