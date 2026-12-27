@@ -22,7 +22,12 @@ function watchList(){if(stopList)stopList();$("list").innerHTML='<div class="emp
  const q=query(col,where(tab==="chats"?"memberIds":"recipientId",tab==="chats"?"array-contains":"==",me.uid));
  stopList=onSnapshot(q,async snap=>{ $("list").innerHTML="";let docs=snap.docs;
  if(tab==="requests")docs=docs.filter(d=>d.data().status==="pending");
- else docs=docs.filter(d=>d.data().status==="accepted");
+ else {
+  docs=docs.filter(d=>d.data().status==="accepted");
+  docs.sort((a,b)=>(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0));
+  const seenFriends=new Set();
+  docs=docs.filter(d=>{const other=(d.data().memberIds||[]).find(id=>id!==me.uid);if(!other||seenFriends.has(other))return false;seenFriends.add(other);return true;});
+ }
  if(!docs.length){$("list").innerHTML='<div class="empty">'+(tab==="chats"?"No accepted friends yet. Search for a member above.":"No pending friend requests.")+'</div>';return;}
  for(const d of docs){const x=d.data();
  if(tab==="requests"){const p=await profile(x.senderId);entry("@"+(p.username||"member"),"Friend request received",[{label:"Accept",fn:()=>accept(d.id,x)},{label:"Decline",secondary:true,fn:()=>decline(d.id)}]);}
@@ -30,7 +35,7 @@ function watchList(){if(stopList)stopList();$("list").innerHTML='<div class="emp
  }
  },err=>{$("list").innerHTML='<div class="empty">Could not load. '+esc(err.message)+'</div>';console.error(err);});
 }
-async function accept(id,x){try{const batch=writeBatch(db),req=doc(db,"messageRequests",id),chat=doc(collection(db,"conversations"));batch.update(req,{status:"accepted",respondedAt:serverTimestamp()});batch.set(chat,{memberIds:[x.senderId,x.recipientId],requestId:id,status:"accepted",createdAt:serverTimestamp()});await batch.commit();setTab("chats");}catch(e){console.error(e);alert("Could not accept request: "+e.message);}}
+async function accept(id,x){try{const existing=await getDocs(query(collection(db,"conversations"),where("memberIds","array-contains",x.senderId)));const alreadyConnected=existing.docs.some(d=>{const ids=d.data().memberIds||[];return d.data().status==="accepted"&&ids.includes(x.recipientId);});const batch=writeBatch(db);batch.update(doc(db,"messageRequests",id),{status:"accepted",respondedAt:serverTimestamp()});if(!alreadyConnected){const chat=doc(collection(db,"conversations"));batch.set(chat,{memberIds:[x.senderId,x.recipientId],requestId:id,status:"accepted",createdAt:serverTimestamp()});}await batch.commit();setTab("chats");}catch(e){console.error(e);alert("Could not accept request: "+e.message);}}
 async function decline(id){try{await updateDoc(doc(db,"messageRequests",id),{status:"declined",respondedAt:serverTimestamp()});}catch(e){alert("Could not decline request: "+e.message);}}
 async function openChat(cid,other,p){
  activeConversation=cid;activeOther=other;
