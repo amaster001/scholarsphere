@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications - ScholarSphere</title><link rel="stylesheet" href="typography.css"><style>
 body{margin:0;background:#f3f6fa;color:#17263d;font-family:Arial,sans-serif}header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between}header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;padding:0 14px}.item{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px;margin:10px 0}.item.unread{border-left:4px solid #d9ad55}.item small{display:block;color:#68778e;margin-top:7px}.item button{border:0;border-radius:8px;padding:8px 11px;background:#102342;color:#fff;margin-top:9px}.empty{background:#fff;padding:20px;border-radius:12px;color:#68778e}
-</style></head><body><header><b>ScholarSphere · Notifications</b><a href="dashboard.html">Dashboard</a></header><main><h1>Notifications</h1><div id="status">Loading…</div><section id="items"></section></main>
+</style></head><body><header><b>ScholarSphere · Notifications</b><nav style="display:flex;gap:14px;align-items:center"><a href="community.html">Community</a><a href="messages.html">Messages</a><a href="dashboard.html">Dashboard</a></nav></header><main><h1>Notifications</h1><div id="status">Loading…</div><section id="items"></section></main>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
