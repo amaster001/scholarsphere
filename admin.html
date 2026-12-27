@@ -59,13 +59,28 @@
 </form></section>
 <section class="panel"><div class="panelhead"><h2>Scholarship Management</h2><span class="tag">PUBLISH · UNPUBLISH · DELETE</span></div><p class="msg" id="scholarshipMsg">Loading scholarship listings…</p><div class="tablewrap"><table><thead><tr><th>Scholarship</th><th>Destination</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scholarshipRows"></tbody></table></div><div class="notice">Delete is a reversible soft-delete: it hides the listing from the public directory. Publish restores it. The original listing content remains in the website source until a future database migration.</div></section>
 <section class="panel"><div class="panelhead"><h2>User Management</h2><span class="tag">REGISTERED PROFILES</span></div><input id="userSearch" type="search" placeholder="Search by name, email or user ID" aria-label="Search users" style="width:100%;max-width:440px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;outline:none;margin:4px 0 10px"><p class="msg" id="userMsg">Loading user profiles…</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>User ID</th><th>Registered</th><th>Last login</th><th>Details</th></tr></thead><tbody id="userRows"></tbody></table></div><div class="notice">This list shows accounts that have created or refreshed a profile through ScholarSphere since profile tracking was added. Firebase Authentication account suspension or deletion requires a trusted server-side Admin SDK and is not enabled here.</div></section>
+<section class="panel" id="communityReportsPanel">
+<div class="panelhead"><h2>Community Reports & Moderation</h2><span class="tag">ADMIN ONLY</span></div>
+<p class="msg" id="reportMsg">Loading member reports…</p>
+<div id="reportRows" style="display:grid;gap:10px"></div>
+<div class="notice">Review reports submitted by members about Community messages. Marking a report reviewed updates its status; deleting a report removes only the report record, not the original message or member account.</div>
+</section>
+<section class="panel" id="adminQuickLinks">
+<div class="panelhead"><h2>Community Administration</h2><span class="tag">QUICK ACCESS</span></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<a class="action primary" href="community.html">Open Community</a>
+<a class="action" href="messages.html">Private Messages</a>
+<a class="action" href="admin-center.html">Admin Control Centre</a>
+</div>
+<p class="msg">Private conversations remain private. Admin moderation is based on reports submitted by members.</p>
+</section>
 </main>
 <div id="userDetailModal" style="display:none;position:fixed;inset:0;background:#0b1734b8;z-index:30;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:18px;width:min(520px,100%);max-height:85vh;overflow:auto;padding:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:var(--navy)">User details</h2><button class="action" id="closeUserDetails">Close</button></div><div id="userDetailContent" style="margin-top:16px;font-size:13px;line-height:1.8"></div></div></div>
 <section class="denied" id="denied"><h2>Admin access denied</h2><p>This account does not have the required ScholarSphere admin permission. You can return to the student dashboard.</p><a class="btn" href="dashboard.html">Back to dashboard</a></section>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,doc,getDoc,getDocs,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {collection,doc,getDoc,getDocs,setDoc,serverTimestamp,query,orderBy,onSnapshot,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const app=document.getElementById("adminApp"),denied=document.getElementById("denied");
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html");});
 const keyFor=card=>(card.dataset.name||card.querySelector("h2")?.textContent||"scholarship").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -164,6 +179,28 @@ async function loadUsers(){
  }catch(e){console.error(e);msg.textContent="Could not load users. Check Firestore Rules.";}
 }
 document.getElementById("userSearch").addEventListener("input",renderUsers);
+
+let stopCommunityReports=null;
+function watchCommunityReports(){
+ const msg=document.getElementById("reportMsg"),body=document.getElementById("reportRows");
+ if(stopCommunityReports)stopCommunityReports();
+ stopCommunityReports=onSnapshot(query(collection(db,"communityReports"),orderBy("createdAt","desc")),snap=>{
+  body.innerHTML="";
+  if(snap.empty){body.innerHTML='<div class="empty">No community reports have been submitted.</div>';msg.textContent="All clear — no reports.";return;}
+  const open=snap.docs.filter(d=>(d.data().status||"open")==="open").length;
+  msg.textContent=snap.size+" report(s) · "+open+" awaiting review.";
+  snap.forEach(d=>{
+   const x=d.data(),state=x.status||"open",card=document.createElement("article");
+   card.style.cssText="border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff";
+   const when=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Date not recorded";
+   card.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong style="color:var(--navy)">'+esc(x.reason||"Community report")+'</strong><span class="tag">'+esc(state)+'</span></div><p style="font-size:11px;color:var(--muted);line-height:1.6">Reporter: '+esc(x.reporterId||"Unknown")+' · Reported member: '+esc(x.reportedUserId||"Unknown")+'<br>'+esc(when)+'</p><div style="font-size:12px;line-height:1.6;overflow-wrap:anywhere">'+esc(x.details||"No additional details.")+'</div><div class="actions" style="margin-top:12px">'+(state==="reviewed"?"":'<button class="action primary" data-review="'+esc(d.id)+'">Mark reviewed</button>')+'<button class="action warn" data-delete="'+esc(d.id)+'">Delete report</button></div>';
+   body.appendChild(card);
+  });
+  body.querySelectorAll("[data-review]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;try{await updateDoc(doc(db,"communityReports",btn.dataset.review),{status:"reviewed"});}catch(e){alert("Could not update report: "+e.message);btn.disabled=false;}}));
+  body.querySelectorAll("[data-delete]").forEach(btn=>btn.addEventListener("click",async()=>{if(!confirm("Delete this report record? The original message will remain."))return;btn.disabled=true;try{await deleteDoc(doc(db,"communityReports",btn.dataset.delete));}catch(e){alert("Could not delete report: "+e.message);btn.disabled=false;}}));
+ },e=>{msg.textContent="Could not load reports. Check Firestore Rules: "+e.message;console.error("Community reports:",e);});
+}
+
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html?returnUrl=admin.html");return;}
  try{
@@ -179,6 +216,7 @@ onAuthStateChanged(auth,async user=>{
   }
   document.body.style.visibility="visible";
   await Promise.all([loadScholarships(),loadUsers()]);
+  watchCommunityReports();
  }catch(e){console.error(e);app.style.display="none";denied.style.display="block";denied.querySelector("p").textContent="Admin permission could not be verified. Check Firestore Rules and try again.";document.body.style.visibility="visible";}
 });
 </script></body></html>
