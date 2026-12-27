@@ -15,7 +15,7 @@ header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;p
 .item button{border:0;border-radius:8px;padding:9px 13px;background:#102342;color:#fff;margin:10px 7px 0 0;font-weight:700;cursor:pointer}
 .item button.secondary{background:#edf1f6;color:#263b5c}.item button:disabled{opacity:.55;cursor:wait}
 .empty{background:#fff;padding:20px;border-radius:12px;color:#68778e;line-height:1.6}
-#error{color:#a33;overflow-wrap:anywhere}
+#error{color:#a33;overflow-wrap:anywhere}.note{font-size:12px;color:#68778e}
 </style>
 </head>
 <body>
@@ -24,113 +24,66 @@ header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;p
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,query,where,onSnapshot,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-const root=document.getElementById("items");
-const statusEl=document.getElementById("status");
-const errorEl=document.getElementById("error");
-let stopRequests=null;
-let renderVersion=0;
-
+import {collection,query,where,onSnapshot,doc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const root=document.getElementById("items"),statusEl=document.getElementById("status"),errorEl=document.getElementById("error");
+let stopInbox=null,activeUser=null;
 function showError(error){
- const message=error?.message||String(error);
- errorEl.textContent="Could not load friend requests: "+message;
+ errorEl.textContent="Could not load friend requests: "+(error?.message||String(error));
  statusEl.textContent="Friend requests could not be loaded.";
  console.error("Friend request inbox error:",error);
 }
-
-async function respond(requestDoc,decision,user,buttons){
- buttons.forEach(button=>button.disabled=true);
+function showEmpty(){
+ statusEl.textContent="No pending friend requests.";
+ root.innerHTML='<div class="empty">You have no pending friend requests.</div>';
+}
+async function respond(noticeDoc,decision,buttons){
+ buttons.forEach(b=>b.disabled=true);
  try{
-  const request=requestDoc.data();
-  if(request.recipientId!==user.uid||request.status!=="pending"){
-   statusEl.textContent="This request has already been handled.";
-   return;
-  }
-  const batch=writeBatch(db);
-  batch.update(requestDoc.ref,{
-   status:decision,
-   respondedAt:serverTimestamp()
-  });
+  const notice=noticeDoc.data(),requestId=notice.requestId,senderId=notice.actorId;
+  if(!requestId||!senderId)throw new Error("This is an older request notification. Please use Messages → Requests to respond.");
+  const batch=writeBatch(db),requestRef=doc(db,"messageRequests",requestId);
+  batch.update(requestRef,{status:decision,respondedAt:serverTimestamp()});
+  batch.update(noticeDoc.ref,{read:true});
   if(decision==="accepted"){
    const conversationRef=doc(collection(db,"conversations"));
-   batch.set(conversationRef,{
-    memberIds:[request.senderId,request.recipientId],
-    requestId:requestDoc.id,
-    status:"accepted",
-    createdAt:serverTimestamp()
-   });
+   batch.set(conversationRef,{memberIds:[senderId,activeUser.uid],requestId,status:"accepted",createdAt:serverTimestamp()});
   }
   await batch.commit();
-  statusEl.textContent=decision==="accepted"
-   ?"Friend request accepted. You can now chat in Private Messages."
-   :"Friend request declined.";
+  statusEl.textContent=decision==="accepted"?"Friend request accepted. You can now chat in Private Messages.":"Friend request declined.";
  }catch(error){
-  buttons.forEach(button=>button.disabled=false);
+  buttons.forEach(b=>b.disabled=false);
   showError(error);
  }
 }
-
-async function renderRequests(snapshot,user){
- const version=++renderVersion;
+function render(snapshot){
+ const pending=snapshot.docs.filter(d=>d.data().type==="friend_request"&&d.data().read!==true);
  root.innerHTML="";
- if(snapshot.empty){
-  statusEl.textContent="No pending friend requests.";
-  root.innerHTML='<div class="empty">You have no pending friend requests.</div>';
-  return;
- }
- statusEl.textContent="Loading "+snapshot.size+" friend request(s)…";
- for(const requestDoc of snapshot.docs){
-  const request=requestDoc.data();
-  let display="A ScholarSphere member";
-  try{
-   const profile=await getDoc(doc(db,"publicProfiles",request.senderId));
-   if(profile.exists()){
-    const data=profile.data();
-    display="@"+(data.username||data.displayName||"member");
-   }
-  }catch(profileError){
-   console.warn("Sender profile could not be loaded:",profileError);
+ if(!pending.length){showEmpty();return;}
+ statusEl.textContent=pending.length+" friend request notification(s).";
+ for(const noticeDoc of pending){
+  const notice=noticeDoc.data(),item=document.createElement("article");item.className="item";
+  const title=document.createElement("b");title.textContent="A ScholarSphere member sent you a friend request.";
+  const small=document.createElement("small");small.textContent=notice.createdAt?.toDate?notice.createdAt.toDate().toLocaleString():"Recently";
+  item.append(title,small);
+  if(!notice.requestId){
+   const note=document.createElement("p");note.className="note";note.textContent="This is an older request. Open Messages → Requests to respond.";item.append(note);
+  }else{
+   const accept=document.createElement("button");accept.textContent="Accept";
+   const decline=document.createElement("button");decline.textContent="Decline";decline.className="secondary";
+   accept.addEventListener("click",()=>respond(noticeDoc,"accepted",[accept,decline]));
+   decline.addEventListener("click",()=>respond(noticeDoc,"declined",[accept,decline]));
+   item.append(accept,decline);
   }
-  if(version!==renderVersion)return;
-  const item=document.createElement("article");
-  item.className="item";
-  const title=document.createElement("b");
-  title.textContent=display+" sent you a friend request.";
-  const small=document.createElement("small");
-  small.textContent=request.createdAt?.toDate?request.createdAt.toDate().toLocaleString():"Recently";
-  const accept=document.createElement("button");
-  accept.textContent="Accept";
-  const decline=document.createElement("button");
-  decline.textContent="Decline";
-  decline.className="secondary";
-  accept.addEventListener("click",()=>respond(requestDoc,"accepted",user,[accept,decline]));
-  decline.addEventListener("click",()=>respond(requestDoc,"declined",user,[accept,decline]));
-  item.append(title,small,accept,decline);
   root.append(item);
  }
- if(version===renderVersion)statusEl.textContent=snapshot.size+" pending friend request(s).";
 }
-
 onAuthStateChanged(auth,user=>{
- if(stopRequests){stopRequests();stopRequests=null;}
+ if(stopInbox){stopInbox();stopInbox=null;}
  if(!user){location.replace("login.html");return;}
- errorEl.textContent="";
- statusEl.textContent="Loading your friend requests…";
+ activeUser=user;errorEl.textContent="";statusEl.textContent="Loading your friend requests…";
  root.innerHTML='<div class="empty">Loading your friend requests…</div>';
- // Match the recipient-only inbox query already used by Private Messages.
- // Filter pending requests after reading only this user's own inbox.
- const inbox=query(
-  collection(db,"messageRequests"),
-  where("recipientId","==",user.uid)
- );
- stopRequests=onSnapshot(inbox,
-  snapshot=>{
-   const pendingDocs=snapshot.docs.filter(item=>item.data().status==="pending");
-   renderRequests({empty:pendingDocs.length===0,size:pendingDocs.length,docs:pendingDocs},user).catch(showError);
-  },
-  showError
- );
+ const inbox=query(collection(db,"memberNotifications",user.uid,"items"),where("type","==","friend_request"));
+ stopInbox=onSnapshot(inbox,render,showError);
 },showError);
 </script>
 </body>
