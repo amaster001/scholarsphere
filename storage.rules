@@ -4,10 +4,10 @@ service firebase.storage {
     function signedIn() {
       return request.auth != null;
     }
-    function chat() {
-      return firestore.get(/databases/(default)/documents/conversations/$(conversationId));
-    }
     match /privateMessages/{conversationId}/{userId}/{fileName} {
+      function chat() {
+        return firestore.get(/databases/(default)/documents/conversations/$(conversationId));
+      }
       allow read: if signedIn()
         && chat().data.status == 'accepted'
         && request.auth.uid in chat().data.memberIds;
