@@ -118,13 +118,17 @@ onAuthStateChanged(auth,user=>{
  errorEl.textContent="";
  statusEl.textContent="Loading your friend requests…";
  root.innerHTML='<div class="empty">Loading your friend requests…</div>';
+ // Match the recipient-only inbox query already used by Private Messages.
+ // Filter pending requests after reading only this user's own inbox.
  const inbox=query(
   collection(db,"messageRequests"),
-  where("recipientId","==",user.uid),
-  where("status","==","pending")
+  where("recipientId","==",user.uid)
  );
  stopRequests=onSnapshot(inbox,
-  snapshot=>renderRequests(snapshot,user).catch(showError),
+  snapshot=>{
+   const pendingDocs=snapshot.docs.filter(item=>item.data().status==="pending");
+   renderRequests({empty:pendingDocs.length===0,size:pendingDocs.length,docs:pendingDocs},user).catch(showError);
+  },
   showError
  );
 },showError);
