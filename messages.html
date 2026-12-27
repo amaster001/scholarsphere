@@ -98,10 +98,10 @@ async function openChat(cid,other,p){
  $("send").disabled=false;
  $("status").textContent="Private chat with @"+(p.username||"member");
  $("feed").innerHTML='<div class="empty">Loading messages…</div>';
- const q=query(collection(db,"conversations",cid,"messages"),orderBy("createdAt","asc"),limit(150));
+ const q=collection(db,"conversations",cid,"messages");
  stopFeed=onSnapshot(q,snap=>{
    if(activeConversation!==cid)return;
-   loadedChatMessages=snap.docs.map(d=>({id:d.id,...d.data()}));
+   loadedChatMessages=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
    renderPrivateFeed();
    markIncomingMessagesSeen(cid,loadedChatMessages);
    markPrivateNoticesRead(cid);
