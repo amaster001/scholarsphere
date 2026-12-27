@@ -25,7 +25,7 @@ main{width:min(1180px,calc(100% - 30px));margin:28px auto 60px}.hero{display:fle
 </head>
 <body>
 <header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span> <small style="font-size:10px;color:#8b96a8">ADMIN</small></a><div class="head-actions"><a class="btn" href="dashboard.html">Dashboard</a><button id="logout">Log out</button></div></header>
-<main id="adminApp" class="hidden">
+<main id="adminApp">
 <section class="hero"><div><div class="eyebrow">ADMIN CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage platform operations, review community reports and monitor ScholarSphere.</p></div><span class="verified">✓ Admin verified</span></section>
 <section class="stats">
 <div class="stat"><small>Registered profiles</small><strong id="usersCount">—</strong><span>Profiles in Firestore</span></div>
@@ -128,12 +128,12 @@ onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return;}
  try{
   const admin=await getDoc(doc(db,"admins",user.uid));
-  if(!admin.exists()||admin.data().role!=="admin"){denied.classList.remove("hidden");return;}
+  if(!admin.exists()||admin.data().role!=="admin"){app.classList.add("hidden");denied.classList.remove("hidden");return;}
   app.classList.remove("hidden");
   await loadStats();
   await Promise.all([loadContent(),loadAudit()]);
   startReports();
- }catch(e){denied.classList.remove("hidden");console.error("Admin verification/load failed:",e);}
+ }catch(e){app.classList.add("hidden");denied.classList.remove("hidden");denied.querySelector("p").textContent="Admin verification or data loading failed: "+(e.message||"Unknown error")+". Check connection and Firestore Rules.";console.error("Admin verification/load failed:",e);}
 });
 </script>
 </body>
