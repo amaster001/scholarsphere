@@ -100,11 +100,14 @@ let selectedProfile=null;
 let replyTarget=null;
 let presenceTimer=null;
 let roomMessagesCache=[];
+const usernameCache={};
+async function getMemberUsername(uid){if(!uid)return 'member';if(usernameCache[uid])return usernameCache[uid];try{const s=await getDoc(doc(db,'publicProfiles',uid));const u=s.exists()?String(s.data().username||'member'):'member';usernameCache[uid]='@'+u;return usernameCache[uid];}catch(e){console.warn('Could not load username:',e);return '@member';}}
 let stopNoticeListener=null;
 
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function renderMessages(snapshot){
+async function renderMessages(snapshot){
   roomMessagesCache=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  await Promise.all([...new Set(roomMessagesCache.map(m=>m.senderId).filter(Boolean))].map(getMemberUsername));
   const term=(document.getElementById("messageSearch").value||"").trim().toLowerCase();
   const visibleDocs=snapshot.docs.filter(d=>!term||String(d.data().text||"").toLowerCase().includes(term));
   messagesList.innerHTML="";
@@ -122,7 +125,7 @@ function renderMessages(snapshot){
     const time=date?date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";
     const quote=m.replyToId?'<div class="message-quote"><strong>Replying to '+safeText(m.replyToName||"member")+'</strong><br>'+safeText(m.replyToText||"Original message")+'</div>':"";
     const edited=m.editedAt?' · edited':"";
-    item.innerHTML='<div class="message-meta"><button type="button" data-profile="'+safeText(m.senderId)+'">'+safeText(m.senderName||"ScholarSphere member")+'</button></div>'+quote+'<div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time+edited)+'</div><div class="message-actions"><button type="button" data-action="reply" data-id="'+safeText(docSnap.id)+'">Reply</button>'+(own?'<button type="button" data-action="edit" data-id="'+safeText(docSnap.id)+'">Edit</button><button type="button" data-action="delete" data-id="'+safeText(docSnap.id)+'">Delete</button>':"")+'</div>';
+    item.innerHTML='<div class="message-meta"><button type="button" data-profile="'+safeText(m.senderId)+'">'+safeText(usernameCache[m.senderId]||'@member')+'</button></div>'+quote+'<div class="message-body">'+safeText(m.text)+'</div><div class="message-time">'+safeText(time+edited)+'</div><div class="message-actions"><button type="button" data-action="reply" data-id="'+safeText(docSnap.id)+'">Reply</button>'+(own?'<button type="button" data-action="edit" data-id="'+safeText(docSnap.id)+'">Edit</button><button type="button" data-action="delete" data-id="'+safeText(docSnap.id)+'">Delete</button>':"")+'</div>';
     messagesList.appendChild(item);
   });
   messagesList.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>showProfile(b.dataset.profile)));
@@ -137,7 +140,7 @@ async function handleMessageAction(action,id){
   if(!snap.exists())return;
   const m=snap.data();
   if(action==="reply"){
-    replyTarget={id,name:m.senderName||"ScholarSphere member",text:String(m.text||"").slice(0,180)};
+    replyTarget={id,name:await getMemberUsername(m.senderId),text:String(m.text||"").slice(0,180)};
     document.getElementById("replyPreviewText").textContent="Replying to "+replyTarget.name+": "+replyTarget.text;
     document.getElementById("replyPreview").classList.add("show");
     messageInput.focus();
@@ -162,7 +165,7 @@ function clearReply(){
   document.getElementById("replyPreviewText").textContent="";
 }
 document.getElementById("cancelReply").addEventListener("click",clearReply);
-document.getElementById("messageSearch").addEventListener("input",()=>{if(!activeRoom)return;const term=document.getElementById("messageSearch").value.trim().toLowerCase();messagesList.innerHTML="";const matches=roomMessagesCache.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));matches.forEach(m=>{const item=document.createElement("article");item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");item.innerHTML='<div class="message-meta">' + safeText(m.senderName||"Member") + '</div><div class="message-body">' + safeText(m.text) + '</div>';messagesList.append(item);});if(!matches.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2></div>';});
+document.getElementById("messageSearch").addEventListener("input",()=>{if(!activeRoom)return;const term=document.getElementById("messageSearch").value.trim().toLowerCase();messagesList.innerHTML="";const matches=roomMessagesCache.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));matches.forEach(m=>{const item=document.createElement("article");item.className="message-bubble"+(m.senderId===currentUser?.uid?" mine":"");item.innerHTML='<div class="message-meta">' + safeText(usernameCache[m.senderId]||'@member') + '</div><div class="message-body">' + safeText(m.text) + '</div>';messagesList.append(item);});if(!matches.length)messagesList.innerHTML='<div class="welcome"><h2>No matching messages</h2></div>';});
 function openRoom(name,icon){
   activeRoom=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   if(stopRoomListener){stopRoomListener();stopRoomListener=null;}
