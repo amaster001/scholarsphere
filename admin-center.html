@@ -63,7 +63,7 @@ main{width:min(1180px,calc(100% - 30px));margin:28px auto 60px}.hero{display:fle
 <div id="contentRecords" class="report-list"><div class="empty">Loading records…</div></div>
 </section>
 <section class="panel" id="auditPanel"><div class="panel-head"><div><h2>Administrative audit log</h2><p class="muted">Records content creation, edits, publication changes and deletions.</p></div><button id="reloadAudit">Refresh</button></div><div id="auditList" class="report-list"><div class="empty">Loading audit log…</div></div></section>\n<section class="panel" id="communityReports"><div class="panel-head"><div><h2>Community reports</h2><p class="muted">Review member-submitted reports. This page does not open or display private chat conversations.</p></div><button id="refreshReports">Refresh</button></div><p class="muted" id="reportStatus">Loading reports…</p><div class="report-list" id="reportList"></div><div class="notice">Reviewing a report changes its status only. Deleting a report removes the report record; it does not delete the reported community message or suspend a member.</div></section>
-<div class="notice">Existing ScholarSphere pages and data structures have been left unchanged. Modules marked “Not yet connected” are planned sections, not active controls.</div>
+<div class="notice">Existing scholarship and user-management tools remain unchanged. Content modules now support admin-only record management; public display and member notifications require their own site integration.</div>
 </main>
 <section class="denied hidden" id="denied"><h2>Admin access denied</h2><p>This account does not have the required administrator permission.</p><a class="btn primary" href="dashboard.html">Return to dashboard</a></section>
 <script type="module">
@@ -130,6 +130,7 @@ onAuthStateChanged(auth,async user=>{
   if(!admin.exists()||admin.data().role!=="admin"){denied.classList.remove("hidden");return;}
   app.classList.remove("hidden");
   await loadStats();
+  await Promise.all([loadContent(),loadAudit()]);
   startReports();
  }catch(e){denied.classList.remove("hidden");console.error("Admin verification/load failed:",e);}
 });
