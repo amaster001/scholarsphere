@@ -5,14 +5,14 @@
 <header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span></a><div class="head-actions"><a href="notifications.html" id="unreadBadge" style="font-size:10px;font-weight:800;color:#9a6b22;text-decoration:none">🔔 Notifications</a><a href="community.html">Community</a><a href="dashboard.html">Dashboard</a><button id="logoutBtn">Log out</button></div></header>
 <main><div class="topline"><h1>Private Messages</h1><p>Find members, accept friend requests, and chat privately after connecting.</p></div>
 <section class="shell" id="shell"><aside class="sidebar"><div class="sidehead"><h2>Messages & Friends</h2><input class="search" id="search" placeholder="Search username or full name" type="search"><input class="search" id="messageSearch" placeholder="Search loaded chat messages" type="search" style="margin-top:7px"><div class="tabs"><button class="tab active" id="chatsTab">Chats</button><button class="tab" id="requestsTab">Requests</button></div></div><div class="list" id="list"><div class="empty">Loading your conversations…</div></div></aside>
-<section class="pane"><div class="panehead"><button class="back" id="back">←</button><b id="chatTitle">Select a friend to start chatting</b></div><div class="feed" id="feed"><div class="empty">Your private conversations will appear here after a friend request is accepted.</div></div><div class="status" id="status">Private messages are available only between accepted friends.</div><form class="composer" id="composer" hidden><input id="messageText" maxlength="2000" placeholder="Write a private message…" autocomplete="off"><button id="send" type="submit">Send</button></form></section></section></main>
+<section class="pane"><div class="panehead"><button class="back" id="back">←</button><div style="min-width:0;display:flex;flex-direction:column;gap:3px"><b id="chatTitle">Select a friend to start chatting</b><small id="presenceLabel" style="font-size:10px;color:#68778e">Private conversation</small></div></div><div class="feed" id="feed"><div class="empty">Your private conversations will appear here after a friend request is accepted.</div></div><div class="status" id="status">Private messages are available only between accepted friends.</div><form class="composer" id="composer" hidden><input id="messageText" maxlength="2000" placeholder="Write a private message…" autocomplete="off"><button id="send" type="submit">Send</button></form></section></section></main>
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,query,where,onSnapshot,doc,getDoc,getDocs,addDoc,updateDoc,writeBatch,serverTimestamp,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const $=id=>document.getElementById(id);let me=null,tab="chats",activeConversation=null,stopList=null,stopFeed=null,peopleCache=[],noticeStop=null,loadedChatMessages=[];
+import {collection,query,where,onSnapshot,doc,getDoc,getDocs,addDoc,updateDoc,setDoc,arrayUnion,writeBatch,serverTimestamp,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);let me=null,tab="chats",activeConversation=null,activeOther=null,stopList=null,stopFeed=null,peopleCache=[],noticeStop=null,loadedChatMessages=[],presenceStop=null,presenceTimer=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setTab(next){tab=next;$("chatsTab").classList.toggle("active",tab==="chats");$("requestsTab").classList.toggle("active",tab==="requests");activeConversation=null;if(stopFeed){stopFeed();stopFeed=null;}$("composer").hidden=true;$("chatTitle").textContent=tab==="chats"?"Your accepted friends":"Friend requests";$("feed").innerHTML='<div class="empty">'+(tab==="chats"?"Choose an accepted friend to open your private chat.":"Accept a request to become friends and start a private chat.")+'</div>';$("shell").classList.remove("show-chat");watchList();}
+function setTab(next){tab=next;activeOther=null;if(presenceStop){presenceStop();presenceStop=null;}$("presenceLabel").textContent="Private conversation";$("chatsTab").classList.toggle("active",tab==="chats");$("requestsTab").classList.toggle("active",tab==="requests");activeConversation=null;if(stopFeed){stopFeed();stopFeed=null;}$("composer").hidden=true;$("chatTitle").textContent=tab==="chats"?"Your accepted friends":"Friend requests";$("feed").innerHTML='<div class="empty">'+(tab==="chats"?"Choose an accepted friend to open your private chat.":"Accept a request to become friends and start a private chat.")+'</div>';$("shell").classList.remove("show-chat");watchList();}
 $("chatsTab").onclick=()=>setTab("chats");$("requestsTab").onclick=()=>setTab("requests");$("back").onclick=()=>$("shell").classList.remove("show-chat");
 async function profile(uid){const s=await getDoc(doc(db,"publicProfiles",uid));return s.exists()?s.data():{displayName:"ScholarSphere member",username:"member"};}
 function entry(title,subtitle,buttons=[]){const el=document.createElement("div");el.className="entry";const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent=subtitle;el.append(strong,small);buttons.forEach(({label,fn,secondary})=>{const b=document.createElement("button");b.textContent=label;if(secondary)b.className="secondary";b.onclick=fn;el.append(b);});$("list").append(el);}
@@ -32,7 +32,9 @@ function watchList(){if(stopList)stopList();$("list").innerHTML='<div class="emp
 async function accept(id,x){try{const batch=writeBatch(db),req=doc(db,"messageRequests",id),chat=doc(collection(db,"conversations"));batch.update(req,{status:"accepted",respondedAt:serverTimestamp()});batch.set(chat,{memberIds:[x.senderId,x.recipientId],requestId:id,status:"accepted",createdAt:serverTimestamp()});await batch.commit();setTab("chats");}catch(e){console.error(e);alert("Could not accept request: "+e.message);}}
 async function decline(id){try{await updateDoc(doc(db,"messageRequests",id),{status:"declined",respondedAt:serverTimestamp()});}catch(e){alert("Could not decline request: "+e.message);}}
 async function openChat(cid,other,p){
- activeConversation=cid;
+ activeConversation=cid;activeOther=other;
+ if(presenceStop){presenceStop();presenceStop=null;}
+ watchPresence(other);
  if(stopFeed){stopFeed();stopFeed=null;}
  loadedChatMessages=[];
  $("search").value="";
@@ -51,6 +53,7 @@ async function openChat(cid,other,p){
    if(activeConversation!==cid)return;
    loadedChatMessages=snap.docs.map(d=>({id:d.id,...d.data()}));
    renderPrivateFeed();
+   markIncomingMessagesSeen(cid,loadedChatMessages);
    $("composer").hidden=false;
    $("composer").style.display="flex";
  },e=>{
@@ -60,19 +63,35 @@ async function openChat(cid,other,p){
    console.error("Private chat listener:",e);
  });
 }
-function renderPrivateFeed(){const term=$("messageSearch").value.trim().toLowerCase();const matches=loadedChatMessages.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));$("feed").innerHTML="";if(!matches.length){$("feed").innerHTML='<div class="empty">No matching messages.</div>';return;}matches.forEach(m=>{const b=document.createElement("div");b.className="bubble"+(m.senderId===me.uid?" mine":"");b.textContent=m.text||"";const t=document.createElement("div");t.className="stamp";t.textContent=m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"";b.append(t);$("feed").append(b);});$("feed").scrollTop=$("feed").scrollHeight;
+function renderPrivateFeed(){const term=$("messageSearch").value.trim().toLowerCase();const matches=loadedChatMessages.filter(m=>!term||String(m.text||"").toLowerCase().includes(term));$("feed").innerHTML="";if(!matches.length){$("feed").innerHTML='<div class="empty">No matching messages.</div>';return;}matches.forEach(m=>{const b=document.createElement("div");b.className="bubble"+(m.senderId===me.uid?" mine":"");b.textContent=m.text||"";const t=document.createElement("div");t.className="stamp";t.textContent=(m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"")+(m.senderId===me.uid?(Array.isArray(m.seenBy)&&activeOther&&m.seenBy.includes(activeOther)?" · Seen":" · Sent"):"");b.append(t);$("feed").append(b);});$("feed").scrollTop=$("feed").scrollHeight;
 }
 $("messageSearch").addEventListener("input",renderPrivateFeed);
-$("composer").addEventListener("submit",async e=>{e.preventDefault();const text=$("messageText").value.trim();if(!text||!activeConversation)return;$("send").disabled=true;try{const chatSnap=await getDoc(doc(db,"conversations",activeConversation));const other=chatSnap.data().memberIds.find(id=>id!==me.uid);const blocked=await getDoc(doc(db,"blocks",me.uid,"blocked",other));if(blocked.exists())throw new Error("You have blocked this member. Unblock them before messaging.");await addDoc(collection(db,"conversations",activeConversation,"messages"),{senderId:me.uid,text,createdAt:serverTimestamp()});$("messageText").value="";}catch(err){$("status").textContent="Message failed: "+err.message;console.error(err);}finally{$("send").disabled=false;}});
+$("composer").addEventListener("submit",async e=>{e.preventDefault();const text=$("messageText").value.trim();if(!text||!activeConversation)return;$("send").disabled=true;try{const chatSnap=await getDoc(doc(db,"conversations",activeConversation));const other=chatSnap.data().memberIds.find(id=>id!==me.uid);const blocked=await getDoc(doc(db,"blocks",me.uid,"blocked",other));if(blocked.exists())throw new Error("You have blocked this member. Unblock them before messaging.");await addDoc(collection(db,"conversations",activeConversation,"messages"),{senderId:me.uid,text,seenBy:[],createdAt:serverTimestamp()});$("messageText").value="";}catch(err){$("status").textContent="Message failed: "+err.message;console.error(err);}finally{$("send").disabled=false;}});
 async function searchMembers(term){if(!term){watchList();return;}if(stopList){stopList();stopList=null;}if(stopFeed){stopFeed();stopFeed=null;}$("composer").hidden=true;$("list").innerHTML='<div class="empty">Searching members…</div>';try{const snap=await getDocs(collection(db,"publicProfiles"));const q=term.toLowerCase();const matches=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.id!==me.uid&&((p.usernameLower||"").includes(q)||(p.displayName||"").toLowerCase().includes(q))).slice(0,25);$("list").innerHTML="";if(!matches.length){$("list").innerHTML='<div class="empty">No matching members found.</div>';return;}for(const p of matches){entry("@"+(p.username||"member"),"ScholarSphere member",[{label:"Add Friend",fn:async()=>{try{const old=await getDocs(query(collection(db,"messageRequests"),where("senderId","==",me.uid),where("recipientId","==",p.id)));if(!old.empty){alert("You already sent a request to this member.");return;}await addDoc(collection(db,"messageRequests"),{senderId:me.uid,recipientId:p.id,status:"pending",createdAt:serverTimestamp()});await addDoc(collection(db,"memberNotifications",p.id,"items"),{type:"friend_request",actorId:me.uid,text:"You received a friend request.",read:false,createdAt:serverTimestamp()});alert("Friend request sent.");}catch(e){alert("Could not send request: "+e.message);}}}]);}}catch(e){$("list").innerHTML='<div class="empty">Search failed: '+esc(e.message)+'</div>';console.error(e);}}
 let searchTimer; $("search").addEventListener("input",e=>{clearTimeout(searchTimer);const term=e.target.value.trim();searchTimer=setTimeout(()=>searchMembers(term),250);});
+async function markIncomingMessagesSeen(cid,messages){
+ const unread=messages.filter(m=>m.senderId!==me.uid&&!(Array.isArray(m.seenBy)&&m.seenBy.includes(me.uid)));
+ for(const m of unread){try{await updateDoc(doc(db,"conversations",cid,"messages",m.id),{seenBy:arrayUnion(me.uid),seenAt:serverTimestamp()});}catch(e){console.warn("Read receipt update failed:",e.message);}}
+}
+function watchPresence(uid){
+ $("presenceLabel").textContent="Checking status…";
+ presenceStop=onSnapshot(doc(db,"presence",uid),snap=>{
+  if(!snap.exists()){$("presenceLabel").textContent="Last seen unavailable";return;}
+  const p=snap.data(),last=p.lastSeen?.toDate?p.lastSeen.toDate():null;
+  const fresh=last&&(Date.now()-last.getTime()<75000);
+  if(p.online&&fresh){$("presenceLabel").textContent="● Online";$("presenceLabel").style.color="#16834a";}
+  else{$("presenceLabel").style.color="#68778e";$("presenceLabel").textContent=last?"Last seen "+last.toLocaleString():"Offline";}
+ },e=>{$("presenceLabel").textContent="Status unavailable";console.warn(e);});
+}
+async function writePresence(online){if(!me)return;try{await setDoc(doc(db,"presence",me.uid),{uid:me.uid,online,lastSeen:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});}catch(e){console.warn("Presence update failed:",e.message);}}
+function startPresence(){writePresence(true);if(presenceTimer)clearInterval(presenceTimer);presenceTimer=setInterval(()=>writePresence(!document.hidden),25000);document.addEventListener("visibilitychange",()=>writePresence(!document.hidden));window.addEventListener("pagehide",()=>writePresence(false));}
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return;}
  me=user;
  try{
   const profileSnap=await getDoc(doc(db,"publicProfiles",user.uid));
   if(!profileSnap.exists()){location.replace("community-profile.html");return;}
-  document.body.style.visibility="visible";watchList();
+  document.body.style.visibility="visible";startPresence();watchList();
   const nq=query(collection(db,"memberNotifications",user.uid,"items"),where("read","==",false),limit(50));noticeStop=onSnapshot(nq,snap=>{const requests=snap.docs.filter(d=>d.data().type==="friend_request").length;$("unreadBadge").textContent=requests?("🔔 Friend requests ("+requests+")"):"🔔 Friend requests";});
  }catch(error){
   console.error("Profile verification:",error);
