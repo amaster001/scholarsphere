@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Control Centre | ScholarSphere</title>
+<link rel="stylesheet" href="typography.css">
+<style>
+:root{--navy:#102342;--blue:#234b7d;--gold:#d9ad55;--ink:#17263d;--muted:#68778e;--line:#e5eaf1;--bg:#f4f7fb;--green:#28754f;--red:#a33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}a{text-decoration:none;color:inherit}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:900;color:var(--navy)}.brand span{color:#b98731}.head-actions{display:flex;align-items:center;gap:10px}
+button,.btn{border:1px solid var(--line);background:#fff;color:#465772;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;font-size:12px}.btn.primary,button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.danger{color:var(--red);border-color:#efdada}
+main{width:min(1180px,calc(100% - 30px));margin:28px auto 60px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#a0711d}.hero h1{font-size:clamp(27px,4vw,37px);margin:8px 0;color:var(--navy)}.hero p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}.verified{font-size:11px;font-weight:800;color:var(--green);background:#e8f4ed;padding:9px 12px;border-radius:30px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.panel,.module{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 22px #142b4b08}.stat{padding:18px}.stat small{color:var(--muted);font-weight:700;font-size:11px}.stat strong{display:block;font-size:27px;color:var(--navy);margin:9px 0 3px}.stat span{font-size:10px;color:#929daf}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:27px 0 12px}.section-title h2{font-size:17px;color:var(--navy);margin:0}.section-title p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.module{padding:17px;display:flex;gap:13px;align-items:flex-start;min-height:125px}.module .ico{width:39px;height:39px;border-radius:12px;background:#eef2f8;display:grid;place-items:center;font-size:19px;flex:0 0 39px}.module h3{font-size:13px;color:var(--navy);margin:1px 0 6px}.module p{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 10px}.module a{font-size:11px;font-weight:800;color:#9b6d20}.module .soon{font-size:10px;color:#8a6b2f;background:#fbf4e5;border-radius:20px;padding:5px 8px;display:inline-block}
+.panel{padding:18px;margin-top:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h2{font-size:16px;color:var(--navy);margin:0}.muted{font-size:11px;color:var(--muted);line-height:1.6}.report-list{display:grid;gap:10px}.report{border:1px solid var(--line);border-radius:12px;padding:14px}.report-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.report h3{font-size:13px;color:var(--navy);margin:0 0 7px}.meta{font-size:10px;color:var(--muted);line-height:1.6}.details{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#fff4df;color:#8c641d}.status.reviewed{background:#e8f4ed;color:var(--green)}.report-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{padding:22px;text-align:center;border:1px dashed #d6deea;border-radius:12px;color:var(--muted);font-size:12px}.hidden{display:none!important}.notice{margin-top:14px;padding:12px 14px;background:#fff8e9;border:1px solid #f1dfb9;border-radius:11px;color:#75551c;font-size:11px;line-height:1.6}
+.denied{max-width:520px;margin:12vh auto;background:white;padding:28px;border-radius:17px;text-align:center}.denied h2{color:var(--red)}.denied p{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.modules{grid-template-columns:1fr 1fr}.hero{align-items:flex-start;flex-direction:column}.verified{align-self:flex-start}}
+@media(max-width:430px){.modules{grid-template-columns:1fr}.stat{padding:14px}.stat strong{font-size:23px}header{padding:0 12px}.brand{font-size:18px}.head-actions button{padding:9px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="dashboard.html">Scholar<span>Sphere</span> <small style="font-size:10px;color:#8b96a8">ADMIN</small></a><div class="head-actions"><a class="btn" href="dashboard.html">Dashboard</a><button id="logout">Log out</button></div></header>
+<main id="adminApp" class="hidden">
+<section class="hero"><div><div class="eyebrow">ADMIN CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Manage platform operations, review community reports and monitor ScholarSphere.</p></div><span class="verified">✓ Admin verified</span></section>
+<section class="stats">
+<div class="stat"><small>Registered profiles</small><strong id="usersCount">—</strong><span>Profiles in Firestore</span></div>
+<div class="stat"><small>Scholarship controls</small><strong id="scholarshipsCount">—</strong><span>Managed directory records</span></div>
+<div class="stat"><small>Community reports</small><strong id="reportsCount">—</strong><span>All submitted reports</span></div>
+<div class="stat"><small>Open reports</small><strong id="openReportsCount">—</strong><span>Awaiting review</span></div>
+</section>
+<div class="section-title"><div><h2>Administration modules</h2><p>Open a module to perform its available tasks.</p></div></div>
+<section class="modules">
+<article class="module"><div class="ico">📊</div><div><h3>Overview & Analytics</h3><p>Monitor registered profiles, scholarship records and community reports.</p><span class="soon">Live summary above</span></div></article>
+<article class="module"><div class="ico">🎓</div><div><h3>Scholarship Management</h3><p>Add, publish, unpublish, restore and soft-delete scholarship listings.</p><a href="admin.html#addScholarshipPanel">Open scholarship & user tools →</a></div></article>
+<article class="module"><div class="ico">👥</div><div><h3>User Management</h3><p>Search registered profiles and view the profile details available to administrators.</p><a href="admin.html">Open user management →</a></div></article>
+<article class="module"><div class="ico">🛡️</div><div><h3>Community Moderation</h3><p>Review reports, mark them reviewed or remove resolved report records.</p><a href="#communityReports">Review reports below →</a></div></article>
+<article class="module"><div class="ico">💬</div><div><h3>Private Message Safety</h3><p>Handle member-submitted safety reports without exposing private chats as a general admin inbox.</p><span class="soon">Report-led review only</span></div></article>
+<article class="module"><div class="ico">🤝</div><div><h3>Friend Requests</h3><p>Review reported abuse related to member connections. Normal requests remain private to members.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">💼</div><div><h3>Jobs Management</h3><p>Prepare and manage verified job opportunities and employer details.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">📚</div><div><h3>Courses & Academy</h3><p>Manage learning content, lessons and certificates.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">🎁</div><div><h3>Grants Management</h3><p>Manage grant listings, eligibility details and official application links.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">📣</div><div><h3>Announcements</h3><p>Prepare platform-wide and targeted member notifications.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">📈</div><div><h3>Reports & Audit</h3><p>Track moderation outcomes and administrative actions.</p><span class="soon">Not yet connected</span></div></article>
+<article class="module"><div class="ico">⚙️</div><div><h3>Security & Settings</h3><p>Admin access is verified against the existing admins collection. Role editing is not exposed here.</p><span class="soon">Protected</span></div></article>
+</section>
+<section class="panel" id="communityReports"><div class="panel-head"><div><h2>Community reports</h2><p class="muted">Review member-submitted reports. This page does not open or display private chat conversations.</p></div><button id="refreshReports">Refresh</button></div><p class="muted" id="reportStatus">Loading reports…</p><div class="report-list" id="reportList"></div><div class="notice">Reviewing a report changes its status only. Deleting a report removes the report record; it does not delete the reported community message or suspend a member.</div></section>
+<div class="notice">Existing ScholarSphere pages and data structures have been left unchanged. Modules marked “Not yet connected” are planned sections, not active controls.</div>
+</main>
+<section class="denied hidden" id="denied"><h2>Admin access denied</h2><p>This account does not have the required administrator permission.</p><a class="btn primary" href="dashboard.html">Return to dashboard</a></section>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {collection,doc,getDoc,getDocs,query,orderBy,onSnapshot,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const app=document.getElementById("adminApp"),denied=document.getElementById("denied");
+const status=document.getElementById("reportStatus"),list=document.getElementById("reportList");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("logout").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html");});
+async function loadStats(){
+ const [users,scholarships,reports]=await Promise.all([
+  getDocs(collection(db,"users")),
+  getDocs(collection(db,"scholarshipControls")),
+  getDocs(collection(db,"communityReports"))
+ ]);
+ document.getElementById("usersCount").textContent=users.size;
+ document.getElementById("scholarshipsCount").textContent=scholarships.size;
+ document.getElementById("reportsCount").textContent=reports.size;
+ document.getElementById("openReportsCount").textContent=reports.docs.filter(d=>(d.data().status||"open")==="open").length;
+}
+function startReports(){
+ onSnapshot(query(collection(db,"communityReports"),orderBy("createdAt","desc")),snap=>{
+  list.innerHTML="";
+  if(snap.empty){list.innerHTML='<div class="empty">No community reports have been submitted.</div>';status.textContent="All clear.";return;}
+  status.textContent=snap.size+" report(s) loaded.";
+  snap.forEach(d=>{
+   const x=d.data(),state=x.status||"open",el=document.createElement("article");el.className="report";
+   const when=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Date not recorded";
+   el.innerHTML='<div class="report-top"><div><h3>'+esc(x.reason||"Community report")+'</h3><div class="meta">Reporter ID: '+esc(x.reporterId||"Not available")+' · Reported member ID: '+esc(x.reportedUserId||"Not available")+'<br>'+esc(when)+'</div></div><span class="status '+(state==="reviewed"?"reviewed":"")+'">'+esc(state)+'</span></div><div class="details">'+esc(x.details||"No additional details provided.")+'</div><div class="report-actions">'+(state==="reviewed"?'':'<button class="primary" data-review="'+esc(d.id)+'">Mark reviewed</button>')+'<button class="danger" data-delete="'+esc(d.id)+'">Delete report</button></div>';
+   list.appendChild(el);
+  });
+  list.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;try{await updateDoc(doc(db,"communityReports",b.dataset.review),{status:"reviewed"});}catch(e){alert("Could not update report: "+e.message);b.disabled=false;}}));
+  list.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this report record? This will not delete the original message."))return;b.disabled=true;try{await deleteDoc(doc(db,"communityReports",b.dataset.delete));}catch(e){alert("Could not delete report: "+e.message);b.disabled=false;}}));
+ },e=>{status.textContent="Could not load reports. Check Firestore Rules: "+e.message;});
+}
+document.getElementById("refreshReports").addEventListener("click",async()=>{try{await loadStats();status.textContent="Statistics refreshed. Reports update live.";}catch(e){status.textContent="Could not refresh statistics: "+e.message;}});
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return;}
+ try{
+  const admin=await getDoc(doc(db,"admins",user.uid));
+  if(!admin.exists()||admin.data().role!=="admin"){denied.classList.remove("hidden");return;}
+  app.classList.remove("hidden");
+  await loadStats();
+  startReports();
+ }catch(e){denied.classList.remove("hidden");console.error("Admin verification/load failed:",e);}
+});
+</script>
+</body>
+</html>
