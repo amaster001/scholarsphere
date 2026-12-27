@@ -11,7 +11,7 @@
 header{background:#102342;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;padding:0 14px}
 .item{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px;margin:10px 0}
-.item.unread{border-left:4px solid #d9ad55}.item small{display:block;color:#68778e;margin-top:7px}
+.item small{display:block;color:#68778e;margin-top:7px}
 .item button{border:0;border-radius:8px;padding:9px 13px;background:#102342;color:#fff;margin:10px 7px 0 0;font-weight:700;cursor:pointer}
 .item button.secondary{background:#edf1f6;color:#263b5c}.item button:disabled{opacity:.55;cursor:wait}
 .empty{background:#fff;padding:20px;border-radius:12px;color:#68778e;line-height:1.6}
@@ -24,129 +24,110 @@ header a{color:#fff;text-decoration:none}main{max-width:760px;margin:24px auto;p
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {collection,query,where,onSnapshot,doc,getDoc,getDocs,writeBatch,serverTimestamp,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {collection,query,where,onSnapshot,doc,getDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const root=document.getElementById("items");
 const statusEl=document.getElementById("status");
 const errorEl=document.getElementById("error");
-let stopNotifications=null;
+let stopRequests=null;
 let renderVersion=0;
 
-function showError(message){
- errorEl.textContent=message;
- statusEl.textContent="Notifications could not be loaded.";
+function showError(error){
+ const message=error?.message||String(error);
+ errorEl.textContent="Could not load friend requests: "+message;
+ statusEl.textContent="Friend requests could not be loaded.";
+ console.error("Friend request inbox error:",error);
 }
-async function findPendingRequest(senderId,recipientId,requestId){
- if(requestId){
-  const ref=doc(db,"messageRequests",requestId);
-  const snap=await getDoc(ref);
-  if(snap.exists()){
-   const x=snap.data();
-   if(x.senderId===senderId&&x.recipientId===recipientId&&x.status==="pending")return {ref,snap};
-  }
- }
- const matches=await getDocs(query(
-  collection(db,"messageRequests"),
-  where("senderId","==",senderId),
-  where("recipientId","==",recipientId),
-  limit(20)
- ));
- const pending=matches.docs.find(d=>d.data().status==="pending");
- return pending?{ref:pending.ref,snap:pending}:null;
-}
-async function respond(notificationId,senderId,requestId,decision,uid,buttons){
- buttons.forEach(b=>b.disabled=true);
+
+async function respond(requestDoc,decision,user,buttons){
+ buttons.forEach(button=>button.disabled=true);
  try{
-  const noticeRef=doc(db,"memberNotifications",uid,"items",notificationId);
-  const found=await findPendingRequest(senderId,uid,requestId);
-  if(!found){
-   const staleBatch=writeBatch(db);
-   staleBatch.update(noticeRef,{read:true});
-   await staleBatch.commit();
+  const request=requestDoc.data();
+  if(request.recipientId!==user.uid||request.status!=="pending"){
    statusEl.textContent="This request has already been handled.";
    return;
   }
-  const request=found.snap.data();
   const batch=writeBatch(db);
-  batch.update(found.ref,{status:decision,respondedAt:serverTimestamp()});
+  batch.update(requestDoc.ref,{
+   status:decision,
+   respondedAt:serverTimestamp()
+  });
   if(decision==="accepted"){
-   const chatRef=doc(collection(db,"conversations"));
-   batch.set(chatRef,{
+   const conversationRef=doc(collection(db,"conversations"));
+   batch.set(conversationRef,{
     memberIds:[request.senderId,request.recipientId],
-    requestId:found.snap.id,
+    requestId:requestDoc.id,
     status:"accepted",
     createdAt:serverTimestamp()
    });
   }
-  batch.update(noticeRef,{read:true});
   await batch.commit();
-  statusEl.textContent=decision==="accepted"?"Friend request accepted. You can now chat in Private Messages.":"Friend request declined.";
+  statusEl.textContent=decision==="accepted"
+   ?"Friend request accepted. You can now chat in Private Messages."
+   :"Friend request declined.";
  }catch(error){
-  buttons.forEach(b=>b.disabled=false);
-  showError("Could not "+decision+" request: "+(error?.message||String(error)));
-  console.error("Friend request response failed:",error);
+  buttons.forEach(button=>button.disabled=false);
+  showError(error);
  }
 }
+
 async function renderRequests(snapshot,user){
  const version=++renderVersion;
- const requests=snapshot.docs.filter(d=>d.data().type==="friend_request");
  root.innerHTML="";
- if(!requests.length){
-  statusEl.textContent="No new friend requests.";
-  root.innerHTML='<div class="empty">You have no new friend requests.</div>';
+ if(snapshot.empty){
+  statusEl.textContent="No pending friend requests.";
+  root.innerHTML='<div class="empty">You have no pending friend requests.</div>';
   return;
  }
- statusEl.textContent="Loading "+requests.length+" friend request(s)…";
- for(const notification of requests){
-  const x=notification.data();
+ statusEl.textContent="Loading "+snapshot.size+" friend request(s)…";
+ for(const requestDoc of snapshot.docs){
+  const request=requestDoc.data();
   let display="A ScholarSphere member";
   try{
-   if(x.actorId){
-    const profileSnap=await getDoc(doc(db,"publicProfiles",x.actorId));
-    if(profileSnap.exists()){
-     const p=profileSnap.data();
-     display="@"+(p.username||p.displayName||"member");
-    }
+   const profile=await getDoc(doc(db,"publicProfiles",request.senderId));
+   if(profile.exists()){
+    const data=profile.data();
+    display="@"+(data.username||data.displayName||"member");
    }
-  }catch(profileError){console.warn("Could not load sender profile:",profileError);}
+  }catch(profileError){
+   console.warn("Sender profile could not be loaded:",profileError);
+  }
   if(version!==renderVersion)return;
   const item=document.createElement("article");
-  item.className="item unread";
+  item.className="item";
   const title=document.createElement("b");
   title.textContent=display+" sent you a friend request.";
   const small=document.createElement("small");
-  small.textContent=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"Recently";
+  small.textContent=request.createdAt?.toDate?request.createdAt.toDate().toLocaleString():"Recently";
   const accept=document.createElement("button");
   accept.textContent="Accept";
   const decline=document.createElement("button");
   decline.textContent="Decline";
   decline.className="secondary";
-  accept.addEventListener("click",()=>respond(notification.id,x.actorId,x.requestId,"accepted",user.uid,[accept,decline]));
-  decline.addEventListener("click",()=>respond(notification.id,x.actorId,x.requestId,"declined",user.uid,[accept,decline]));
+  accept.addEventListener("click",()=>respond(requestDoc,"accepted",user,[accept,decline]));
+  decline.addEventListener("click",()=>respond(requestDoc,"declined",user,[accept,decline]));
   item.append(title,small,accept,decline);
   root.append(item);
  }
- if(version===renderVersion)statusEl.textContent=requests.length+" new friend request(s).";
+ if(version===renderVersion)statusEl.textContent=snapshot.size+" pending friend request(s).";
 }
+
 onAuthStateChanged(auth,user=>{
- if(stopNotifications){stopNotifications();stopNotifications=null;}
+ if(stopRequests){stopRequests();stopRequests=null;}
  if(!user){location.replace("login.html");return;}
  errorEl.textContent="";
  statusEl.textContent="Loading your friend requests…";
  root.innerHTML='<div class="empty">Loading your friend requests…</div>';
  const inbox=query(
-  collection(db,"memberNotifications",user.uid,"items"),
-  where("read","==",false),
-  limit(100)
+  collection(db,"messageRequests"),
+  where("recipientId","==",user.uid),
+  where("status","==","pending")
  );
- stopNotifications=onSnapshot(inbox,
-  snapshot=>{renderRequests(snapshot,user).catch(error=>showError(error.message));},
-  error=>{showError(error.message);console.error("Friend request notifications listener failed:",error);}
+ stopRequests=onSnapshot(inbox,
+  snapshot=>renderRequests(snapshot,user).catch(showError),
+  showError
  );
-},error=>{
- showError(error.message||"Authentication could not be checked.");
- console.error("Authentication listener failed:",error);
-});
+},showError);
 </script>
 </body>
 </html>
